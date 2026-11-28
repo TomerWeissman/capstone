@@ -700,3 +700,11 @@ outcome: Kept the 8-point structure. Each slide now has a headline that states i
 - Outcome: 62 to 91% vs 72 to 82%.
 - Next steps: per-patient coverage of situation-aware bands on AZT1D still 55 to 90%.
 notes: The new numbers came from this session's run of group_bands on cached AZT1D frames (situation_mondrian half-widths times 2, averaged per situation; coverage per patient). On the same data, per-patient coverage for GARCH is 72.5 to 88.1%.
+
+## 2026-11-28 | 23_11 | Week start and pre-registration of H87 to H90 (2x2x2 evaluation test)
+type: docs
+status: done
+files: work/23_11/README.md, work/23_11/{notebooks,scripts,results,figures,docs}/.gitkeep, work/OVERVIEW.md, work/README.md, work/HYPOTHESES.md, work/WORK_LOG.md
+commits: pending (this commit, local branch vps-2x2x2, not pushed)
+outcome: Week 23_11 created. Goals: the 2x2x2 test (measure: average vs per-situation coverage distance, and RMSE vs per-situation coverage distance; model: per-patient CNN-LSTM vs temporal MLP; patient group: bottom vs top third of training-period time in range, within each dataset, pooled thirds as a sensitivity check). Finding recorded: Prof. Watson's midterm feedback that the contribution is the situation-stratified evaluation method, which applies to any forecaster. H87 to H90 pre-registered with status testing before any training or scoring.
+notes: Week-start questions not asked; Tomer asked for this to run unattended. Notion not read. No files carried forward yet. Weeks 19_10 to 16_11 have no folders (midterm paper, slides and process documentation, in capstone/). Judgment calls are in the week README.

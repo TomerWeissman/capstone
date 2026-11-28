@@ -1,5 +1,7 @@
 # Overview: where the capstone stands
 
-Updated at the end of every week. Last updated: 2026-10-17 (week 12_10). Not yet confirmed by the user.
+Updated at the end of every week. Last updated: 2026-11-28 (week 23_11). Not yet confirmed by the user.
 
 The capstone is now a paper about where the uncertainty of a 60-minute glucose forecast lives, tested on 215 patients from 11 public studies, 153 of them in 8 studies held out for validation. Standard error bands are honest on average but wrong in specific glycemic situations; sizing bands by situation (level by trend) fixes that in every external study. A new noise floor shows the real remaining error is between patients, and an online per-patient scale, learned from errors seen an hour later, removes it, sharpens the bands, and needs no calibration data from the new patient. How large any single error will be is mostly unpredictable, and what makes a patient hard to forecast is how fast their glucose moves. The draft is in `work/12_10/docs/paper_draft.md`; next is turning it into the Oct 30 midterm submission.
+
+Since 12_10, the weeks went to the midterm deliverables: the initial paper, the slides and the process documentation (all in `capstone/`). Prof. Watson's midterm feedback was that the real contribution is the evaluation method itself, checking that a band is honest in each glucose situation and not just on average, for any forecaster. The paper is now being reframed around that method, starting with a 2x2x2 test in week 23_11 (measure, model, patient group).

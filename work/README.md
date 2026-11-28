@@ -18,6 +18,7 @@ Start here. One folder per week, named by the Monday that starts it (`28_9` is t
 | 28_9 | Sep 28 to Oct 4 | Plain model wins on interval quality; fine-tuning shows no clear gain | [28_9/](28_9/README.md) |
 | 5_10 | Oct 5 to 11 | Situation-aware bands confirmed on fresh data; autoencoder line closed | [5_10/](5_10/README.md) |
 | 12_10 | Oct 12 to 18 | Research program: 30 pre-registered tests, 11 studies, paper draft | [12_10/](12_10/README.md) |
+| 23_11 | Nov 23 to 29 | Reframe around the evaluation method: 2x2x2 test pre-registered (H87 to H90) | [23_11/](23_11/README.md) |
 
 ## How to read a week folder
 
