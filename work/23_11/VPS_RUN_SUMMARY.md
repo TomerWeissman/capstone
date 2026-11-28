@@ -87,13 +87,79 @@ The full list is in the README. The main ones:
 - **No second training seed.** Every verdict is single-seed.
 - `capstone/paper/` was not edited; proposed changes are in [docs/reframing_notes.md](docs/reframing_notes.md).
 
-## Panel60 replication (H91 to H94): in progress
+## Panel60 replication (H91 to H94)
 
-Pre-registered 2026-11-28 (commit 2c57f03), after the 10-dataset results were seen and before panel60 was built or trained. Same design and thresholds as H87 to H90, scored on the panel60 patients not in the original 153-patient panel; the full panel60 is a secondary check. Being set up and run by a separate agent (`scripts/panel60_*`, `results/panel60/`).
+Pre-registered 2026-11-28 (commit 2c57f03), after the 10-dataset results were seen and before panel60 was built or trained. Same design and thresholds as H87 to H90. Primary: the 280 panel60 patients not in the original 153-patient panel (40 in each of 7 studies; BrisT1D has no new patients), tag `p60new`, [results/panel60/verdict_inputs_p60new.md](results/panel60/verdict_inputs_p60new.md). Secondary: the full panel60 (433 patients, 8 studies), tag `p60all`, [verdict_inputs_p60all.md](results/panel60/verdict_inputs_p60all.md). Figures in `results/panel60/figures/`. One training seed per patient, so preliminary.
 
-- What ran: to be filled in.
-- How long: to be filled in.
-- H91: to be filled in.
-- H92: to be filled in.
-- H93: to be filled in.
-- H94: to be filled in.
+### What ran and how long
+
+From `results/panel60/pipeline.log` (one detached pipeline, `scripts/panel60_pipeline.sh`, `nice 10`, 2 threads):
+
+| Stage | What | Time |
+|---|---|---|
+| 1 | Build panel60 from MetaboNet v1.2 into `data/processed/metabonet_panel60/` (60 per study, BrisT1D 13 of 18 eligible) | 110 s |
+| 1b | Reuse check: the original 20 per study are identical in panel60 (all 8 studies pass), decision "reuse" | 2 s |
+| 2 | Temporal MLP for the 280 new patients | 475 s |
+| 3 | CNN-LSTM for the same 280 patients | 2,090 s |
+| 4a | Validation and test frames | 70 s |
+| 4b | Scoring p60new | 43 s |
+| 4c | Scoring p60all: crashed after 5 s, fixed, resumed | 61 s |
+| 4d, 4e | Verdicts, figures | 7 s, 7 s |
+
+Wall clock 10:51:41 to 11:43:50 UTC (about 52 minutes, including a planned stop after stage 1b and the stop at the 4c crash). Lowest available memory logged: 5,240 MB.
+
+### Verdicts (primary, p60new)
+
+**H91: not supported** (replicates H87). GARCH band, MLP minus CNN-LSTM.
+
+| Group | Average distance | Per-situation distance |
+|---|---|---|
+| worst third | -0.55 (-1.09 to +0.26) | -0.34 (-0.88 to +0.14) |
+| best third | -0.41 (-0.96 to +0.13) | +0.29 (-0.34 to +0.84) |
+
+**H92: not supported, neither model** (replicates H88). Worst minus best third.
+
+| Model | Per-situation gap | Average distance gap |
+|---|---|---|
+| CNN-LSTM | +0.02 (-0.90 to +0.89) | -0.49 (-1.45 to +0.54) |
+| temporal MLP | -0.61 (-1.39 to +0.13) | -0.62 (-1.30 to +0.34) |
+
+Observed dispersion 5.42 and 5.41 (CNN-LSTM), 5.17 and 5.81 (MLP), against noise floors of 0.84 to 0.97.
+
+**H93: inconclusive** (replicates H89).
+
+| Group | RMSE | Per-situation distance |
+|---|---|---|
+| worst third | +0.91 (+0.50 to +1.33) | -0.34 (-0.88 to +0.14) |
+| best third | +0.48 (+0.10 to +0.99) | +0.29 (-0.34 to +0.84) |
+
+Opposite order only in the worst third, and there the per-situation interval includes 0.
+
+**H94: supported (weak)** (same pattern as H90). Situation band minus GARCH, per-situation distance.
+
+| Model | Worst third | Best third | Studies below GARCH |
+|---|---|---|---|
+| CNN-LSTM | -0.24 (-1.73 to +1.08) | -1.74 (-2.93 to -0.19) | 7 of 7 |
+| temporal MLP | -0.64 (-1.88 to +0.76) | -2.58 (-3.54 to -1.04) | 7 of 7 |
+
+The rule needs 6 of 7 studies, because BrisT1D has no new patients. OhioT1DM is not in this run, so the pass by the letter does not depend on it, as H90's did; and the weak part, the worst third within noise, replicates too. By group: 5 of 7 (CNN-LSTM) and 6 of 7 (MLP) studies in the worst third, 6 of 7 for both in the best third.
+
+### Secondary check (p60all, full panel60, 433 patients)
+
+Same four verdicts. H91: per-situation -0.35 (-0.75 to +0.00) worst, +0.01 (-0.51 to +0.50) best. H92: -0.09 (-0.81 to +0.59) CNN-LSTM, -0.45 (-1.05 to +0.21) MLP. H93: worst-third RMSE +0.64 (+0.30 to +0.97) vs per-situation -0.35 (-0.75 to +0.00). H94: best -2.04 (-3.25 to -0.85) and -2.77 (-3.66 to -1.50), worst -0.81 (-2.02 to +0.29) and -0.99 (-2.09 to +0.14), 8 of 8 studies for both models. This check reuses the original 20 per study, so it overlaps the main run.
+
+### Exploratory (not pre-registered), p60new
+
+- The situation band again under-covers the worst third (75.1% CNN-LSTM, 75.0% MLP) and over-covers the best (82.9%, 82.7%).
+- Pooling again hides this: per-situation distance 1.84 and 1.44 on all new patients, against 5.30 and 4.55 in the worst third and 3.78 and 3.23 in the best.
+- The worst-minus-best per-situation gap with the situation band is in the same direction as in the main run but smaller, with intervals including 0: +1.52 (-0.26 to +2.82) CNN-LSTM, +1.32 (-0.36 to +2.82) MLP. Here it comes from the coverage offset; the situation band's dispersion is lower in the worst third than in the best (2.80 vs 3.32, 2.20 vs 2.64).
+
+### Judgment calls
+
+- Original 20 per study reused after the reuse check passed; only the 280 new patients were trained.
+- Seeds: CNN-LSTM `crc32(f"{source}-{sid}")`, as the original panel; temporal MLP `crc32(f"panel60:{source}-{sid}-mlp")`. 280 distinct seeds per model.
+- New runs named `panel60_<Src>_{cnn_lstm,temporal_mlp}_rep`; the old partial `panel60_<Src>_cnn_lstm_v0` folders from October were left untouched.
+- H94's per-study part judged as 6 of 7, per its pre-registered clause for studies with no new patients.
+- Stage 4c crash: the full-panel60 scoring asked for a BrisT1D `_rep` run that does not exist. `panel60_setup` in `score_2x2x2.py` now skips the `_rep` run for a study with no new patients; the pipeline resumed from 4c.
+- H94 labelled "Supported (weak)", matching H90.
+- `data/processed/metabonet_panel60/` is local data, gitignored. The `_rep` checkpoints are not gitignored.

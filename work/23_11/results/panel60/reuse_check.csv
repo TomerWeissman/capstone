@@ -1,0 +1,9 @@
+source,orig_patients,orig_in_panel60,panel60_patients,new_patients,rows_orig,rows_panel60_same_patients,metadata_same,same_columns,same_order,same_keys,other_columns_identical,cgm_nan_same,cgm_rows_differing,cgm_max_abs_diff,pass
+Loop,20,20,60,40,256198,256198,True,True,True,True,True,True,35,5.684341886080802e-14,True
+DCLP3,20,20,60,40,255373,255373,True,True,True,True,True,True,16,2.842170943040401e-14,True
+DCLP5,20,20,60,40,256049,256049,True,True,True,True,True,True,25,2.842170943040401e-14,True
+PEDAP,20,20,60,40,257221,257221,True,True,True,True,True,True,21,5.684341886080802e-14,True
+Flair,20,20,60,40,248347,248347,True,True,True,True,True,True,47,5.684341886080802e-14,True
+IOBP2,20,20,60,40,255754,255754,True,True,True,True,True,True,36,5.684341886080802e-14,True
+ReplaceBG,20,20,60,40,254587,254587,True,True,True,True,True,True,19,5.684341886080802e-14,True
+BrisT1D,13,13,13,0,166251,166251,True,True,True,True,True,True,8,2.842170943040401e-14,True

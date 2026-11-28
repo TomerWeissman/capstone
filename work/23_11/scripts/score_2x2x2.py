@@ -27,6 +27,13 @@ Run:    python work/23_11/scripts/score_2x2x2.py                         (the 10
         python work/23_11/scripts/score_2x2x2.py --datasets azt1d hupa_ucm ohiot1dm panel:Loop ...   (tag <n>ds)
         python work/23_11/scripts/score_2x2x2.py --verdicts [--datasets ...] (rewrite verdict_inputs from saved CSVs)
         SCORE_TEST_OUT=<scratch dir> python work/23_11/scripts/score_2x2x2.py --test   (plumbing test, cached CNN-LSTM frames)
+        python work/23_11/scripts/score_2x2x2.py --panel60 new --tag p60new [--reuse-original] [--verdicts]
+        python work/23_11/scripts/score_2x2x2.py --panel60 all --tag p60all [--reuse-original] [--verdicts]
+        (panel60 replication, H91 to H94; outputs go to work/23_11/results/panel60/ unless --out is given.
+         "new": only panel60 patients not in data/processed/metabonet_panel/metadata.csv, studies with none dropped;
+         "all": every panel60 patient. Runs panel60_<Src>_{cnn_lstm,temporal_mlp}_rep; with --reuse-original the
+         original 20 per study come from panel_<Src>_{cnn_lstm,temporal_mlp}_v0 (their cached panel:<Src> frames).
+         Bands are calibrated on the validation windows of the patients scored in each study.)
 Writes (TAG = e.g. 10ds): work/23_11/results/tir_groups_2x2x2_TAG.csv, cells_2x2x2_TAG.csv, diffs_2x2x2_TAG.csv,
         per_dataset_2x2x2_TAG.csv, pooled_thirds_2x2x2_TAG.csv, h90_per_dataset_2x2x2_TAG.csv, lodo_2x2x2_TAG.csv,
         verdict_inputs_TAG.md, score_2x2x2_TAG.log
@@ -57,7 +64,9 @@ PANEL = ["Loop", "DCLP3", "DCLP5", "PEDAP", "Flair", "IOBP2", "ReplaceBG", "Bris
 # tag (default "<n>ds", e.g. "10ds") in their file names and a run_tag column, so a rerun on more datasets
 # does not overwrite these.
 DATASETS = ["azt1d", "hupa_ucm", *[f"panel:{s}" for s in PANEL]]
-LABEL = {"azt1d": "AZT1D", "hupa_ucm": "HUPA-UCM", "ohiot1dm": "OhioT1DM", **{f"panel:{s}": s for s in PANEL}, "all": "all datasets"}
+LABEL = {"azt1d": "AZT1D", "hupa_ucm": "HUPA-UCM", "ohiot1dm": "OhioT1DM", **{f"panel:{s}": s for s in PANEL},
+         **{f"panel60:{s}": s for s in PANEL}, "all": "all datasets"}
+PANEL_PREFIX = "panel:"  # "panel60:" in --panel60 mode; the held-out studies of H90 / H94
 LEVEL, MIN_N, TRAIN_SHARE = 0.8, 30, 0.64
 N_BOOT = 1000
 BOOT_SEED = 23112026  # this script's bootstrap only
@@ -69,6 +78,7 @@ GROUPS = ["worst", "best", "all"]
 TAG = f"{len(DATASETS)}ds"
 MEASURES = ["avg_distance", "situation_distance", "rmse", "width", "coverage"]
 OUT = WEEK / "results"
+ORIG_META = ROOT / "data" / "processed" / "metabonet_panel" / "metadata.csv"
 
 
 def cnn_run(name):
@@ -116,8 +126,19 @@ def tir_table(datasets, keep):
 
 # ---- per-patient, per-situation counts ----
 
-def test_rows(name, model, run_override=None):
-    v, t = uq_frames.frames(name, run_override or RUN[model](name))
+def test_rows(name, model, run_override=None, allowed=None):
+    """run_override: a run name, or a list of (frames dataset name, run) whose frames are stacked before the bands
+    are calibrated. allowed: if given, the set of patient ids (str) kept, also before calibration."""
+    spec = run_override or RUN[model](name)
+    if isinstance(spec, str):
+        v, t = uq_frames.frames(name, spec)
+    else:
+        parts = [uq_frames.frames(fn, run) for fn, run in spec]
+        v = pd.concat([p[0] for p in parts], ignore_index=True)
+        t = pd.concat([p[1] for p in parts], ignore_index=True)
+    if allowed is not None:
+        v = v[v.subject_id.astype(str).isin(allowed)].reset_index(drop=True)
+        t = t[t.subject_id.astype(str).isin(allowed)].reset_index(drop=True)
     d = pd.DataFrame({"dataset": name, "model": model, "subject_id": t.subject_id.astype(str).to_numpy(),
                       "cell": t.cell.to_numpy().astype(int), "sq": (t.resid.to_numpy() ** 2)})
     for b, m in BANDS.items():
@@ -195,13 +216,13 @@ def floor_for(rows, band, members):
 
 # ---- main scoring ----
 
-def score(datasets, run_overrides, n_boot, out, with_floor=True):
+def score(datasets, run_overrides, n_boot, out, with_floor=True, allowed=None):
     t0 = time.time()
     rows = []
     for name in datasets:
         for m in MODELS:
             ts = time.time()
-            rows.append(test_rows(name, m, run_overrides.get((name, m))))
+            rows.append(test_rows(name, m, run_overrides.get((name, m)), (allowed or {}).get(name)))
             log(f"frames + bands {LABEL[name]} {m}: {len(rows[-1])} test windows, {rows[-1].subject_id.nunique()} patients ({time.time() - ts:.0f}s)")
     R = pd.concat(rows, ignore_index=True)
     keep = {}
@@ -305,7 +326,7 @@ def score(datasets, run_overrides, n_boot, out, with_floor=True):
 
     # H90 per dataset (all patients of each held-out study, as in H54), plus per group
     h90 = diffs[(diffs.kind == "band: situation - GARCH") & (diffs.scheme == "within") & (diffs.measure == "situation_distance")
-                & diffs.scope.isin([f"panel:{s}" for s in PANEL])].copy()
+                & diffs.scope.isin([f"{PANEL_PREFIX}{s}" for s in PANEL])].copy()
     h90["situation_below_garch"] = h90.estimate < 0
 
     within = cells[cells.scheme == "within"]
@@ -363,7 +384,11 @@ def verdicts(out):
         swing = (x - base).abs()
         return f"leave-one-dataset-out {x.min():+.2f} to {x.max():+.2f} (biggest swing when dropping {LABEL.get(swing.idxmax(), swing.idxmax())})", x, base
 
-    L = ["# Verdict inputs for H87 to H90 (2x2x2 experiment)", "",
+    L = ["# Verdict inputs for H87 to H90 (2x2x2 experiment)", ""]
+    if PANEL_PREFIX == "panel60:":
+        L += [f"Panel60 replication ({'primary: new patients only' if TAG == 'p60new' else 'secondary: full panel60' if TAG == 'p60all' else TAG}): "
+              "the H87 to H90 sections below are the inputs for H91 to H94 (same rules).", ""]
+    L += [
          f"Run tag `{TAG}` (datasets: {', '.join(LABEL.get(d, d) for d in dsets)}). Generated by `work/23_11/scripts/score_2x2x2.py --verdicts` from the saved CSVs in this folder. "
          "All coverage measures in percentage points (pts), RMSE and width in mg/dL. 80% bands, test windows only, "
          "bands calibrated on validation windows of each dataset. Differences are temporal MLP minus CNN-LSTM, worst third minus best third, "
@@ -481,19 +506,23 @@ def verdicts(out):
     cnt = {}
     for m in MODELS:
         cnt[m] = int(hh[hh.model == m].situation_below_garch.sum())
+    n_st = hh.scope.nunique()  # 8 held-out studies; fewer in panel60 "new" if a study has no new patients
+    need = 7 if n_st == 8 else n_st - 1  # H94: all but one of the studies that have patients
     for s_ in PANEL:
-        d = f"panel:{s_}"
+        d = f"{PANEL_PREFIX}{s_}"
         if d not in set(hh.scope):
             continue
         rr = {m: hh[(hh.scope == d) & (hh.model == m)].iloc[0] for m in MODELS}
         n = int(cells[(cells.scope == d) & (cells.group == "all") & (cells.measure == "rmse")].n_patients.iloc[0])
         L.append(f"| {s_} | {n} | {fmt(rr['CNN-LSTM'])} | {fmt(rr['temporal MLP'])} |")
-    L.append(f"| studies where situation < GARCH | | {cnt['CNN-LSTM']} of 8 | {cnt['temporal MLP']} of 8 |")
+    L.append(f"| studies where situation < GARCH | | {cnt['CNN-LSTM']} of {n_st} | {cnt['temporal MLP']} of {n_st} |")
     for gr in ["worst", "best"]:
         hg = h90[h90.group == gr]
-        L.append(f"| by group ({gr} third only) | | {int(hg[hg.model == 'CNN-LSTM'].situation_below_garch.sum())} of 8 | "
-                 f"{int(hg[hg.model == 'temporal MLP'].situation_below_garch.sum())} of 8 |")
-    v90 = "supported" if all(ok_comb) and cnt["temporal MLP"] >= 7 else "not supported"
+        L.append(f"| by group ({gr} third only) | | {int(hg[hg.model == 'CNN-LSTM'].situation_below_garch.sum())} of {n_st} | "
+                 f"{int(hg[hg.model == 'temporal MLP'].situation_below_garch.sum())} of {n_st} |")
+    if n_st != 8:
+        L.append(f"\nOnly {n_st} studies have patients here, so the per-study part needs {need} of {n_st} (H94 rule).")
+    v90 = "supported" if all(ok_comb) and cnt["temporal MLP"] >= need else "not supported"
     L += ["", f"**Draft verdict H90: {v90}.**", ""]
 
     # sensitivity
@@ -580,18 +609,52 @@ def verdicts(out):
     print("\n".join(L[-6:]))
 
 
+def panel60_setup(which, reuse):
+    """Datasets, run overrides and patient filters for the panel60 replication."""
+    meta60 = pd.read_csv(ROOT / "data" / "processed" / "metabonet_panel60" / "metadata.csv")
+    orig = set(pd.read_csv(ORIG_META).subject_id.astype(str))
+    datasets, overrides, allowed = [], {}, {}
+    for s in PANEL:
+        name = f"panel60:{s}"
+        sids = set(meta60[meta60.source == s].subject_id.astype(str))
+        if which == "new":
+            sids -= orig
+        if not sids:
+            log(f"{name}: no patients for --panel60 {which}; study dropped")
+            continue
+        datasets.append(name)
+        allowed[name] = sids
+        has_new = bool(sids - orig)  # BrisT1D has no patients beyond the original panel, so no _rep run
+        for m, arch, v0 in (("CNN-LSTM", "cnn_lstm", cnn_run), ("temporal MLP", "temporal_mlp", mlp_run)):
+            spec = [(name, f"panel60_{s}_{arch}_rep")] if has_new else []
+            if which == "all" and reuse:
+                spec.append((f"panel:{s}", v0(f"panel:{s}")))  # the original 20, cached frames of the 11ds run
+            overrides[(name, m)] = spec
+    return datasets, overrides, allowed
+
+
 def main():
-    global DATASETS, NULL_REP, TAG
+    global DATASETS, NULL_REP, TAG, PANEL_PREFIX
     ap = argparse.ArgumentParser()
     ap.add_argument("--datasets", nargs="+", default=DATASETS, help="dataset names, e.g. azt1d hupa_ucm ohiot1dm panel:Loop")
     ap.add_argument("--tag", default=None, help="output file suffix (default <n>ds)")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--verdicts", action="store_true")
+    ap.add_argument("--panel60", choices=["new", "all"], default=None, help="panel60 replication mode (H91 to H94)")
+    ap.add_argument("--reuse-original", action="store_true", help="panel60 all: original 20 per study from the _v0 runs")
+    ap.add_argument("--out", type=Path, default=None, help="output dir (default work/23_11/results, panel60: results/panel60)")
     a = ap.parse_args()
     DATASETS = list(a.datasets)
     TAG = a.tag or f"{len(DATASETS)}ds"
+    out_dir = a.out or (OUT / "panel60" if a.panel60 else OUT)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    overrides, allowed = {}, None
+    if a.panel60:
+        PANEL_PREFIX = "panel60:"
+        TAG = a.tag or f"p60{a.panel60}"
+        DATASETS, overrides, allowed = panel60_setup(a.panel60, a.reuse_original)
     if a.verdicts:
-        verdicts(OUT)
+        verdicts(out_dir)
         return
     t0 = time.time()
     if a.test:
@@ -602,10 +665,12 @@ def main():
         score(DATASETS, overrides, 200, out)
         verdicts(out)
     else:
-        out = OUT
+        out = out_dir
         log(f"start; datasets {DATASETS}; tag {TAG}; bootstrap {N_BOOT} resamples seed {BOOT_SEED}; "
-            f"noise floor {NULL_REP} shifts seed {NULL_SEED}")
-        score(DATASETS, {}, N_BOOT, out)
+            f"noise floor {NULL_REP} shifts seed {NULL_SEED}"
+            + (f"; panel60 {a.panel60}, reuse original {a.reuse_original}, patients "
+               f"{ {LABEL[k]: len(v) for k, v in allowed.items()} }" if a.panel60 else ""))
+        score(DATASETS, overrides, N_BOOT, out, allowed=allowed)
         verdicts(out)
     log(f"total run time {time.time() - t0:.0f}s")
     (out / f"score_2x2x2_{TAG}.log").write_text("\n".join(LOG_LINES) + "\n")

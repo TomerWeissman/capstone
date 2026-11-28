@@ -1,0 +1,117 @@
+[2026-11-28 10:51:41] ==== pipeline start (pid 43526, nice 10, python /home/username/capstone_venv/bin/python); free -m: total 7935 used 1362 free 833 available 6572 MB
+[2026-11-28 10:51:41] stage 1 (build panel60): start; free -m: total 7935 used 1362 free 833 available 6572 MB
+[2026-11-28 10:51:41]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/build_metabonet_panel.py 60 --chunk 20 --min-avail-mb 1000
+[2026-11-28 10:53:31] stage 1 (build panel60): exit 0 after 110 s; free -m: total 7935 used 1469 free 907 available 6466 MB
+  build: Loop: 60 patients from 835 eligible (30s)
+  build: DCLP3: 60 patients from 112 eligible (41s)
+  build: DCLP5: 60 patients from 100 eligible (54s)
+  build: PEDAP: 60 patients from 63 eligible (66s)
+  build: Flair: 60 patients from 113 eligible (83s)
+  build: IOBP2: 60 patients from 314 eligible (89s)
+  build: ReplaceBG: 60 patients from 208 eligible (106s)
+  build: BrisT1D: 13 patients from 18 eligible (109s)
+  build: runtime 109s
+[2026-11-28 10:53:31] stage 1b (reuse check): start; free -m: total 7935 used 1469 free 907 available 6466 MB
+[2026-11-28 10:53:31]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/panel60_reuse_check.py
+[2026-11-28 10:53:33] stage 1b (reuse check): exit 0 after 2 s; free -m: total 7935 used 1398 free 978 available 6537 MB
+[2026-11-28 10:53:33] STOP_AFTER=1b: stopping as asked
+[2026-11-28 10:56:37] ==== pipeline start (pid 43897, nice 10, python /home/username/capstone_venv/bin/python); free -m: total 7935 used 1361 free 1013 available 6574 MB
+[2026-11-28 10:56:37] stage 1 (build panel60): done earlier, skipped
+  build: Loop: 60 patients from 835 eligible (30s)
+  build: DCLP3: 60 patients from 112 eligible (41s)
+  build: DCLP5: 60 patients from 100 eligible (54s)
+  build: PEDAP: 60 patients from 63 eligible (66s)
+  build: Flair: 60 patients from 113 eligible (83s)
+  build: IOBP2: 60 patients from 314 eligible (89s)
+  build: ReplaceBG: 60 patients from 208 eligible (106s)
+  build: BrisT1D: 13 patients from 18 eligible (109s)
+  build: runtime 109s
+[2026-11-28 10:56:37] stage 1b (reuse check): start; free -m: total 7935 used 1361 free 1013 available 6573 MB
+[2026-11-28 10:56:37]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/panel60_reuse_check.py
+[2026-11-28 10:56:39] stage 1b (reuse check): exit 0 after 2 s; free -m: total 7935 used 1376 free 998 available 6559 MB
+  decision: reuse; new patients per study: Loop 40, DCLP3 40, DCLP5 40, PEDAP 40, Flair 40, IOBP2 40, ReplaceBG 40, BrisT1D 0; total new 280
+[2026-11-28 10:56:39] reuse decision: reuse -> train --which new
+[2026-11-28 10:56:40] stage 2 (train temporal MLP (new)): start; free -m: total 7935 used 1376 free 998 available 6559 MB
+[2026-11-28 10:56:40]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/train_panel60.py temporal_mlp --which new
+[2026-11-28 10:58:37]   [mem] free -m: total 7935 used 2694 free 221 available 5240 MB
+[2026-11-28 11:00:37]   [mem] free -m: total 7935 used 1918 free 1355 available 6017 MB
+[2026-11-28 11:02:37]   [mem] free -m: total 7935 used 1916 free 1336 available 6018 MB
+[2026-11-28 11:04:35] stage 2 (train temporal MLP (new)): exit 0 after 475 s; free -m: total 7935 used 1447 free 1797 available 6488 MB
+[2026-11-28 11:04:35]   [2026-11-28 11:04:34 +    473s] finished: 280 trained in 473s
+[2026-11-28 11:04:35] stage 3 (train CNN-LSTM (new)): start; free -m: total 7935 used 1447 free 1797 available 6488 MB
+[2026-11-28 11:04:35]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/train_panel60.py cnn_lstm --which new
+[2026-11-28 11:04:37]   [mem] free -m: total 7935 used 1649 free 1592 available 6286 MB
+[2026-11-28 11:06:37]   [mem] free -m: total 7935 used 2028 free 1203 available 5907 MB
+[2026-11-28 11:08:37]   [mem] free -m: total 7935 used 1897 free 1333 available 6038 MB
+[2026-11-28 11:10:37]   [mem] free -m: total 7935 used 1957 free 1270 available 5977 MB
+[2026-11-28 11:12:37]   [mem] free -m: total 7935 used 1975 free 1252 available 5960 MB
+[2026-11-28 11:14:37]   [mem] free -m: total 7935 used 1976 free 1250 available 5959 MB
+[2026-11-28 11:16:37]   [mem] free -m: total 7935 used 1959 free 1265 available 5975 MB
+[2026-11-28 11:18:37]   [mem] free -m: total 7935 used 1967 free 1256 available 5967 MB
+[2026-11-28 11:20:37]   [mem] free -m: total 7935 used 1892 free 1331 available 6042 MB
+[2026-11-28 11:22:37]   [mem] free -m: total 7935 used 1903 free 1319 available 6031 MB
+[2026-11-28 11:24:38]   [mem] free -m: total 7935 used 1944 free 1277 available 5991 MB
+[2026-11-28 11:26:38]   [mem] free -m: total 7935 used 1960 free 1261 available 5975 MB
+[2026-11-28 11:28:38]   [mem] free -m: total 7935 used 1981 free 1238 available 5954 MB
+[2026-11-28 11:30:38]   [mem] free -m: total 7935 used 1968 free 1251 available 5966 MB
+[2026-11-28 11:32:38]   [mem] free -m: total 7935 used 1983 free 1235 available 5952 MB
+[2026-11-28 11:34:38]   [mem] free -m: total 7935 used 1967 free 1250 available 5967 MB
+[2026-11-28 11:36:38]   [mem] free -m: total 7935 used 1885 free 1332 available 6050 MB
+[2026-11-28 11:38:38]   [mem] free -m: total 7935 used 1847 free 1368 available 6087 MB
+[2026-11-28 11:39:25] stage 3 (train CNN-LSTM (new)): exit 0 after 2090 s; free -m: total 7935 used 1342 free 1873 available 6592 MB
+[2026-11-28 11:39:25]   [2026-11-28 11:39:23 +   2086s] finished: 280 trained in 2086s
+[2026-11-28 11:39:25] stage 4a (frames): start; free -m: total 7935 used 1342 free 1873 available 6592 MB
+[2026-11-28 11:39:25]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/panel60_frames.py --reuse-original
+[2026-11-28 11:40:35] stage 4a (frames): exit 0 after 70 s; free -m: total 7935 used 1339 free 1783 available 6596 MB
+[2026-11-28 11:40:35] stage 4b (score p60new (primary)): start; free -m: total 7935 used 1339 free 1783 available 6596 MB
+[2026-11-28 11:40:35]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/score_2x2x2.py --panel60 new --tag p60new
+[2026-11-28 11:40:38]   [mem] free -m: total 7935 used 1783 free 1339 available 6152 MB
+[2026-11-28 11:41:18] stage 4b (score p60new (primary)): exit 0 after 43 s; free -m: total 7935 used 1355 free 1767 available 6580 MB
+[2026-11-28 11:41:18] stage 4c (score p60all (secondary)): start; free -m: total 7935 used 1355 free 1766 available 6580 MB
+[2026-11-28 11:41:18]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/score_2x2x2.py --panel60 all --tag p60all --reuse-original
+[2026-11-28 11:41:23] stage 4c (score p60all (secondary)): exit 1 after 5 s; free -m: total 7935 used 1596 free 1526 available 6339 MB
+[2026-11-28 11:41:23] STOP: stage 4c failed; pipeline stopped
+[2026-11-28 11:42:35] ==== pipeline start (pid 45550, nice 10, python /home/username/capstone_venv/bin/python); free -m: total 7935 used 1411 free 1710 available 6524 MB
+[2026-11-28 11:42:35] stage 1 (build panel60): done earlier, skipped
+  build: Loop: 60 patients from 835 eligible (30s)
+  build: DCLP3: 60 patients from 112 eligible (41s)
+  build: DCLP5: 60 patients from 100 eligible (54s)
+  build: PEDAP: 60 patients from 63 eligible (66s)
+  build: Flair: 60 patients from 113 eligible (83s)
+  build: IOBP2: 60 patients from 314 eligible (89s)
+  build: ReplaceBG: 60 patients from 208 eligible (106s)
+  build: BrisT1D: 13 patients from 18 eligible (109s)
+  build: runtime 109s
+[2026-11-28 11:42:35] stage 1b (reuse check): done earlier, skipped
+  decision: reuse; new patients per study: Loop 40, DCLP3 40, DCLP5 40, PEDAP 40, Flair 40, IOBP2 40, ReplaceBG 40, BrisT1D 0; total new 280
+[2026-11-28 11:42:35] reuse decision: reuse -> train --which new
+[2026-11-28 11:42:35] stage 2 (train temporal MLP (new)): done earlier, skipped
+[2026-11-28 11:42:35]   [2026-11-28 11:04:34 +    473s] finished: 280 trained in 473s
+[2026-11-28 11:42:35] stage 3 (train CNN-LSTM (new)): done earlier, skipped
+[2026-11-28 11:42:35]   [2026-11-28 11:39:23 +   2086s] finished: 280 trained in 2086s
+[2026-11-28 11:42:35] stage 4a (frames): done earlier, skipped
+[2026-11-28 11:42:35] stage 4b (score p60new (primary)): done earlier, skipped
+[2026-11-28 11:42:35] stage 4c (score p60all (secondary)): start; free -m: total 7935 used 1413 free 1709 available 6522 MB
+[2026-11-28 11:42:35]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/score_2x2x2.py --panel60 all --tag p60all --reuse-original
+[2026-11-28 11:43:36] stage 4c (score p60all (secondary)): exit 0 after 61 s; free -m: total 7935 used 1364 free 1757 available 6570 MB
+[2026-11-28 11:43:36] stage 4d (verdicts): start; free -m: total 7935 used 1365 free 1757 available 6570 MB
+[2026-11-28 11:43:36]   cmd: bash -c '/home/username/capstone_venv/bin/python' '/home/username/capstone/work/23_11/scripts/score_2x2x2.py' --panel60 new --tag p60new --verdicts &&   '/home/username/capstone_venv/bin/python' '/home/username/capstone/work/23_11/scripts/score_2x2x2.py' --panel60 all --tag p60all --reuse-original --verdicts
+[2026-11-28 11:43:43] stage 4d (verdicts): exit 0 after 7 s; free -m: total 7935 used 1382 free 1739 available 6552 MB
+  p60new: ## Summary of draft verdicts
+  p60new: 
+  p60new: - H87: not supported
+  p60new: - H88: not supported
+  p60new: - H89: inconclusive
+  p60new: - H90: supported
+  p60new: 
+  p60all: ## Summary of draft verdicts
+  p60all: 
+  p60all: - H87: not supported
+  p60all: - H88: not supported
+  p60all: - H89: inconclusive
+  p60all: - H90: supported
+  p60all: 
+[2026-11-28 11:43:43] stage 4e (figures): start; free -m: total 7935 used 1382 free 1739 available 6552 MB
+[2026-11-28 11:43:43]   cmd: bash -c for t in p60new p60all; do '/home/username/capstone_venv/bin/python' '/home/username/capstone/work/23_11/scripts/figures_2x2x2.py' --tag $t   --results '/home/username/capstone/work/23_11/results/panel60' --figures '/home/username/capstone/work/23_11/results/panel60/figures' || exit 1; done
+[2026-11-28 11:43:50] stage 4e (figures): exit 0 after 7 s; free -m: total 7935 used 1431 free 1689 available 6504 MB
+[2026-11-28 11:43:50] ==== pipeline finished; free -m: total 7935 used 1431 free 1689 available 6504 MB

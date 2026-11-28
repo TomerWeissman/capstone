@@ -1,0 +1,28 @@
+[2026-11-28 11:40:37] panel60:BrisT1D: no patients for --panel60 new; study dropped
+[2026-11-28 11:40:37] start; datasets ['panel60:Loop', 'panel60:DCLP3', 'panel60:DCLP5', 'panel60:PEDAP', 'panel60:Flair', 'panel60:IOBP2', 'panel60:ReplaceBG']; tag p60new; bootstrap 1000 resamples seed 23112026; noise floor 50 shifts seed 23112027; panel60 new, reuse original False, patients {'Loop': 40, 'DCLP3': 40, 'DCLP5': 40, 'PEDAP': 40, 'Flair': 40, 'IOBP2': 40, 'ReplaceBG': 40}
+[2026-11-28 11:40:37] frames + bands Loop CNN-LSTM: 102359 test windows, 40 patients (0s)
+[2026-11-28 11:40:37] frames + bands Loop temporal MLP: 102359 test windows, 40 patients (0s)
+[2026-11-28 11:40:37] frames + bands DCLP3 CNN-LSTM: 101717 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands DCLP3 temporal MLP: 101717 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands DCLP5 CNN-LSTM: 102028 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands DCLP5 temporal MLP: 102028 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands PEDAP CNN-LSTM: 101989 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands PEDAP temporal MLP: 101989 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands Flair CNN-LSTM: 99015 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands Flair temporal MLP: 99015 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands IOBP2 CNN-LSTM: 101491 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands IOBP2 temporal MLP: 101491 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands ReplaceBG CNN-LSTM: 101318 test windows, 40 patients (0s)
+[2026-11-28 11:40:38] frames + bands ReplaceBG temporal MLP: 101318 test windows, 40 patients (0s)
+[2026-11-28 11:40:44] patients: 280; per group (within-dataset thirds): {'worst': 98, 'best': 91, 'middle': 91}
+[2026-11-28 11:40:47] cells within Loop done (10s)
+[2026-11-28 11:40:49] cells within DCLP3 done (12s)
+[2026-11-28 11:40:52] cells within DCLP5 done (15s)
+[2026-11-28 11:40:54] cells within PEDAP done (17s)
+[2026-11-28 11:40:57] cells within Flair done (20s)
+[2026-11-28 11:40:59] cells within IOBP2 done (22s)
+[2026-11-28 11:41:02] cells within ReplaceBG done (25s)
+[2026-11-28 11:41:12] cells within all datasets done (35s)
+[2026-11-28 11:41:16] cells pooled all datasets done (39s)
+[2026-11-28 11:41:16] scoring done in 39s
+[2026-11-28 11:41:17] total run time 40s

@@ -39,7 +39,7 @@ MEAS = {"avg_distance": ("Average coverage distance", "points from 80%"),
 
 
 def lab(d):
-    return LABEL.get(d, d.replace("panel:", ""))
+    return LABEL.get(d, d.replace("panel60:", "").replace("panel:", ""))
 
 
 def err(est, lo, hi):
