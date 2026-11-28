@@ -25,7 +25,7 @@ Derived from MetaboNet (not a new import):
 - **MetaboNet panel** (`data/processed/metabonet_panel/`, regenerable, not in git): 153 patients from Loop, DCLP3, DCLP5, PEDAP, Flair, IOBP2, ReplaceBG, BrisT1D (20 per study; BrisT1D 13), the best 45-day CGM stretch per patient. Built Oct 17, 2026 by `work/12_10/scripts/build_metabonet_panel.py`. MetaboNet's public subset is for non-commercial research; JAEB-hosted studies follow JAEB terms of use, others CC BY 4.0 (MetaboNet-Bench, arXiv:2606.18640).
 
 Not on disk:
-- **OhioT1DM**: accessed only through MetaboNet (v1.2 since 2026-11-28, `source_file = OhioT1DM`, 12 patients), under the MetaboNet Terms of Use and the OhioT1DM license listed on metabo-net.org. A direct access request to the dataset owners was sent about Sep 8 and had no reply as of Oct 4 (Notion journal).
+- **OhioT1DM**: accessed only through MetaboNet (v1.2 since 2026-11-28, `source_file = OhioT1DM`, 12 patients), under the MetaboNet Terms of Use and the OhioT1DM license listed on metabo-net.org. A direct access request to the dataset owners was sent about Sep 8, and a reply was received (date and terms not recorded here). The data used is still the MetaboNet v1.2 copy.
 - **ML-Glucose** ([arXiv:2507.14077](https://arxiv.org/html/2507.14077v1)): considered on Sep 10 and never imported.
 
 ## How to add a dataset

@@ -47,7 +47,7 @@ The per-situation unevenness is real in every cell (observed dispersion 5.70 and
 | worst third | +0.70 (+0.13 to +1.38) | -0.13 (-0.54 to +0.48) |
 | best third | +0.29 (-0.04 to +0.61) | -0.12 (-0.99 to +0.37) |
 
-**H90: supported by the letter of the rule, but fragile.** All four point estimates are below 0, and the situation band beats GARCH in 8 of 8 held-out MetaboNet panel studies for both models (the same 8 studies as H54 in 12_10; per-study count over all patients of each study).
+**H90: supported (weak), by the letter of the rule, but fragile.** All four point estimates are below 0, and the situation band beats GARCH in 8 of 8 held-out MetaboNet panel studies for both models (the same 8 studies as H54 in 12_10; per-study count over all patients of each study).
 
 | Model | Worst third | Best third |
 |---|---|---|
@@ -71,7 +71,7 @@ Why fragile: the worst-third intervals include 0; on 10 datasets the worst-third
 The full list is in the README. The main ones:
 
 - 11 datasets is the main run, because Tomer asked for OhioT1DM in the main experiment and the brief said to include it if the file was obtained. The 10-dataset results were seen first and are reported as a sensitivity check.
-- H90 is recorded as "Supported" by the letter of the pre-registered rule (point estimates, not intervals), with the fragility stated in the register.
+- H90 is recorded as "Supported (weak)" (label confirmed by Tomer; H94 on panel60 is the real test) by the letter of the pre-registered rule (point estimates, not intervals), with the fragility stated in the register.
 - Model A (CNN-LSTM) was used as is, although its AZT1D and HUPA-UCM runs used seed 0 for every patient. The temporal MLP uses one seed per patient, `crc32(f"{dataset}-{sid}-mlp") % 2**31`.
 - Patient groups: time in range on each patient's first 64% of rows, thirds within each dataset; pooled thirds as a sensitivity check (no verdict changes).
 - Bootstrap: patients resampled within each dataset and group, 1000 resamples, seed 23112026; paired across models and bands, independent across groups. Percentile intervals are the main ones; basic intervals change no verdict. 1 of 944 differences has its point estimate outside the percentile interval (ReplaceBG, CNN-LSTM, situation minus GARCH, -4.51 vs -4.36 to -1.81); it does not change the H90 count.
