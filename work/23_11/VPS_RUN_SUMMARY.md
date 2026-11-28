@@ -163,3 +163,41 @@ Same four verdicts. H91: per-situation -0.35 (-0.75 to +0.00) worst, +0.01 (-0.5
 - Stage 4c crash: the full-panel60 scoring asked for a BrisT1D `_rep` run that does not exist. `panel60_setup` in `score_2x2x2.py` now skips the `_rep` run for a study with no new patients; the pipeline resumed from 4c.
 - H94 labelled "Supported (weak)", matching H90.
 - `data/processed/metabonet_panel60/` is local data, gitignored. The `_rep` checkpoints are not gitignored.
+
+## Benchmark study (H95 to H98)
+
+Question: does the per-situation coverage measure tell genuinely different probabilistic forecasters (point forecaster plus band method) apart where the average-coverage measure does not? Two phases, with the plan fixed before any scoring ([docs/benchmark_exploration_plan.md](docs/benchmark_exploration_plan.md), commit 5fab72f). One training seed per patient, so everything here is preliminary.
+
+### Phase 1: exploration (11 development datasets, 215 patients; commit 6ddfe49)
+
+`scripts/benchmark_explore.py`: built persistence and 30-minute linear-extrapolation frames for the 11 datasets and pooled-model frames for the 8 panel studies (140 s), then scored 1,285 comparisons (9 forecasters, 7 band methods plus ensemble and CQR bands, 11 strata; 101 s at 1000 resamples, seed 28112026). Exploratory, not evidence ([summary](results/benchmark_explore/exploration_summary.md)):
+
+- Of 1,201 candidate comparisons, 487 situation-only, 86 average-only, 250 both, 378 neither. Many hits are by construction: 4 of 7 band methods are calibrated on the 25-situation scoring grid.
+- Near-identical deep forecasters (CNN-LSTM, temporal MLP, CNN-Transformer, ensemble mean) were never separated situation-only: 0 of 112 comparisons.
+- Linear extrapolation and persistence were separated from learned models, but their RMSE is also much worse.
+- Per-patient models vs the pooled CNN-LSTM with the GARCH band: average-only in 11 of 11 strata (the reverse of the hoped-for pattern).
+- Known-answer checks: x1.5 at both glucose extremes situation-only in 8 of 11 strata; x1.3 in hypo only never seen; uniform x1.15 average-only in 11 of 11; seed control 'neither' in 17 of 18.
+- The fixed selection rule chose H95, H96, H97, plus the known-answer check H98, pre-registered in `work/HYPOTHESES.md`.
+
+### Phase 2: confirmation (280 new panel60 patients, 7 studies)
+
+`scripts/benchmark_confirm.py` (28 s, no training): linear-extrapolation frames built as in the exploration; all four comparisons scored once on all patients, 25-situation grid, cluster bootstrap within study, 1000 resamples, seed 28112027. Full write-up: [results/benchmark_confirm/verdicts.md](results/benchmark_confirm/verdicts.md); figure [fig_explore_vs_confirm.png](results/benchmark_confirm/fig_explore_vs_confirm.png).
+
+| | pair | exploration per-situation / average | confirmation per-situation (95% CI) | confirmation average (95% CI) | verdict |
+|---|---|---|---|---|---|
+| H95 | temporal MLP vs linear extrapolation, per-patient conformal | -7.82 / +0.28 | -6.70 (-7.43 to -6.04) | +1.25 (+0.23 to +1.70) | not supported ('both') |
+| H96 | per-patient conformal vs patient-scaled situation, MLP | +5.61 / -0.22 | +5.47 (+5.12 to +5.73) | +0.00 (-0.23 to +0.25) | supported |
+| H97 | pooled conformal vs situation band, MLP | +7.25 / -0.29 | +7.25 (+6.75 to +7.50) | -0.11 (-0.33 to +0.15) | supported |
+| H98 | GARCH x1.5 at extremes vs GARCH, MLP (known answer) | +2.34 / +0.00 | +2.76 (+2.40 to +3.13) | +0.01 (-0.10 to +0.12) | supported (check passes) |
+
+- H95: the average distance also separates on these patients (the MLP's per-patient conformal band covers 78.70% vs 80.05%), so the pair is 'both'. RMSE difference -22.31 mg/dL (-23.12 to -21.42). Per study, situation-only in 7 of 7; only the combined 280 patients separate the average.
+- H96 and H97 are partly built in: one band in each pair is calibrated on the scoring grid. H97's situation-band side was already scored on these patients for H94 (same numbers). Per study, both are situation-only in 7 of 7.
+- H98 per study: 6 of 7 (DCLP3 +1.76).
+- Secondary grids (not verdicts): H96 +3.95 (3x3) and +5.43 (7x7); H97 +5.10 and +7.08; H98 +2.54 and +2.58, all situation-only; H95 'both' on both grids.
+
+### Judgment calls
+
+- `benchmark_explore.py` got two optional arguments (`src_run`, `loader`) so the confirmation script could reuse its functions; rerunning the exploration scoring afterwards reproduced `comparisons.csv` exactly.
+- Linear extrapolation built on the windows of `panel60_<Src>_cnn_lstm_rep`, the F1 of this set, as the exploration used F1's windows. Test windows match the MLP's exactly; validation windows are 12 fewer per patient (GARCH information lag applied again on rebuild), the same as in the exploration.
+- H95 judged strictly by the rule ('both' is not situation-only), although the average difference (+1.25) is close to the 1-point threshold.
+- Plan corrected: the CNN-Transformer "needs training" note was wrong; no selected claim uses it.

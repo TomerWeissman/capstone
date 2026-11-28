@@ -97,9 +97,10 @@ def log(msg):
 
 # ---- stage 1: build missing frames ----
 
-def baseline_frames(name, df, kind):
-    """Persistence or 30-minute linear extrapolation on F1's validation and test windows."""
-    v1, t1 = uq_frames.frames(name, cnn_run(name))
+def baseline_frames(name, df, kind, src_run=None):
+    """Persistence or 30-minute linear extrapolation on F1's validation and test windows (or on the windows of
+    src_run, e.g. a panel60 CNN-LSTM _rep run in benchmark_confirm.py)."""
+    v1, t1 = uq_frames.frames(name, src_run or cnn_run(name))
     parts = []
     for sid, dfs in df.groupby("subject_id", sort=False):
         sid = str(sid)
@@ -327,9 +328,10 @@ def load_pf(fid, name):
     return uq_frames.frames(name, run_name(fid, name))
 
 
-def counts_for(fid, name, sids):
-    """Per patient (rows in the order of sids) and situation: windows and hits for every band of fid, on all grids."""
-    v, t = load_pf(fid, name)
+def counts_for(fid, name, sids, loader=None):
+    """Per patient (rows in the order of sids) and situation: windows and hits for every band of fid, on all grids.
+    loader(fid, name) -> (validation, test) frames; default load_pf (benchmark_confirm.py passes its own)."""
+    v, t = (loader or load_pf)(fid, name)
     t = t.copy()
     t["subject_id"] = t.subject_id.astype(str)
     v["subject_id"] = v.subject_id.astype(str)

@@ -1,0 +1,45 @@
+[2026-11-28 20:24:32] start; 1000 resamples, seed 28112027; studies ['Loop', 'DCLP3', 'DCLP5', 'PEDAP', 'Flair', 'IOBP2', 'ReplaceBG']
+[2026-11-28 20:24:32] new panel60 patients: {'Loop': 40, 'DCLP3': 40, 'DCLP5': 40, 'PEDAP': 40, 'Flair': 40, 'IOBP2': 40, 'ReplaceBG': 40} (total 280)
+[2026-11-28 20:24:32] WARNING Loop val: MLP and linear extrapolation windows differ (81407 vs 80927)
+[2026-11-28 20:24:32] windows Loop test: MLP and linear extrapolation identical (102359)
+[2026-11-28 20:24:33] bands F2 Loop (1s)
+[2026-11-28 20:24:33] bands F8 Loop (0s)
+[2026-11-28 20:24:33] WARNING DCLP3 val: MLP and linear extrapolation windows differ (80894 vs 80414)
+[2026-11-28 20:24:33] windows DCLP3 test: MLP and linear extrapolation identical (101717)
+[2026-11-28 20:24:34] bands F2 DCLP3 (1s)
+[2026-11-28 20:24:34] bands F8 DCLP3 (0s)
+[2026-11-28 20:24:34] WARNING DCLP5 val: MLP and linear extrapolation windows differ (81143 vs 80663)
+[2026-11-28 20:24:34] windows DCLP5 test: MLP and linear extrapolation identical (102028)
+[2026-11-28 20:24:34] bands F2 DCLP5 (0s)
+[2026-11-28 20:24:35] bands F8 DCLP5 (0s)
+[2026-11-28 20:24:35] WARNING PEDAP val: MLP and linear extrapolation windows differ (81111 vs 80631)
+[2026-11-28 20:24:35] windows PEDAP test: MLP and linear extrapolation identical (101989)
+[2026-11-28 20:24:35] bands F2 PEDAP (1s)
+[2026-11-28 20:24:35] bands F8 PEDAP (0s)
+[2026-11-28 20:24:35] WARNING Flair val: MLP and linear extrapolation windows differ (78734 vs 78254)
+[2026-11-28 20:24:35] windows Flair test: MLP and linear extrapolation identical (99015)
+[2026-11-28 20:24:36] bands F2 Flair (1s)
+[2026-11-28 20:24:36] bands F8 Flair (0s)
+[2026-11-28 20:24:36] WARNING IOBP2 val: MLP and linear extrapolation windows differ (80709 vs 80229)
+[2026-11-28 20:24:36] windows IOBP2 test: MLP and linear extrapolation identical (101491)
+[2026-11-28 20:24:37] bands F2 IOBP2 (0s)
+[2026-11-28 20:24:37] bands F8 IOBP2 (0s)
+[2026-11-28 20:24:37] WARNING ReplaceBG val: MLP and linear extrapolation windows differ (80575 vs 80095)
+[2026-11-28 20:24:37] windows ReplaceBG test: MLP and linear extrapolation identical (101318)
+[2026-11-28 20:24:38] bands F2 ReplaceBG (0s)
+[2026-11-28 20:24:38] bands F8 ReplaceBG (0s)
+[2026-11-28 20:24:38] KA1 hypo x1.3: narrowing factor c outside the widened situations, per study: 0.990 to 0.998
+[2026-11-28 20:24:38] KA2 extremes x1.5: narrowing factor c outside the widened situations, per study: 0.956 to 0.978
+[2026-11-28 20:24:38] H95 all: avg +1.25 (+0.23 to +1.70), per-situation -6.70 (-7.43 to -6.04), RMSE -22.31, class both
+[2026-11-28 20:24:38] H95 grid3x3: avg +1.25 (+0.23 to +1.70), per-situation -4.35 (-5.49 to -3.28), RMSE -22.31, class both
+[2026-11-28 20:24:38] H95 grid7x7: avg +1.25 (+0.23 to +1.70), per-situation -6.13 (-7.08 to -5.40), RMSE -22.31, class both
+[2026-11-28 20:24:38] H96 all: avg +0.00 (-0.23 to +0.25), per-situation +5.47 (+5.12 to +5.73), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H96 grid3x3: avg +0.00 (-0.23 to +0.25), per-situation +3.95 (+3.44 to +4.29), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H96 grid7x7: avg +0.00 (-0.23 to +0.25), per-situation +5.43 (+5.01 to +5.71), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H97 all: avg -0.11 (-0.33 to +0.15), per-situation +7.25 (+6.75 to +7.50), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H97 grid3x3: avg -0.11 (-0.33 to +0.15), per-situation +5.10 (+4.63 to +5.48), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H97 grid7x7: avg -0.11 (-0.33 to +0.15), per-situation +7.08 (+6.60 to +7.46), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H98 all: avg +0.01 (-0.10 to +0.12), per-situation +2.76 (+2.40 to +3.13), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H98 grid3x3: avg +0.01 (-0.10 to +0.12), per-situation +2.54 (+1.68 to +3.26), RMSE +0.00, class situation-only
+[2026-11-28 20:24:38] H98 grid7x7: avg +0.01 (-0.10 to +0.12), per-situation +2.58 (+2.17 to +3.01), RMSE +0.00, class situation-only
+[2026-11-28 20:24:39] total 7s

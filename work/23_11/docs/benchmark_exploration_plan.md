@@ -117,6 +117,8 @@ At most 3 claims go forward to confirmation:
 
 Feasibility on the confirmation set (estimates; the chosen ones get a timed single patient before pre-registration): F1 and F2 exist; F7, F8 and all bands are computed in minutes; F4 is inference only; F3 needs 280 trainings; F5 needs 5 x 280 CNN-LSTM trainings (about 3 hours from the 2,090 s the CNN-LSTM took for 280 patients); F6 and Q need 280 trainings each (about 35 to 40 minutes each).
 
+Correction (2026-11-28, after phase 2): the note above that the CNN-Transformer (F3) "needs 280 trainings" was wrong as a pending item. None of the selected claims (H95 to H98) uses the CNN-Transformer, so it was not needed, was never trained on the confirmation set, and is unused in phase 2.
+
 The confirmation threshold will be the same situation-only criterion, in the same stratum, on the 280 new panel60 patients (7 studies combined, cluster bootstrap within study, 1000 resamples). If no candidate passes, nothing is pre-registered.
 
 ## Outputs

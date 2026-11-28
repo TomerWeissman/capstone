@@ -758,3 +758,29 @@ status: uncommitted
 files: work/HYPOTHESES.md, work/23_11/README.md, work/23_11/VPS_RUN_SUMMARY.md, work/23_11/docs/reframing_notes.md, work/OVERVIEW.md, work/WORK_LOG.md
 commits: none
 outcome: H91 not supported, H92 not supported, H93 inconclusive, H94 Supported (weak) in the register, with links to results/panel60/verdict_inputs_p60new.md and the figures; H91 to H94 removed from "Testing now"; next-test cells of H87 to H90 updated. README, run summary, reframing notes and the overview paragraph updated with the replication.
+
+## 2026-11-28 | 23_11 | Benchmark exploration plan (phase 1), fixed before scoring
+type: docs
+status: done
+files: work/23_11/docs/benchmark_exploration_plan.md, work/23_11/README.md
+commits: 5fab72f
+outcome: Plan for a two-phase benchmark of whether the per-situation coverage measure separates probabilistic forecasters (point forecaster plus band) where the average does not: 9 forecasters, 7 band methods plus ensemble and CQR bands, known-answer checks (KA1 hypo x1.3, KA2 extremes x1.5, KA3 uniform x1.15, seed control), 11 strata, 1,285 comparisons, the H87 separation criterion, and a fixed rule selecting at most 3 claims for confirmation on the 280 new panel60 patients. Committed before any new scoring.
+notes: Logged after the fact (it was not logged when committed). The plan's note that the CNN-Transformer needs 280 trainings for confirmation was later corrected: no selected claim used it.
+
+## 2026-11-28 | 23_11 | Benchmark exploration (phase 1) and pre-registration of H95 to H98
+type: experiment
+status: done
+files: work/23_11/scripts/benchmark_explore.py, work/23_11/results/benchmark_explore/ (comparisons.csv, comparisons_quick200.csv, exploration_summary.md, exploration_summary_quick200.md, strata.csv, fig_separation_map*.png, fig_candidates*.png, logs, nohup files), work/HYPOTHESES.md, work/23_11/README.md, data/processed/frames/<ds>__{persistence,linear30,pooled_panel}.parquet (gitignored)
+commits: 6ddfe49
+runtime: build 140 s; scoring 106 s (200 resamples, plumbing pass) and 101 s (1000 resamples, seed 28112026)
+outcome: Exploratory, 11 development datasets, 215 patients. Of 1,201 candidate comparisons: 487 situation-only, 86 average-only, 250 both, 378 neither (580 involve no grid-calibrated band; of those 199 situation-only). Near-identical deep forecasters (CNN-LSTM, temporal MLP, CNN-Transformer, ensemble mean) never separated situation-only (0 of 112). Per-patient vs pooled CNN-LSTM with GARCH: average-only in 11 of 11 strata. Known-answer: KA2 situation-only 8 of 11, KA1 never, KA3 average-only 11 of 11, seed control neither 17 of 18. Selection rule picked H95 (MLP vs linear extrapolation, per-patient conformal), H96 (per-patient conformal vs patient-scaled situation), H97 (pooled conformal vs situation band), plus H98 (KA2 on the confirmation set); pre-registered as Testing.
+notes: Logged after the fact. No panel60 file was read in this phase. One training seed per patient: preliminary.
+
+## 2026-11-28 | 23_11 | Benchmark confirmation (phase 2): H95 to H98 verdicts
+type: experiment
+status: done
+files: work/23_11/scripts/benchmark_confirm.py, work/23_11/scripts/benchmark_explore.py, work/23_11/results/benchmark_confirm/ (comparisons.csv, per_study.csv, verdicts.md, fig_explore_vs_confirm.png, benchmark_confirm.log, benchmark_confirm.nohup), work/HYPOTHESES.md, work/23_11/README.md, work/23_11/VPS_RUN_SUMMARY.md, work/23_11/docs/reframing_notes.md, work/23_11/docs/benchmark_exploration_plan.md, work/WORK_LOG.md, data/processed/frames/panel60_<Src>__linear30.parquet (gitignored)
+commits: none (committed together with this entry on branch vps-2x2x2; see git log)
+runtime: 28 s (frames build, bands, 1000-resample bootstrap); exploration reproduction check 96 s
+outcome: 280 new panel60 patients, 7 studies, all patients, 25-situation grid, cluster bootstrap within study, 1000 resamples, seed 28112027. H95 not supported: MLP minus linear extrapolation per-situation -6.70 (95% CI -7.43 to -6.04) but average +1.25 (+0.23 to +1.70), class both; RMSE -22.31 mg/dL (-23.12 to -21.42). H96 supported: +5.47 (+5.12 to +5.73), average +0.00 (-0.23 to +0.25). H97 supported: +7.25 (+6.75 to +7.50), average -0.11 (-0.33 to +0.15). H98 supported (known-answer check passes): +2.76 (+2.40 to +3.13), average +0.01 (-0.10 to +0.12). Secondary grids: H96, H97, H98 situation-only on 3x3 and 7x7; H95 both. One training seed per patient: preliminary.
+notes: H96 and H97 are partly built in (grid-calibrated band); H97's situation band was scored on these patients for H94 (numbers match). benchmark_explore.py got two optional arguments (src_run, loader); its rerun reproduced comparisons.csv exactly. Plan corrected for the CNN-Transformer training note.
