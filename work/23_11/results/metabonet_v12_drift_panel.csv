@@ -1,0 +1,9 @@
+source,patients_old,patients_new,same_ids,rows_old,rows_new,columns_same,dtypes_same,rows_only_old,rows_only_new,DeviceMode_share_diff,DeviceMode_max_abs_diff,BolusType_share_diff,BolusType_max_abs_diff,Basal_share_diff,Basal_max_abs_diff,CorrectionDelivered_share_diff,CorrectionDelivered_max_abs_diff,TotalBolusInsulinDelivered_share_diff,TotalBolusInsulinDelivered_max_abs_diff,FoodDelivered_share_diff,FoodDelivered_max_abs_diff,CarbSize_share_diff,CarbSize_max_abs_diff,CGM_share_diff,CGM_max_abs_diff,frame_equal,cgm_max_rel_diff
+Loop,20,20,True,256198,256198,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00013661308831450675,5.684341886080802e-14,False,2.2089411474407262e-16
+DCLP3,20,20,True,255373,255373,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.265345200941367e-05,2.842170943040401e-14,False,2.0239264090826863e-16
+DCLP5,20,20,True,256049,256049,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.763756156048256e-05,2.842170943040401e-14,False,2.2105774001425336e-16
+PEDAP,20,20,True,257221,257221,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.164185661357354e-05,5.684341886080802e-14,False,2.189091868837279e-16
+Flair,20,20,True,248347,248347,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001892513297925886,5.684341886080802e-14,False,2.21303632939742e-16
+IOBP2,20,20,True,255754,255754,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00014076026181408699,5.684341886080802e-14,False,2.2148841192633235e-16
+ReplaceBG,20,20,True,254587,254587,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.463067635032425e-05,5.684341886080802e-14,False,2.166839346663584e-16
+BrisT1D,13,13,True,166251,166251,True,True,0,0,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.812001130820266e-05,2.842170943040401e-14,False,2.0099470575864845e-16

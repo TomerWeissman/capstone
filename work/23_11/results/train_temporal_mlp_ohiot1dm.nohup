@@ -1,0 +1,158 @@
+[2026-11-28 10:41:56 +      0s] start: datasets ['ohiot1dm'], epochs 30, torch threads 2
+[2026-11-28 10:41:56 +      0s] ohiot1dm: 12 patients -> data/processed/checkpoints/ohiot1dm_temporal_mlp_v0
+[2026-11-28 10:41:57 +      1s] ohiot1dm 540 epoch  1: train 0.6953 val 0.5972 best val RMSE(z) 0.7728
+[2026-11-28 10:41:57 +      1s] ohiot1dm 540 epoch  2: train 0.5368 val 0.5606 best val RMSE(z) 0.7487
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch  3: train 0.4951 val 0.5052 best val RMSE(z) 0.7108
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch  4: train 0.4726 val 0.4967 best val RMSE(z) 0.7048
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch  5: train 0.4535 val 0.4955 best val RMSE(z) 0.7039
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch  6: train 0.4467 val 0.4801 best val RMSE(z) 0.6929
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch  7: train 0.4298 val 0.4641 best val RMSE(z) 0.6812
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch  8: train 0.4229 val 0.4685 best val RMSE(z) 0.6812
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch  9: train 0.4091 val 0.4678 best val RMSE(z) 0.6812
+[2026-11-28 10:41:58 +      2s] ohiot1dm 540 epoch 10: train 0.4021 val 0.4705 best val RMSE(z) 0.6812
+[2026-11-28 10:41:59 +      3s] ohiot1dm 540 epoch 11: train 0.3973 val 0.4452 best val RMSE(z) 0.6673
+[2026-11-28 10:41:59 +      3s] ohiot1dm 540 epoch 12: train 0.3883 val 0.4599 best val RMSE(z) 0.6673
+[2026-11-28 10:41:59 +      3s] ohiot1dm 540 epoch 13: train 0.3842 val 0.4689 best val RMSE(z) 0.6673
+[2026-11-28 10:41:59 +      3s] ohiot1dm 540 epoch 14: train 0.3772 val 0.4592 best val RMSE(z) 0.6673
+[2026-11-28 10:42:00 +      4s] ohiot1dm 540 epoch 15: train 0.3656 val 0.4413 best val RMSE(z) 0.6643
+[2026-11-28 10:42:00 +      4s] ohiot1dm 540 epoch 16: train 0.3696 val 0.4553 best val RMSE(z) 0.6643
+[2026-11-28 10:42:00 +      4s] ohiot1dm 540 epoch 17: train 0.3617 val 0.4535 best val RMSE(z) 0.6643
+[2026-11-28 10:42:00 +      4s] ohiot1dm 540 epoch 18: train 0.3591 val 0.4521 best val RMSE(z) 0.6643
+[2026-11-28 10:42:00 +      4s] ohiot1dm 540 epoch 19: train 0.3550 val 0.4553 best val RMSE(z) 0.6643
+[2026-11-28 10:42:00 +      4s] ohiot1dm 540 epoch 20: train 0.3478 val 0.4758 best val RMSE(z) 0.6643
+[2026-11-28 10:42:00 +      4s] ohiot1dm 540 (1/12): done, seed 1272955240, 4274 params, best epoch 15/20, val RMSE 36.0, test RMSE 42.9 mg/dL, 4s
+[2026-11-28 10:42:00 +      4s] ohiot1dm 544 epoch  1: train 0.5068 val 0.2878 best val RMSE(z) 0.5365
+[2026-11-28 10:42:00 +      4s] ohiot1dm 544 epoch  2: train 0.2991 val 0.2631 best val RMSE(z) 0.5130
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch  3: train 0.2662 val 0.2510 best val RMSE(z) 0.5010
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch  4: train 0.2516 val 0.2510 best val RMSE(z) 0.5010
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch  5: train 0.2379 val 0.2410 best val RMSE(z) 0.4909
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch  6: train 0.2300 val 0.2461 best val RMSE(z) 0.4909
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch  7: train 0.2225 val 0.2444 best val RMSE(z) 0.4909
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch  8: train 0.2189 val 0.2443 best val RMSE(z) 0.4909
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch  9: train 0.2208 val 0.2602 best val RMSE(z) 0.4909
+[2026-11-28 10:42:01 +      5s] ohiot1dm 544 epoch 10: train 0.2207 val 0.2362 best val RMSE(z) 0.4860
+[2026-11-28 10:42:02 +      6s] ohiot1dm 544 epoch 11: train 0.2153 val 0.2441 best val RMSE(z) 0.4860
+[2026-11-28 10:42:02 +      6s] ohiot1dm 544 epoch 12: train 0.2060 val 0.2408 best val RMSE(z) 0.4860
+[2026-11-28 10:42:02 +      6s] ohiot1dm 544 epoch 13: train 0.2061 val 0.2405 best val RMSE(z) 0.4860
+[2026-11-28 10:42:02 +      6s] ohiot1dm 544 epoch 14: train 0.1988 val 0.2518 best val RMSE(z) 0.4860
+[2026-11-28 10:42:02 +      6s] ohiot1dm 544 epoch 15: train 0.1951 val 0.2431 best val RMSE(z) 0.4860
+[2026-11-28 10:42:02 +      6s] ohiot1dm 544 (2/12): done, seed 1046439848, 4274 params, best epoch 10/15, val RMSE 30.2, test RMSE 30.0 mg/dL, 2s
+[2026-11-28 10:42:02 +      6s] ohiot1dm 552 epoch  1: train 0.6773 val 0.9880 best val RMSE(z) 0.9940
+[2026-11-28 10:42:02 +      6s] ohiot1dm 552 epoch  2: train 0.5387 val 0.8366 best val RMSE(z) 0.9147
+[2026-11-28 10:42:02 +      6s] ohiot1dm 552 epoch  3: train 0.4979 val 0.6662 best val RMSE(z) 0.8162
+[2026-11-28 10:42:02 +      6s] ohiot1dm 552 epoch  4: train 0.4633 val 0.8075 best val RMSE(z) 0.8162
+[2026-11-28 10:42:02 +      7s] ohiot1dm 552 epoch  5: train 0.4498 val 0.7354 best val RMSE(z) 0.8162
+[2026-11-28 10:42:03 +      7s] ohiot1dm 552 epoch  6: train 0.4409 val 1.1025 best val RMSE(z) 0.8162
+[2026-11-28 10:42:03 +      7s] ohiot1dm 552 epoch  7: train 0.4217 val 0.7085 best val RMSE(z) 0.8162
+[2026-11-28 10:42:03 +      7s] ohiot1dm 552 epoch  8: train 0.4174 val 0.7091 best val RMSE(z) 0.8162
+[2026-11-28 10:42:03 +      7s] ohiot1dm 552 (3/12): done, seed 2051228077, 4274 params, best epoch 3/8, val RMSE 41.0, test RMSE 34.2 mg/dL, 1s
+[2026-11-28 10:42:03 +      7s] ohiot1dm 559 epoch  1: train 0.6519 val 0.5619 best val RMSE(z) 0.7496
+[2026-11-28 10:42:03 +      7s] ohiot1dm 559 epoch  2: train 0.4725 val 0.4794 best val RMSE(z) 0.6924
+[2026-11-28 10:42:03 +      7s] ohiot1dm 559 epoch  3: train 0.4321 val 0.4753 best val RMSE(z) 0.6894
+[2026-11-28 10:42:03 +      7s] ohiot1dm 559 epoch  4: train 0.4109 val 0.4600 best val RMSE(z) 0.6782
+[2026-11-28 10:42:03 +      7s] ohiot1dm 559 epoch  5: train 0.4030 val 0.4431 best val RMSE(z) 0.6656
+[2026-11-28 10:42:03 +      7s] ohiot1dm 559 epoch  6: train 0.3880 val 0.4598 best val RMSE(z) 0.6656
+[2026-11-28 10:42:04 +      8s] ohiot1dm 559 epoch  7: train 0.3835 val 0.4532 best val RMSE(z) 0.6656
+[2026-11-28 10:42:04 +      8s] ohiot1dm 559 epoch  8: train 0.3713 val 0.4770 best val RMSE(z) 0.6656
+[2026-11-28 10:42:04 +      8s] ohiot1dm 559 epoch  9: train 0.3669 val 0.4567 best val RMSE(z) 0.6656
+[2026-11-28 10:42:04 +      8s] ohiot1dm 559 epoch 10: train 0.3615 val 0.4781 best val RMSE(z) 0.6656
+[2026-11-28 10:42:04 +      8s] ohiot1dm 559 (4/12): done, seed 227766460, 4274 params, best epoch 5/10, val RMSE 46.3, test RMSE 36.2 mg/dL, 1s
+[2026-11-28 10:42:04 +      8s] ohiot1dm 563 epoch  1: train 0.6306 val 0.5576 best val RMSE(z) 0.7467
+[2026-11-28 10:42:04 +      8s] ohiot1dm 563 epoch  2: train 0.4514 val 0.5053 best val RMSE(z) 0.7108
+[2026-11-28 10:42:04 +      8s] ohiot1dm 563 epoch  3: train 0.4024 val 0.5019 best val RMSE(z) 0.7085
+[2026-11-28 10:42:04 +      8s] ohiot1dm 563 epoch  4: train 0.3786 val 0.4766 best val RMSE(z) 0.6903
+[2026-11-28 10:42:04 +      8s] ohiot1dm 563 epoch  5: train 0.3564 val 0.5109 best val RMSE(z) 0.6903
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch  6: train 0.3451 val 0.4896 best val RMSE(z) 0.6903
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch  7: train 0.3317 val 0.4802 best val RMSE(z) 0.6903
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch  8: train 0.3257 val 0.4841 best val RMSE(z) 0.6903
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch  9: train 0.3199 val 0.4644 best val RMSE(z) 0.6815
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch 10: train 0.3184 val 0.4814 best val RMSE(z) 0.6815
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch 11: train 0.3064 val 0.4909 best val RMSE(z) 0.6815
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch 12: train 0.3004 val 0.4920 best val RMSE(z) 0.6815
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch 13: train 0.2988 val 0.4826 best val RMSE(z) 0.6815
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 epoch 14: train 0.2895 val 0.4860 best val RMSE(z) 0.6815
+[2026-11-28 10:42:05 +      9s] ohiot1dm 563 (5/12): done, seed 1102518963, 4274 params, best epoch 9/14, val RMSE 33.3, test RMSE 32.2 mg/dL, 2s
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  1: train 0.6615 val 0.7354 best val RMSE(z) 0.8575
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  2: train 0.5169 val 0.7390 best val RMSE(z) 0.8575
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  3: train 0.4756 val 0.6401 best val RMSE(z) 0.8000
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  4: train 0.4619 val 0.6838 best val RMSE(z) 0.8000
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  5: train 0.4443 val 0.6186 best val RMSE(z) 0.7865
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  6: train 0.4332 val 0.6385 best val RMSE(z) 0.7865
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  7: train 0.4232 val 0.6549 best val RMSE(z) 0.7865
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  8: train 0.4185 val 0.6197 best val RMSE(z) 0.7865
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch  9: train 0.4068 val 0.6002 best val RMSE(z) 0.7748
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch 10: train 0.4027 val 0.6228 best val RMSE(z) 0.7748
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch 11: train 0.3921 val 0.6380 best val RMSE(z) 0.7748
+[2026-11-28 10:42:06 +     10s] ohiot1dm 567 epoch 12: train 0.3896 val 0.6217 best val RMSE(z) 0.7748
+[2026-11-28 10:42:07 +     11s] ohiot1dm 567 epoch 13: train 0.3768 val 0.6314 best val RMSE(z) 0.7748
+[2026-11-28 10:42:07 +     11s] ohiot1dm 567 epoch 14: train 0.3740 val 0.6047 best val RMSE(z) 0.7748
+[2026-11-28 10:42:07 +     11s] ohiot1dm 567 (6/12): done, seed 876067955, 4274 params, best epoch 9/14, val RMSE 46.0, test RMSE 41.3 mg/dL, 1s
+[2026-11-28 10:42:07 +     11s] ohiot1dm 570 epoch  1: train 0.4684 val 0.3579 best val RMSE(z) 0.5983
+[2026-11-28 10:42:07 +     11s] ohiot1dm 570 epoch  2: train 0.2728 val 0.3307 best val RMSE(z) 0.5750
+[2026-11-28 10:42:07 +     11s] ohiot1dm 570 epoch  3: train 0.2417 val 0.3030 best val RMSE(z) 0.5504
+[2026-11-28 10:42:07 +     11s] ohiot1dm 570 epoch  4: train 0.2267 val 0.3081 best val RMSE(z) 0.5504
+[2026-11-28 10:42:07 +     11s] ohiot1dm 570 epoch  5: train 0.2152 val 0.2897 best val RMSE(z) 0.5382
+[2026-11-28 10:42:07 +     11s] ohiot1dm 570 epoch  6: train 0.2065 val 0.3033 best val RMSE(z) 0.5382
+[2026-11-28 10:42:07 +     11s] ohiot1dm 570 epoch  7: train 0.2013 val 0.2932 best val RMSE(z) 0.5382
+[2026-11-28 10:42:07 +     12s] ohiot1dm 570 epoch  8: train 0.1987 val 0.2887 best val RMSE(z) 0.5373
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 epoch  9: train 0.1926 val 0.2814 best val RMSE(z) 0.5304
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 epoch 10: train 0.1916 val 0.2783 best val RMSE(z) 0.5276
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 epoch 11: train 0.1842 val 0.2811 best val RMSE(z) 0.5276
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 epoch 12: train 0.1803 val 0.2899 best val RMSE(z) 0.5276
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 epoch 13: train 0.1788 val 0.2826 best val RMSE(z) 0.5276
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 epoch 14: train 0.1729 val 0.2997 best val RMSE(z) 0.5276
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 epoch 15: train 0.1722 val 0.2828 best val RMSE(z) 0.5276
+[2026-11-28 10:42:08 +     12s] ohiot1dm 570 (7/12): done, seed 1296806854, 4274 params, best epoch 10/15, val RMSE 33.0, test RMSE 29.9 mg/dL, 2s
+[2026-11-28 10:42:08 +     12s] ohiot1dm 575 epoch  1: train 0.6630 val 0.5644 best val RMSE(z) 0.7512
+[2026-11-28 10:42:08 +     12s] ohiot1dm 575 epoch  2: train 0.4909 val 0.5457 best val RMSE(z) 0.7387
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch  3: train 0.4488 val 0.5045 best val RMSE(z) 0.7103
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch  4: train 0.4227 val 0.5041 best val RMSE(z) 0.7100
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch  5: train 0.4066 val 0.4998 best val RMSE(z) 0.7070
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch  6: train 0.3915 val 0.5513 best val RMSE(z) 0.7070
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch  7: train 0.3827 val 0.5012 best val RMSE(z) 0.7070
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch  8: train 0.3730 val 0.5189 best val RMSE(z) 0.7070
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch  9: train 0.3633 val 0.5332 best val RMSE(z) 0.7070
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 epoch 10: train 0.3587 val 0.5370 best val RMSE(z) 0.7070
+[2026-11-28 10:42:09 +     13s] ohiot1dm 575 (8/12): done, seed 95108278, 4274 params, best epoch 5/10, val RMSE 40.1, test RMSE 41.5 mg/dL, 1s
+[2026-11-28 10:42:09 +     13s] ohiot1dm 584 epoch  1: train 0.6290 val 0.8122 best val RMSE(z) 0.9012
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  2: train 0.4737 val 0.7550 best val RMSE(z) 0.8689
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  3: train 0.4305 val 0.7457 best val RMSE(z) 0.8635
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  4: train 0.4114 val 0.7181 best val RMSE(z) 0.8474
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  5: train 0.4091 val 0.7077 best val RMSE(z) 0.8413
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  6: train 0.3979 val 0.7030 best val RMSE(z) 0.8384
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  7: train 0.3924 val 0.6972 best val RMSE(z) 0.8350
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  8: train 0.3812 val 0.7221 best val RMSE(z) 0.8350
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch  9: train 0.3758 val 0.6918 best val RMSE(z) 0.8317
+[2026-11-28 10:42:10 +     14s] ohiot1dm 584 epoch 10: train 0.3696 val 0.7141 best val RMSE(z) 0.8317
+[2026-11-28 10:42:10 +     15s] ohiot1dm 584 epoch 11: train 0.3709 val 0.7150 best val RMSE(z) 0.8317
+[2026-11-28 10:42:11 +     15s] ohiot1dm 584 epoch 12: train 0.3627 val 0.7090 best val RMSE(z) 0.8317
+[2026-11-28 10:42:11 +     15s] ohiot1dm 584 epoch 13: train 0.3596 val 0.7293 best val RMSE(z) 0.8317
+[2026-11-28 10:42:11 +     15s] ohiot1dm 584 epoch 14: train 0.3550 val 0.7088 best val RMSE(z) 0.8317
+[2026-11-28 10:42:11 +     15s] ohiot1dm 584 (9/12): done, seed 1235068883, 4274 params, best epoch 9/14, val RMSE 51.9, test RMSE 41.9 mg/dL, 2s
+[2026-11-28 10:42:11 +     15s] ohiot1dm 588 epoch  1: train 0.5995 val 0.4225 best val RMSE(z) 0.6500
+[2026-11-28 10:42:11 +     15s] ohiot1dm 588 epoch  2: train 0.4433 val 0.4360 best val RMSE(z) 0.6500
+[2026-11-28 10:42:11 +     15s] ohiot1dm 588 epoch  3: train 0.4105 val 0.4415 best val RMSE(z) 0.6500
+[2026-11-28 10:42:11 +     15s] ohiot1dm 588 epoch  4: train 0.3877 val 0.4686 best val RMSE(z) 0.6500
+[2026-11-28 10:42:11 +     15s] ohiot1dm 588 epoch  5: train 0.3775 val 0.4793 best val RMSE(z) 0.6500
+[2026-11-28 10:42:12 +     16s] ohiot1dm 588 epoch  6: train 0.3685 val 0.4963 best val RMSE(z) 0.6500
+[2026-11-28 10:42:12 +     16s] ohiot1dm 588 (10/12): done, seed 208489170, 4274 params, best epoch 1/6, val RMSE 33.7, test RMSE 36.3 mg/dL, 1s
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  1: train 0.6303 val 0.6670 best val RMSE(z) 0.8167
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  2: train 0.4901 val 0.6758 best val RMSE(z) 0.8167
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  3: train 0.4528 val 0.6557 best val RMSE(z) 0.8098
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  4: train 0.4206 val 0.6750 best val RMSE(z) 0.8098
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  5: train 0.3958 val 0.6714 best val RMSE(z) 0.8098
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  6: train 0.3887 val 0.6781 best val RMSE(z) 0.8098
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  7: train 0.3808 val 0.6788 best val RMSE(z) 0.8098
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 epoch  8: train 0.3731 val 0.6578 best val RMSE(z) 0.8098
+[2026-11-28 10:42:12 +     16s] ohiot1dm 591 (11/12): done, seed 1243740934, 4274 params, best epoch 3/8, val RMSE 48.5, test RMSE 37.6 mg/dL, 1s
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  1: train 0.6093 val 0.4209 best val RMSE(z) 0.6488
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  2: train 0.4378 val 0.3836 best val RMSE(z) 0.6193
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  3: train 0.4045 val 0.3652 best val RMSE(z) 0.6043
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  4: train 0.3881 val 0.3522 best val RMSE(z) 0.5935
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  5: train 0.3762 val 0.3976 best val RMSE(z) 0.5935
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  6: train 0.3681 val 0.3987 best val RMSE(z) 0.5935
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  7: train 0.3551 val 0.3784 best val RMSE(z) 0.5935
+[2026-11-28 10:42:13 +     17s] ohiot1dm 596 epoch  8: train 0.3484 val 0.4170 best val RMSE(z) 0.5935
+[2026-11-28 10:42:13 +     18s] ohiot1dm 596 epoch  9: train 0.3443 val 0.3854 best val RMSE(z) 0.5935
+[2026-11-28 10:42:13 +     18s] ohiot1dm 596 (12/12): done, seed 2013341462, 4274 params, best epoch 4/9, val RMSE 29.5, test RMSE 34.9 mg/dL, 1s
+[2026-11-28 10:42:13 +     18s] finished in 18s
