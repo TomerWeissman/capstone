@@ -708,3 +708,37 @@ files: work/23_11/README.md, work/23_11/{notebooks,scripts,results,figures,docs}
 commits: pending (this commit, local branch vps-2x2x2, not pushed)
 outcome: Week 23_11 created. Goals: the 2x2x2 test (measure: average vs per-situation coverage distance, and RMSE vs per-situation coverage distance; model: per-patient CNN-LSTM vs temporal MLP; patient group: bottom vs top third of training-period time in range, within each dataset, pooled thirds as a sensitivity check). Finding recorded: Prof. Watson's midterm feedback that the contribution is the situation-stratified evaluation method, which applies to any forecaster. H87 to H90 pre-registered with status testing before any training or scoring.
 notes: Week-start questions not asked; Tomer asked for this to run unattended. Notion not read. No files carried forward yet. Weeks 19_10 to 16_11 have no folders (midterm paper, slides and process documentation, in capstone/). Judgment calls are in the week README.
+
+## 2026-11-28 | 23_11 | Temporal MLP (model B) and 2x2x2 scoring on 10 datasets
+type: experiment
+status: done
+files: src/azt1d/glimmer/model.py, src/azt1d/glimmer/train.py, work/23_11/scripts/train_temporal_mlp.py, work/23_11/scripts/score_2x2x2.py, work/23_11/scripts/figures_2x2x2.py, work/23_11/results/ (temporal_mlp_train_summary.csv, train_temporal_mlp.log, train_temporal_mlp.nohup, *_2x2x2_10ds.csv, score_2x2x2_10ds.log, score_2x2x2_10ds.nohup, verdict_inputs_10ds.md), work/23_11/figures/fig_2x2x2_*_10ds.png, data/processed/checkpoints/{temporal_mlp_v0, hupa_ucm_temporal_mlp_v0, panel_<Src>_temporal_mlp_v0}, work/23_11/README.md
+commits: e90899d
+runtime: training 384 s (203 patients, 10 datasets, 2 threads); scoring 115 s
+outcome: TemporalMLP registered as "temporal_mlp", hidden sizes (25, 24), 4,274 parameters vs 4,265 for the CNN-LSTM; one seed per patient, crc32(f"{dataset}-{sid}-mlp"). 10-dataset draft verdicts: H87 not supported, H88 not supported, H89 inconclusive, H90 not supported (worst-third situation minus GARCH +0.17 CNN-LSTM, +0.30 MLP). Verdicts held until OhioT1DM was added.
+notes: MetaboNet re-download was stopped because metabo-net.org needs a sign-in and click-through terms (see the 23_11 README judgment calls). Model A's AZT1D and HUPA-UCM CNN-LSTMs used seed 0 for every patient; used as is.
+
+## 2026-11-28 | 23_11 | Pre-registration of H91 to H94 (panel60 replication)
+type: docs
+status: done
+files: work/HYPOTHESES.md, work/23_11/README.md
+commits: 2c57f03
+outcome: H91 to H94 added with status testing: H87 to H90 repeated with unchanged thresholds on the panel60 patients not in the original 153-patient panel. Pre-registered after the 10-dataset results were seen, before panel60 was built or trained.
+notes: Added on Tomer's instruction; the brief had panel60 out of scope.
+
+## 2026-11-28 | 23_11 | MetaboNet v1.2 catalog entry, drift check, OhioT1DM temporal MLP and 11-dataset scoring
+type: experiment
+status: done
+files: datasets/README.md, datasets/sources.csv, work/23_11/scripts/build_metabonet_panel.py, work/23_11/scripts/metabonet_v12_drift.py, work/23_11/results/ (metabonet_v12_drift.md, metabonet_v12_drift_panel.csv, metabonet_v12_drift_ohio.csv, train_temporal_mlp_ohiot1dm.nohup, *_2x2x2_11ds.csv, score_2x2x2_11ds.log, score_2x2x2_11ds.nohup, verdict_inputs_11ds.md), work/23_11/figures/fig_2x2x2_*_11ds.png, data/processed/checkpoints/ohiot1dm_temporal_mlp_v0
+commits: 7cce986
+runtime: panel rebuild into a scratch dir 42 s; OhioT1DM training 18 s (12 patients); scoring 121 s
+outcome: Tomer downloaded MetaboNet v1.2 (2026-10-06 release, 1,493,771,879 bytes) after signing in. Drift vs the older copy: same patients, rows, timestamps and inputs for the 8 panel studies and OhioT1DM; only floating-point rounding (CGM at most 5.7e-14 mg/dL) and one relabeled gender category. 11-dataset draft verdicts (215 patients): H87 not supported, H88 not supported, H89 inconclusive, H90 supported.
+notes: The cached OhioT1DM CNN-LSTM frames (older copy) were kept; the 153-patient panel was not overwritten.
+
+## 2026-11-28 | 23_11 | Verdicts on H87 to H90, paper reframing notes and VPS run summary
+type: docs
+status: uncommitted
+files: work/HYPOTHESES.md, work/23_11/README.md, work/23_11/docs/reframing_notes.md, work/23_11/VPS_RUN_SUMMARY.md, work/WORK_LOG.md
+commits: none
+outcome: Main result is the 11-dataset run; the 10-dataset run is a sensitivity check. H87 not supported (MLP minus CNN-LSTM per-situation -0.13, CI -0.54 to +0.48, worst third; -0.12, -0.99 to +0.37, best). H88 not supported for either model (worst minus best per-situation -0.31 CNN-LSTM, -0.32 MLP, intervals including 0). H89 inconclusive (worst-third RMSE +0.70 mg/dL, CI +0.13 to +1.38, against per-situation -0.13, interval including 0). H90 supported by the letter of the rule but fragile: best third -2.88 and -2.90 (intervals excluding 0), worst third -0.45 and -0.21 (intervals including 0; +0.17 and +0.30 on 10 datasets), 8 of 8 panel studies for both models. Per-situation unevenness with the GARCH band is 5.7 to 6.2 points against a noise floor of 1.0 to 1.1 in every cell, while the average distance is 0.4 to 1.5. One training seed per patient: preliminary.
+notes: Exploratory, not pre-registered: with the situation band the worst third is more uneven than the best (+2.12 CNN-LSTM, +2.37 MLP, intervals excluding 0); the situation band under-covers the worst third (75.8%, 75.9%) and over-covers the best (82.5%, 82.6%), so its pooled per-situation distance (1.08, 1.20) is much lower than within either group. H91 to H94 (panel60) still running.
