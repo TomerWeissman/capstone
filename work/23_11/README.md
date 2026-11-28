@@ -39,6 +39,9 @@ No files carried forward from earlier weeks yet. Later steps will copy in the sc
 - `train_subject_model` and `train_prepared_model` got an optional `epoch_callback=None` so the script can log every epoch. It defaults to None, so existing callers are unchanged.
 - The 8 panel sources, AZT1D and HUPA-UCM do not need the parquet (`data/processed/metabonet_panel/` and the cached CNN-LSTM frames are on disk), so the experiment runs on 10 datasets.
 
+- **Panel60 replication (H91 to H94), added on Tomer's instruction from the Mac session.** The brief had panel60 out of scope; Tomer changed that after the MetaboNet file arrived. The replication is scored on the panel60 patients who are not in the original 153-patient panel, so it uses patients the first run never saw. The full panel60 is a secondary check. The thresholds are copied from H87 to H90 unchanged. It was pre-registered after the 10-dataset results were seen, which is stated in the register.
+- **Leftover panel60 checkpoints set aside.** Untracked folders `data/processed/checkpoints/panel60_<Src>_cnn_lstm_v0/` (dated 2026-10-19, 20 patients per source, 13 for BrisT1D) sit on the VPS with no `metabonet_panel60` data. They look like a partial run from the H84 attempt (pre-registered Oct 18). They are not reused or overwritten: the replication trains under new run names.
+
 ## Remember
 - Single-seed results are preliminary. Say so in every verdict.
 - Each patient gets its own seed for the temporal MLP, never one shared seed.
