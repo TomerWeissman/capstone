@@ -21,6 +21,9 @@ disclosed count (d_model=64, giving head_dim=8 across 8 heads), keeping the
 parts of their description we *can* match exactly: 8 heads, a feed-forward
 size of 256, and a dropout rate of 0.1.
 
+TemporalMLP (added week 23_11) is not from the paper: it is a plain feed-forward
+baseline sized to match the CNN-LSTM's parameter count, used as "model B".
+
 Framework is PyTorch rather than the paper's presumed Keras/TensorFlow, since
 TensorFlow has no Python 3.14 wheel yet; the layer-for-layer structure is the
 same either way.
@@ -105,7 +108,44 @@ class CNNTransformer(nn.Module):
         return out.squeeze(-1) if self.n_outputs == 1 else out
 
 
-MODEL_CLASSES = {"cnn_lstm": CNNLSTM, "cnn_transformer": CNNTransformer}
+class TemporalMLP(nn.Module):
+    """
+    A second forecaster for the 2x2x2 comparison (work/23_11): no convolution and no recurrence,
+    just the whole (lookback x n_features) window flattened into one vector and passed through
+    two hidden layers. Hidden sizes (25, 24) are ours, picked so the parameter count lands next to
+    the CNN-LSTM's for the same input: 4,274 vs 4,265 with 6 features and a 24-step lookback.
+
+    lookback must match the windows the model sees (seq.LOOKBACK, 24 steps, for every run so far);
+    it is a constructor default so checkpoint.load_model can rebuild the model from n_features alone.
+    """
+
+    def __init__(
+        self,
+        n_features: int,
+        lookback: int = 24,
+        hidden: tuple[int, int] = (25, 24),
+        dropout: float = 0.1,
+        n_outputs: int = 1,
+    ):
+        super().__init__()
+        h1, h2 = hidden
+        self.n_outputs = n_outputs
+        self.net = nn.Sequential(
+            nn.Flatten(),  # (batch, lookback, n_features) -> (batch, lookback * n_features)
+            nn.Linear(lookback * n_features, h1),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(h1, h2),
+            nn.ReLU(),
+            nn.Linear(h2, n_outputs),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        out = self.net(x)  # (batch, n_outputs)
+        return out.squeeze(-1) if self.n_outputs == 1 else out
+
+
+MODEL_CLASSES = {"cnn_lstm": CNNLSTM, "cnn_transformer": CNNTransformer, "temporal_mlp": TemporalMLP}
 
 
 def count_parameters(model: nn.Module) -> int:

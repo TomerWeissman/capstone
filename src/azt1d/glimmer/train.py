@@ -158,6 +158,7 @@ def train_prepared_model(
     device: torch.device | None = None,
     seed: int = 0,
     region_weights: dict[str, float] | None = None,
+    epoch_callback=None,
 ) -> SubjectResult:
     """
     Train one model on already-prepared data (see prepare_subject_data).
@@ -165,6 +166,8 @@ def train_prepared_model(
     region_weights=None trains on plain MSE (v0). Passing a dict with
     w_hypo/w_normal/w_hyper (e.g. azt1d.reference.GLIMMER_PAPER_WEIGHTS)
     switches to the paper's region-weighted loss (v1).
+    epoch_callback, if given, is called after every epoch as
+    epoch_callback(epoch, train_loss, val_loss, best_val_rmse_z) for progress logging only.
     """
     device = device or get_device()
     torch.manual_seed(seed)
@@ -231,8 +234,10 @@ def train_prepared_model(
             stale_epochs = 0
         else:
             stale_epochs += 1
-            if stale_epochs >= patience:
-                break
+        if epoch_callback is not None:
+            epoch_callback(len(history), history[-1][0], val_loss, best_val)
+        if stale_epochs >= patience:
+            break
 
     model.load_state_dict(best_state)
     model.eval()
@@ -280,6 +285,7 @@ def train_subject_model(
     device: torch.device | None = None,
     seed: int = 0,
     region_weights: dict[str, float] | None = None,
+    epoch_callback=None,
 ) -> SubjectResult:
     """Convenience wrapper: prepare_subject_data() + train_prepared_model() in one call."""
     data = prepare_subject_data(df_subject, lookback, horizon)
@@ -293,6 +299,7 @@ def train_subject_model(
         device=device,
         seed=seed,
         region_weights=region_weights,
+        epoch_callback=epoch_callback,
     )
 
 

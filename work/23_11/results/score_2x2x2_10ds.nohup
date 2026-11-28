@@ -1,0 +1,42 @@
+[2026-11-28 10:25:17] start; datasets ['azt1d', 'hupa_ucm', 'panel:Loop', 'panel:DCLP3', 'panel:DCLP5', 'panel:PEDAP', 'panel:Flair', 'panel:IOBP2', 'panel:ReplaceBG', 'panel:BrisT1D']; tag 10ds; bootstrap 1000 resamples seed 23112026; noise floor 50 shifts seed 23112027
+[2026-11-28 10:25:17] frames + bands AZT1D CNN-LSTM: 60009 test windows, 25 patients (0s)
+[2026-11-28 10:25:18] frames + bands AZT1D temporal MLP: 60009 test windows, 25 patients (0s)
+[2026-11-28 10:25:18] frames + bands HUPA-UCM CNN-LSTM: 61702 test windows, 25 patients (0s)
+[2026-11-28 10:25:18] frames + bands HUPA-UCM temporal MLP: 61702 test windows, 25 patients (0s)
+[2026-11-28 10:25:18] frames + bands Loop CNN-LSTM: 51098 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands Loop temporal MLP: 51098 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands DCLP3 CNN-LSTM: 50936 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands DCLP3 temporal MLP: 50936 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands DCLP5 CNN-LSTM: 51070 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands DCLP5 temporal MLP: 51070 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands PEDAP CNN-LSTM: 51305 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands PEDAP temporal MLP: 51305 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands Flair CNN-LSTM: 49530 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands Flair temporal MLP: 49530 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands IOBP2 CNN-LSTM: 51010 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands IOBP2 temporal MLP: 51010 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands ReplaceBG CNN-LSTM: 50776 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands ReplaceBG temporal MLP: 50776 test windows, 20 patients (0s)
+[2026-11-28 10:25:18] frames + bands BrisT1D CNN-LSTM: 33157 test windows, 13 patients (0s)
+[2026-11-28 10:25:18] frames + bands BrisT1D temporal MLP: 33157 test windows, 13 patients (0s)
+[2026-11-28 10:26:44] patients: 203; per group (within-dataset thirds): {'worst': 72, 'best': 69, 'middle': 62}
+[2026-11-28 10:26:47] cells within AZT1D done (89s)
+[2026-11-28 10:26:48] cells within HUPA-UCM done (91s)
+[2026-11-28 10:26:50] cells within Loop done (93s)
+[2026-11-28 10:26:52] cells within DCLP3 done (94s)
+[2026-11-28 10:26:53] cells within DCLP5 done (96s)
+[2026-11-28 10:26:55] cells within PEDAP done (98s)
+[2026-11-28 10:26:57] cells within Flair done (99s)
+[2026-11-28 10:26:59] cells within IOBP2 done (101s)
+[2026-11-28 10:27:00] cells within ReplaceBG done (103s)
+[2026-11-28 10:27:02] cells within BrisT1D done (105s)
+[2026-11-28 10:27:09] cells within all datasets done (112s)
+[2026-11-28 10:27:12] cells pooled all datasets done (115s)
+[2026-11-28 10:27:12] scoring done in 115s
+
+- H87: not supported
+- H88: not supported
+- H89: inconclusive
+- H90: not supported
+
+[2026-11-28 10:27:13] total run time 115s

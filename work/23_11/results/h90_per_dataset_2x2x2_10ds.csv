@@ -1,0 +1,49 @@
+kind,scheme,scope,group,model,band,measure,estimate,lo,hi,excludes_0,lo_basic,hi_basic,point_in_ci,excludes_0_basic,situation_below_garch,run_tag
+band: situation - GARCH,within,panel:Loop,worst,CNN-LSTM,,situation_distance,1.1043315303070518,-2.317780478933245,6.578992616663669,False,-4.370329556049565,4.526443539547349,True,False,False,10ds
+band: situation - GARCH,within,panel:Loop,worst,temporal MLP,,situation_distance,0.54827249320841,-2.210642224686121,5.418252110178658,False,-4.321707123761838,3.307187211102941,True,False,False,10ds
+band: situation - GARCH,within,panel:Loop,best,CNN-LSTM,,situation_distance,-2.0898701958306116,-4.191113821024607,2.190317217316805,False,-6.370057608978028,0.011373429363383813,True,False,True,10ds
+band: situation - GARCH,within,panel:Loop,best,temporal MLP,,situation_distance,-1.676750003032442,-3.058643033969768,2.6098776874744773,False,-5.963377693539361,-0.2948569720951162,True,True,True,10ds
+band: situation - GARCH,within,panel:Loop,all,CNN-LSTM,,situation_distance,-1.7848984437615085,-3.3835557140580974,1.0398123072953698,False,-4.609609194818387,-0.18624117346491964,True,True,True,10ds
+band: situation - GARCH,within,panel:Loop,all,temporal MLP,,situation_distance,-1.2605881455413241,-2.6251088222146257,1.1179240305574651,False,-3.6391003216401137,0.10393253113197742,True,False,True,10ds
+band: situation - GARCH,within,panel:DCLP3,worst,CNN-LSTM,,situation_distance,1.514554931397539,-2.25172877922488,4.773119479746814,False,-1.744009616951736,5.280838642019958,True,False,False,10ds
+band: situation - GARCH,within,panel:DCLP3,worst,temporal MLP,,situation_distance,2.2588799132674913,-1.3936891749171962,5.330857425351733,False,-0.8130975988167508,5.911449001452179,True,False,False,10ds
+band: situation - GARCH,within,panel:DCLP3,best,CNN-LSTM,,situation_distance,-0.5313190278740487,-2.3558901845507503,2.0236900525159425,False,-3.08632810826404,1.2932521288026528,True,False,True,10ds
+band: situation - GARCH,within,panel:DCLP3,best,temporal MLP,,situation_distance,0.18342359717986856,-3.130822892117883,3.1791230621452673,False,-2.81227586778553,3.49767008647762,True,False,False,10ds
+band: situation - GARCH,within,panel:DCLP3,all,CNN-LSTM,,situation_distance,-3.115183736989847,-4.178945278637601,-0.5156982620897907,True,-5.714669211889904,-2.0514221953420932,True,True,True,10ds
+band: situation - GARCH,within,panel:DCLP3,all,temporal MLP,,situation_distance,-2.175279383770333,-3.6972778116665808,-0.34958147908519815,True,-4.000977288455468,-0.6532809558740853,True,True,True,10ds
+band: situation - GARCH,within,panel:DCLP5,worst,CNN-LSTM,,situation_distance,-2.0635650593881687,-3.499112241046621,4.282363187091748,False,-8.409493305868086,-0.6280178777297163,True,True,True,10ds
+band: situation - GARCH,within,panel:DCLP5,worst,temporal MLP,,situation_distance,-0.6973777761388096,-2.6222121250429744,3.501472253123916,False,-4.896227805401535,1.2274565727653552,True,False,True,10ds
+band: situation - GARCH,within,panel:DCLP5,best,CNN-LSTM,,situation_distance,-0.4678707813111256,-3.2653593738465703,1.2321357908917887,False,-2.16787735351404,2.329617811224319,True,False,True,10ds
+band: situation - GARCH,within,panel:DCLP5,best,temporal MLP,,situation_distance,0.6497974525431305,-1.9462577805816976,2.233681276812827,False,-0.9340863717265662,3.2458526856679586,True,False,False,10ds
+band: situation - GARCH,within,panel:DCLP5,all,CNN-LSTM,,situation_distance,-2.8365278860119965,-3.830823025291312,-0.13102122472378772,True,-5.542034547300205,-1.8422327467326811,True,True,True,10ds
+band: situation - GARCH,within,panel:DCLP5,all,temporal MLP,,situation_distance,-2.8088136803649912,-3.4011583231642377,-0.7223845625422403,True,-4.895242798187742,-2.2164690375657448,True,True,True,10ds
+band: situation - GARCH,within,panel:PEDAP,worst,CNN-LSTM,,situation_distance,-3.1750200023000956,-3.742024104515837,-0.6206309491219827,True,-5.729409055478208,-2.608015900084354,True,True,True,10ds
+band: situation - GARCH,within,panel:PEDAP,worst,temporal MLP,,situation_distance,-2.9854418093574795,-3.4202524396150733,-0.3957836549934184,True,-5.575099963721541,-2.5506311790998857,True,True,True,10ds
+band: situation - GARCH,within,panel:PEDAP,best,CNN-LSTM,,situation_distance,-0.9181829485438477,-2.5088099511322506,1.501702011514488,False,-3.3380679086021834,0.6724440540445551,True,False,True,10ds
+band: situation - GARCH,within,panel:PEDAP,best,temporal MLP,,situation_distance,-2.477714934074153,-3.544120937808168,1.4031585810528504,False,-6.358588449201156,-1.4113089303401378,True,True,True,10ds
+band: situation - GARCH,within,panel:PEDAP,all,CNN-LSTM,,situation_distance,-2.2167796145220517,-3.347223741025474,-0.810994475832117,True,-3.6225647532119867,-1.0863354880186296,True,True,True,10ds
+band: situation - GARCH,within,panel:PEDAP,all,temporal MLP,,situation_distance,-2.955011641718262,-3.8181132086372607,-1.2545401165350434,True,-4.6554831669014805,-2.091910074799263,True,True,True,10ds
+band: situation - GARCH,within,panel:Flair,worst,CNN-LSTM,,situation_distance,-0.5770897932081169,-3.672407406865316,0.7381338521093695,False,-1.8923134385256035,2.518227820449082,True,False,True,10ds
+band: situation - GARCH,within,panel:Flair,worst,temporal MLP,,situation_distance,-2.711111168453245,-4.497009340744239,-0.6338142252823111,True,-4.788408111624179,-0.9252129961622506,True,True,True,10ds
+band: situation - GARCH,within,panel:Flair,best,CNN-LSTM,,situation_distance,-3.0016799603437123,-5.619633383257602,0.049608036341967164,False,-6.0529679570293915,-0.38372653742982266,True,True,True,10ds
+band: situation - GARCH,within,panel:Flair,best,temporal MLP,,situation_distance,-2.3148537588686793,-4.695986972499808,0.7266796758100894,False,-5.356387193547448,0.06627945476244967,True,False,True,10ds
+band: situation - GARCH,within,panel:Flair,all,CNN-LSTM,,situation_distance,-1.967053244110827,-3.834494835206868,-0.06536909669881279,True,-3.868737391522841,-0.09961165301478614,True,True,True,10ds
+band: situation - GARCH,within,panel:Flair,all,temporal MLP,,situation_distance,-2.454295201392082,-3.6067151641432678,-0.8704269519570761,True,-4.038163450827088,-1.3018752386408958,True,True,True,10ds
+band: situation - GARCH,within,panel:IOBP2,worst,CNN-LSTM,,situation_distance,-1.2545933825530033,-2.8967150068953065,2.2832823741428037,False,-4.79246913924881,0.3875282417892998,True,False,True,10ds
+band: situation - GARCH,within,panel:IOBP2,worst,temporal MLP,,situation_distance,-0.8207967094337185,-2.37752114170317,2.2677363820537377,False,-3.9093298009211748,0.7359277228357328,True,False,True,10ds
+band: situation - GARCH,within,panel:IOBP2,best,CNN-LSTM,,situation_distance,-3.7681785999582034,-4.77167534251116,-0.5661220043745506,True,-6.970235195541856,-2.7646818574052467,True,True,True,10ds
+band: situation - GARCH,within,panel:IOBP2,best,temporal MLP,,situation_distance,-2.8739772490204727,-3.9122716108076823,-0.32080398412577266,True,-5.427150513915173,-1.8356828872332631,True,True,True,10ds
+band: situation - GARCH,within,panel:IOBP2,all,CNN-LSTM,,situation_distance,-2.932550735955312,-3.8347061756757874,-0.2804106484834059,True,-5.584690823427218,-2.030395296234836,True,True,True,10ds
+band: situation - GARCH,within,panel:IOBP2,all,temporal MLP,,situation_distance,-2.50920095979911,-3.278256490149135,1.0105468516972327,False,-6.028948771295452,-1.7401454294490848,True,True,True,10ds
+band: situation - GARCH,within,panel:ReplaceBG,worst,CNN-LSTM,,situation_distance,-3.179595960817016,-4.63387110062426,-0.4711033151710118,True,-5.88808860646302,-1.7253208210097721,True,True,True,10ds
+band: situation - GARCH,within,panel:ReplaceBG,worst,temporal MLP,,situation_distance,-1.528963443432966,-3.2723445049676028,2.316477862736814,False,-5.374404749602746,0.21441761810167081,True,False,True,10ds
+band: situation - GARCH,within,panel:ReplaceBG,best,CNN-LSTM,,situation_distance,-3.109208614505051,-4.285263314446707,1.3157830610524441,False,-7.534200290062547,-1.9331539145633947,True,True,True,10ds
+band: situation - GARCH,within,panel:ReplaceBG,best,temporal MLP,,situation_distance,-0.9866360189953483,-3.161220620705802,1.3057044568179048,False,-3.2789764948086013,1.1879485827151055,True,False,True,10ds
+band: situation - GARCH,within,panel:ReplaceBG,all,CNN-LSTM,,situation_distance,-4.508408567217296,-4.413705622418393,-1.870531581165143,True,-7.14628555326945,-4.6031115120162,False,True,True,10ds
+band: situation - GARCH,within,panel:ReplaceBG,all,temporal MLP,,situation_distance,-3.021124105905075,-3.842469456423327,-0.5274090541969594,True,-5.51483915761319,-2.1997787553868227,True,True,True,10ds
+band: situation - GARCH,within,panel:BrisT1D,worst,CNN-LSTM,,situation_distance,2.356807548242532,-1.513158334783558,5.251194143962673,False,-0.5375790474776085,6.226773431268622,True,False,False,10ds
+band: situation - GARCH,within,panel:BrisT1D,worst,temporal MLP,,situation_distance,1.133308285504807,-2.5815828253635926,4.039854727052836,False,-1.773238156043222,4.848199396373206,True,False,False,10ds
+band: situation - GARCH,within,panel:BrisT1D,best,CNN-LSTM,,situation_distance,-1.0281204688470416,-3.478598250269492,3.7129388028546106,False,-5.769179740548694,1.422357312575409,True,False,True,10ds
+band: situation - GARCH,within,panel:BrisT1D,best,temporal MLP,,situation_distance,-1.7671648014946753,-4.677192628975888,4.053071186185652,False,-7.587400789175002,1.1428630259865376,True,False,True,10ds
+band: situation - GARCH,within,panel:BrisT1D,all,CNN-LSTM,,situation_distance,-1.645045671643345,-2.782793336370138,0.9234037611575336,False,-4.213495104444224,-0.5072980069165522,True,True,True,10ds
+band: situation - GARCH,within,panel:BrisT1D,all,temporal MLP,,situation_distance,-2.078052234015317,-3.1303264917583986,0.25429018747653526,False,-4.410394655507169,-1.0257779762722352,True,True,True,10ds
