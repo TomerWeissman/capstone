@@ -22,6 +22,15 @@ H91 to H94 replicate H87 to H90 with the same thresholds on the panel60 patients
 ## Benchmark exploration (phase 1)
 Asked for by Tomer on 2026-11-28 ("come up with a plan, try different options in a small scale, find something promising and then complete the study"). Question: does the per-situation measure tell genuinely different probabilistic forecasters (point forecaster plus band method) apart where the average-coverage measure does not? H87 and H91 stay as they are. Design: explore on the 11 development datasets (215 patients), confirm on the 280 new panel60 patients, which no new model in this phase touches. The full plan, with every comparison (1,285), the H87-style separation criterion, the known-answer checks and the selection rule for at most 3 claims, is in [docs/benchmark_exploration_plan.md](docs/benchmark_exploration_plan.md). It was committed before any new scoring.
 
+Exploration result (exploratory, 11 development datasets, one training seed per patient; [summary](results/benchmark_explore/exploration_summary.md)): of 1,201 candidate comparisons, 487 were situation-only (the H87 criterion), 86 average-only, 250 both and 378 neither. Near-identical forecasters (CNN-LSTM, temporal MLP, CNN-Transformer, ensemble mean) were never separated situation-only (0 of 112). Linear extrapolation and persistence were, but their RMSE is also clearly worse. The pooled CNN-LSTM vs the per-patient models with GARCH was average-only in 11 of 11 strata. Known-answer checks: the x1.5 mis-scaling at both glucose extremes was situation-only in 8 of 11 strata; the x1.3 hypo-only mis-scaling was never separated (about +0.5 to +0.8 points, under the 2-point threshold); uniform widening was average-only in 11 of 11; the seed control was 'neither' in 17 of 18 strata.
+
+Pre-registered from it by the fixed selection rule, status Testing, confirmation on the 280 new panel60 patients (same criterion, all patients, cluster bootstrap within study, 1000 resamples, seed 28112027). None needs training; estimated CPU under 10 minutes in all.
+
+- **H95**: temporal MLP vs 30-minute linear extrapolation, both with per-patient conformal bands. Exploration: per-situation -7.82 (95% CI -8.58 to -6.92), average +0.28 (-0.73 to +1.18).
+- **H96**: per-patient conformal vs patient-scaled situation band, on the temporal MLP. Exploration: per-situation +5.61 (+5.07 to +5.89), average -0.22 (-0.50 to +0.10). Partly by construction (the band is calibrated on the scoring grid).
+- **H97**: pooled conformal vs situation (Mondrian) band, on the temporal MLP. Exploration: per-situation +7.25 (+6.34 to +7.46), average -0.29 (-0.46 to +0.56). Partly by construction; the situation band's side was already scored on these patients for H94.
+- **H98** (known-answer check on the confirmation set): GARCH x1.5 at both glucose extremes vs plain GARCH, on the temporal MLP, should be situation-only. Exploration: per-situation +2.34 (+1.90 to +2.85), average +0.00 (-0.10 to +0.13).
+
 ## Findings
 - Prof. Watson's midterm feedback: the paper's real contribution is a new way to evaluate forecasts, checking that a band is honest in each glucose situation and not just on average, and that idea applies to any forecaster. He asked for a 2x2x2 design: a measure factor, model A vs model B, and a patient cut (most severe vs best managed).
 - The per-situation measure finds a large, real problem that the average hides, and finds it the same way for both forecasters and both patient groups. With the GARCH band the average distance from 80% is 0.4 to 1.5 points in every cell, while the per-situation distance is 5.9 to 6.3 points. The observed unevenness across situations (5.7 to 6.2 points) is about 5 to 6 times what sampling noise alone gives (0.97 to 1.12 points).
@@ -58,6 +67,7 @@ Asked for by Tomer on 2026-11-28 ("come up with a plan, try different options in
 - 2026-11-28: verdicts written into this README and `work/HYPOTHESES.md`; paper reframing notes (`docs/reframing_notes.md`) and run summary (`VPS_RUN_SUMMARY.md`) written (uncommitted)
 - 2026-11-28: panel60 replication pipeline (`scripts/panel60_pipeline.sh`), 10:51 to 11:44 UTC: panel60 built (110 s), reuse check (2 s), temporal MLP for 280 new patients (475 s), CNN-LSTM for the same patients (2,090 s), frames (70 s), scoring p60new (43 s) and p60all (crashed after 5 s, fixed, 61 s on resume), verdicts and figures (7 s each). `score_2x2x2.py` and `figures_2x2x2.py` extended for panel60 (uncommitted)
 - 2026-11-28: H91 to H94 verdicts written into this README, `work/HYPOTHESES.md`, `VPS_RUN_SUMMARY.md`, `docs/reframing_notes.md` and `work/OVERVIEW.md` (uncommitted)
+- 2026-11-28: benchmark exploration plan written and committed before any new scoring (5fab72f); `scripts/benchmark_explore.py` built persistence and linear-extrapolation frames for the 11 datasets and pooled-model frames for the 8 panel studies (140 s), then scored 1,285 comparisons (quick 200-resample pass, 106 s; main 1000-resample pass, 101 s); H95 to H98 pre-registered from it
 
 ## Files
 | File | What it is | Status |
@@ -78,6 +88,14 @@ Asked for by Tomer on 2026-11-28 ("come up with a plan, try different options in
 | results/panel60/score_2x2x2_{p60new, p60all}.log, score_p60new.nohup, score_p60all.nohup | scoring logs and console output (the p60all nohup is from the resumed, successful run; score_p60new.nohup is empty) | current |
 | [results/panel60/train_summary_cnn_lstm.csv](results/panel60/train_summary_cnn_lstm.csv), [train_summary_temporal_mlp.csv](results/panel60/train_summary_temporal_mlp.csv) | one row per new patient: seed string, seed, parameters, best epoch, RMSE (280 each) | current |
 | results/panel60/train_cnn_lstm.log, train_temporal_mlp.log, *.stdout | per-epoch training logs (the .stdout files are empty) | current |
+| [docs/benchmark_exploration_plan.md](docs/benchmark_exploration_plan.md) | benchmark exploration plan (phase 1): every comparison, the criterion, known-answer checks, strata, multiplicity and the selection rule, fixed before scoring | current |
+| [scripts/benchmark_explore.py](scripts/benchmark_explore.py) | builds the missing frames (`--build`) and scores every comparison of the plan with a paired cluster bootstrap; writes the CSV, summary and figures | current |
+| [results/benchmark_explore/exploration_summary.md](results/benchmark_explore/exploration_summary.md) | hits out of tries per category and stratum, known-answer checks, ranked candidates, the selection, and a hand-written reading | current |
+| [results/benchmark_explore/comparisons.csv](results/benchmark_explore/comparisons.csv) | one row per comparison (1,285): pair, datasets, patients, stratum, average and per-situation differences with intervals, RMSE and width differences, class | current |
+| results/benchmark_explore/strata.csv | per-patient training-period TIR, TBR, CV, age and stratum labels (215 patients) | current |
+| results/benchmark_explore/fig_separation_map.png, fig_candidates.png | every comparison on the two measures; top candidates and known-answer checks with intervals | current |
+| results/benchmark_explore/*_quick200.* | the 200-resample plumbing pass (not used for selection) | superseded by the 1000-resample files |
+| results/benchmark_explore/*.log, *.nohup | build and scoring logs | current |
 | [results/panel60/pipeline.log](results/panel60/pipeline.log) | pipeline timings, exit codes and memory every 2 minutes | current |
 | results/panel60/build_panel60.log, reuse_check.csv, reuse_check.log, reuse_decision.txt, frames.log, verdicts.log, figures.log, pipeline.nohup, stage_*.done | build, reuse, frames and stage logs; `stage_*.done` are the pipeline's resume markers | current |
 | results/panel60/figures/fig_2x2x2_{cells, disagree, noise_floor, per_dataset}_p60new.png | the four figures for the primary replication | current |
@@ -149,6 +167,13 @@ Outside this folder: `src/azt1d/glimmer/model.py` (`TemporalMLP`), `src/azt1d/gl
 - **Stage 4c crash and fix.** Scoring the full panel60 (`--panel60 all --reuse-original`) first exited with an error after 5 s because BrisT1D has no new patients and so no `_rep` run, yet the run list still asked for one. `panel60_setup` in `score_2x2x2.py` now adds the `_rep` run only when a study has new patients; the pipeline was resumed from stage 4c and finished. The primary `p60new` scoring was not affected (BrisT1D is simply dropped there).
 - **Panel60 figures** are in `results/panel60/figures/`, not in `figures/`, to keep the replication's outputs in one folder.
 - **H94 labelled "Supported (weak)"**, the same label Tomer gave H90, because it passes the rule by the letter with the same weak worst third.
+- **Benchmark exploration: no panel60 file read.** `benchmark_explore.py` reads only the 11 development datasets. Timing for the confirmation estimate was done on one exploration-set patient (Loop), not on panel60.
+- **Pooled model (F4) on the panel** was built by inference with the saved 12_10 model; it was trained on the same panel patients' training windows, so on the panel its test windows are unseen in time but the patients are not. Its test windows match the per-patient models' exactly.
+- **Persistence and linear extrapolation** use the CNN-LSTM's windows; their GARCH scale is refitted per patient on their own validation residuals.
+- **Known-answer narrowing factor** (outside the widened situations): 0.988 to 0.998 for KA1, 0.955 to 0.985 for KA2, fitted on validation windows.
+- **Selection applied as written in the plan.** It picked two grid-calibrated band pairs (H96, H97), which are partly by construction; the rule allowed them, so they stay, flagged. H97's situation-band side was already scored on the confirmation patients for H94.
+- **No training seeds needed** for H95 to H98: the temporal MLP `_rep` models exist, and the baselines and bands are deterministic. Anything retrained later uses `crc32(f"panel60:{src}-{sid}-<tag>") % 2**31`.
+- `work/WORK_LOG.md` was not updated for the benchmark exploration, because this step may commit only the files Tomer named.
 
 ## Remember
 - Single-seed results are preliminary. Say so in every verdict.
@@ -178,4 +203,5 @@ Goals for the week (the 2x2x2 experiment from the brief):
 - A second training seed for both models, so the verdicts are no longer single-seed.
 - `datasets/metabonet` points at the Mac path (`/Users/tomerweissman/Downloads/metabonet_public.parquet`) and dangles on the VPS. Fine for the Mac; leave as is unless the VPS copy becomes the main one.
 - MetaboNet v1.2 has 15 sources; SIESTA is not in the loader's `KNOWN_SOURCES` (14). Add it if SIESTA is ever used.
+- Benchmark phase 2: run the H95 to H98 confirmation on the 280 new panel60 patients (no training; under 10 minutes), then record verdicts. Optional: a seed-2 CNN-LSTM on panel60 (about 35 minutes) for a seed control there.
 - Tomer to review this branch and push from the Mac.
