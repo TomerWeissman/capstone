@@ -1,0 +1,42 @@
+rank,type,kind,A,B,forecaster,band,unit,claim_stratum,c,g,z,score,main_strata,grids,feasible,why_not,cost_h
+1,R,model,F4,F8,,GARCH,prediction,all,3,2,0.5523674051220114,0.5523674051220114,all tir_worst tir_best,grid3x3 grid7x7,True,,0.0
+2,D,dataset,ohiot1dm,panel:IOBP2,F1,GARCH,forecast-sided,all,2,2,0.6902857518637515,0.460190501242501,all tir_worst,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+3,D,dataset,hupa_ucm,panel:IOBP2,F2,GARCH,prediction-sided,all,2,2,0.616303224599688,0.410868816399792,all tir_worst,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+4,D,dataset,hupa_ucm,panel:DCLP5,F2,GARCH,prediction-sided,all,2,2,0.574933250279756,0.3832888335198373,all tir_best,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+5,D,dataset,hupa_ucm,panel:PEDAP,F2,GARCH,prediction-sided,all,2,1,0.38172746393796897,0.25448497595864594,all tir_worst,grid7x7,False,dataset not among the 7 confirmation studies,0.0
+6,D,dataset,ohiot1dm,panel:IOBP2,F2,GARCH,forecast-sided,all,1,2,0.7289206589103814,0.24297355297012713,all,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+7,D,dataset,panel:Loop,panel:DCLP3,F1,GARCH,forecast-sided,tir_best,1,0,0.7216508637260001,0.24055028790866667,tir_best,,True,,0.0
+8,D,dataset,hupa_ucm,panel:DCLP5,F1,GARCH,prediction-sided,tir_worst,1,0,0.7126083126002243,0.23753610420007476,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+9,D,dataset,hupa_ucm,panel:Loop,F2,GARCH,prediction-sided,all,1,2,0.6691000923791256,0.2230333641263752,all,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+10,D,dataset,hupa_ucm,panel:Loop,F1,GARCH,prediction-sided,tir_worst,1,0,0.6607964169018111,0.2202654723006037,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+11,D,dataset,panel:IOBP2,panel:ReplaceBG,F1,GARCH,forecast-sided,all,1,2,0.6551209155807864,0.21837363852692881,all,grid3x3 grid7x7,True,,0.0
+12,D,dataset,panel:IOBP2,panel:ReplaceBG,F1,GARCH,prediction-sided,tir_worst,1,0,0.6547858864544722,0.21826196215149074,tir_worst,,True,,0.0
+13,D,dataset,panel:IOBP2,panel:ReplaceBG,F2,GARCH,prediction-sided,tir_worst,1,0,0.6312893380171433,0.21042977933904775,tir_worst,,True,,0.0
+14,D,dataset,hupa_ucm,panel:PEDAP,F1,GARCH,prediction-sided,tir_worst,1,0,0.6137265245952318,0.20457550819841058,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+15,D,dataset,panel:PEDAP,panel:ReplaceBG,F1,GARCH,prediction-sided,tir_best,1,0,0.6036430341148267,0.2012143447049422,tir_best,,True,,0.0
+16,D,dataset,panel:DCLP5,panel:IOBP2,F2,GARCH,prediction-sided,tir_worst,1,0,0.5793383905133043,0.19311279683776808,tir_worst,,True,,0.0
+17,D,model,F4,F5,,GARCH,forecast-sided,tir_best,1,1,0.5706182991914278,0.19020609973047592,tir_best,grid3x3,True,,3.0
+18,D,model,F4,F5,,situation,forecast-sided,tir_best,1,1,0.5706182991914278,0.19020609973047592,tir_best,grid3x3,True,,3.0
+19,D,dataset,panel:IOBP2,panel:ReplaceBG,F2,GARCH,forecast-sided,all,1,1,0.5583451190199568,0.1861150396733189,all,grid3x3,True,,0.0
+20,D,dataset,ohiot1dm,panel:PEDAP,F1,GARCH,forecast-sided,all,1,0,0.539851268589215,0.17995042286307164,all,,False,dataset not among the 7 confirmation studies,0.0
+21,D,dataset,hupa_ucm,panel:DCLP3,F2,GARCH,prediction-sided,all,1,2,0.5335662327108585,0.17785541090361948,all,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+22,D,model,F1,F4,,situation,forecast-sided,tir_best,1,0,0.4831173708611128,0.16103912362037093,tir_best,,True,,0.0
+23,D,dataset,hupa_ucm,panel:ReplaceBG,F2,GARCH,prediction-sided,all,1,2,0.47418259597793005,0.15806086532597668,all,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+24,D,dataset,hupa_ucm,panel:ReplaceBG,F1,GARCH,prediction-sided,tir_worst,1,0,0.45634289307497433,0.1521142976916581,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+25,D,dataset,hupa_ucm,panel:Flair,F2,GARCH,prediction-sided,all,1,2,0.45378901344729666,0.1512630044824322,all,grid3x3 grid7x7,False,dataset not among the 7 confirmation studies,0.0
+26,D,dataset,hupa_ucm,ohiot1dm,F2,GARCH,prediction-sided,all,1,1,0.4356341443022579,0.14521138143408596,all,grid7x7,False,dataset not among the 7 confirmation studies,0.0
+27,D,dataset,azt1d,panel:Loop,F1,GARCH,forecast-sided,tir_best,1,0,0.4107658600875492,0.1369219533625164,tir_best,,False,dataset not among the 7 confirmation studies,0.0
+28,D,dataset,hupa_ucm,ohiot1dm,F1,GARCH,prediction-sided,tir_worst,1,0,0.38681376340683477,0.1289379211356116,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+29,S,model,F1,F8,,GARCH,prediction,all,2,2,4.6342671873750065,3.089511458250004,all tir_best,grid3x3 grid7x7,True,,0.0
+30,S,model,F2,F8,,GARCH,prediction,all,2,2,4.585628717102556,3.057085811401704,all tir_best,grid3x3 grid7x7,True,,0.0
+31,S,model,F5,F8,,GARCH,prediction,all,3,2,1.3171720063268795,1.3171720063268795,all tir_worst tir_best,grid3x3 grid7x7,True,,3.0
+32,S,model,F3,F8,,GARCH,prediction,tir_worst,1,0,1.3386543438838343,0.44621811462794475,tir_worst,,True,,1.0
+33,S,dataset,azt1d,panel:IOBP2,F2,GARCH,prediction,tir_worst,1,0,0.79608635786875,0.2653621192895833,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+34,S,model,F1,F5,,GARCH,prediction,tir_worst,1,0,0.7634479124498114,0.25448263748327044,tir_worst,,True,,3.0
+35,S,dataset,ohiot1dm,panel:Loop,F2,GARCH,forecast,all,1,1,0.5221120551561114,0.17403735171870377,all,grid3x3,False,dataset not among the 7 confirmation studies,0.0
+36,S,dataset,azt1d,panel:Loop,F2,GARCH,prediction,tir_worst,1,1,0.5211005758255589,0.17370019194185296,tir_worst,grid3x3,False,dataset not among the 7 confirmation studies,0.0
+37,S,dataset,ohiot1dm,panel:Loop,F1,GARCH,forecast,all,1,1,0.51322166213407,0.17107388737802331,all,grid3x3,False,dataset not among the 7 confirmation studies,0.0
+38,S,model,F1,F4,,GARCH,forecast,tir_best,1,0,0.4831173708611128,0.16103912362037093,tir_best,,True,,0.0
+39,S,dataset,hupa_ucm,panel:ReplaceBG,F2,GARCH,forecast,tir_worst,1,0,0.45440086191190016,0.15146695397063337,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+40,S,dataset,hupa_ucm,ohiot1dm,F2,GARCH,prediction,tir_worst,1,0,0.4314240378295676,0.14380801260985587,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
+41,S,dataset,azt1d,hupa_ucm,F2,GARCH,prediction,tir_worst,1,0,0.39584232118277374,0.1319474403942579,tir_worst,,False,dataset not among the 7 confirmation studies,0.0
