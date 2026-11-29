@@ -1,0 +1,110 @@
+[2026-11-29 07:10:09] ==== pipeline start (pid 79161, nice 10, python /home/username/capstone_venv/bin/python); free -m: total 7935 used 1873 free 1446 available 6062 MB
+[2026-11-29 07:10:09] stage A1 (pooled CNN-LSTM frames (inference)): start; free -m: total 7935 used 1873 free 1446 available 6062 MB
+[2026-11-29 07:10:09]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/fvp_confirm.py pooled-frames
+[2026-11-29 07:11:18] stage A1 (pooled CNN-LSTM frames (inference)): exit 0 after 69 s; free -m: total 7935 used 1917 free 1356 available 6018 MB
+[2026-11-29 07:11:18] stage A2 (score H99, H101): start; free -m: total 7935 used 1917 free 1356 available 6018 MB
+[2026-11-29 07:11:18]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/fvp_confirm.py score --claims H99,H101
+[2026-11-29 07:11:28] stage A2 (score H99, H101): exit 0 after 10 s; free -m: total 7935 used 1927 free 1346 available 6008 MB
+[2026-11-29 07:11:28] stage A3 (verdicts H99, H101): start; free -m: total 7935 used 1927 free 1345 available 6008 MB
+[2026-11-29 07:11:28]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/fvp_confirm.py verdicts --claims H99,H101
+[2026-11-29 07:11:31] stage A3 (verdicts H99, H101): exit 0 after 3 s; free -m: total 7935 used 1898 free 1375 available 6037 MB
+[2026-11-29 07:11:31]   H99 / H101 verdicts written: /home/username/capstone/work/23_11/results/fvp_confirm/verdicts_h99_h101.md
+[2026-11-29 07:11:31] stage B (train ensemble5, 280 patients x 5 members): start; free -m: total 7935 used 1898 free 1375 available 6037 MB
+[2026-11-29 07:11:31]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/fvp_confirm_train_ens.py
+[2026-11-29 07:12:09]   [mem] free -m: total 7935 used 2358 free 914 available 5577 MB
+[2026-11-29 07:14:09]   [mem] free -m: total 7935 used 2373 free 899 available 5562 MB
+[2026-11-29 07:16:09]   [mem] free -m: total 7935 used 2361 free 909 available 5573 MB
+[2026-11-29 07:18:09]   [mem] free -m: total 7935 used 2371 free 898 available 5564 MB
+[2026-11-29 07:20:09]   [mem] free -m: total 7935 used 2416 free 853 available 5519 MB
+[2026-11-29 07:22:09]   [mem] free -m: total 7935 used 2345 free 922 available 5589 MB
+[2026-11-29 07:24:09]   [mem] free -m: total 7935 used 2366 free 900 available 5568 MB
+[2026-11-29 07:26:09]   [mem] free -m: total 7935 used 2284 free 982 available 5651 MB
+[2026-11-29 07:28:09]   [mem] free -m: total 7935 used 2282 free 983 available 5653 MB
+[2026-11-29 07:30:09]   [mem] free -m: total 7935 used 2295 free 969 available 5640 MB
+[2026-11-29 07:32:10]   [mem] free -m: total 7935 used 2305 free 958 available 5630 MB
+[2026-11-29 07:34:10]   [mem] free -m: total 7935 used 2353 free 910 available 5582 MB
+[2026-11-29 07:36:10]   [mem] free -m: total 7935 used 2386 free 876 available 5549 MB
+[2026-11-29 07:38:10]   [mem] free -m: total 7935 used 2389 free 872 available 5546 MB
+[2026-11-29 07:40:10]   [mem] free -m: total 7935 used 2388 free 872 available 5547 MB
+[2026-11-29 07:42:10]   [mem] free -m: total 7935 used 2334 free 925 available 5601 MB
+[2026-11-29 07:44:10]   [mem] free -m: total 7935 used 2340 free 919 available 5595 MB
+[2026-11-29 07:46:10]   [mem] free -m: total 7935 used 2349 free 908 available 5585 MB
+[2026-11-29 07:48:10]   [mem] free -m: total 7935 used 2359 free 897 available 5575 MB
+[2026-11-29 07:50:10]   [mem] free -m: total 7935 used 2370 free 886 available 5565 MB
+[2026-11-29 07:52:10]   [mem] free -m: total 7935 used 2368 free 886 available 5566 MB
+[2026-11-29 07:54:10]   [mem] free -m: total 7935 used 2368 free 885 available 5566 MB
+[2026-11-29 07:56:10]   [mem] free -m: total 7935 used 2353 free 900 available 5582 MB
+[2026-11-29 07:58:10]   [mem] free -m: total 7935 used 2408 free 845 available 5527 MB
+[2026-11-29 08:00:10]   [mem] free -m: total 7935 used 2385 free 866 available 5549 MB
+[2026-11-29 08:02:10]   [mem] free -m: total 7935 used 2331 free 920 available 5604 MB
+[2026-11-29 08:04:10]   [mem] free -m: total 7935 used 2338 free 912 available 5597 MB
+[2026-11-29 08:06:10]   [mem] free -m: total 7935 used 2382 free 867 available 5553 MB
+[2026-11-29 08:08:10]   [mem] free -m: total 7935 used 2342 free 907 available 5593 MB
+[2026-11-29 08:10:10]   [mem] free -m: total 7935 used 2419 free 828 available 5516 MB
+[2026-11-29 08:12:10]   [mem] free -m: total 7935 used 2320 free 927 available 5615 MB
+[2026-11-29 08:14:10]   [mem] free -m: total 7935 used 2319 free 926 available 5616 MB
+[2026-11-29 08:16:10]   [mem] free -m: total 7935 used 2318 free 927 available 5617 MB
+[2026-11-29 08:18:10]   [mem] free -m: total 7935 used 2313 free 931 available 5622 MB
+[2026-11-29 08:20:10]   [mem] free -m: total 7935 used 2301 free 942 available 5634 MB
+[2026-11-29 08:22:10]   [mem] free -m: total 7935 used 2326 free 917 available 5609 MB
+[2026-11-29 08:24:10]   [mem] free -m: total 7935 used 2389 free 853 available 5546 MB
+[2026-11-29 08:26:10]   [mem] free -m: total 7935 used 2367 free 873 available 5567 MB
+[2026-11-29 08:28:10]   [mem] free -m: total 7935 used 2289 free 950 available 5645 MB
+[2026-11-29 08:30:10]   [mem] free -m: total 7935 used 2297 free 941 available 5637 MB
+[2026-11-29 08:32:11]   [mem] free -m: total 7935 used 2304 free 934 available 5630 MB
+[2026-11-29 08:34:11]   [mem] free -m: total 7935 used 2303 free 934 available 5632 MB
+[2026-11-29 08:36:11]   [mem] free -m: total 7935 used 2318 free 918 available 5617 MB
+[2026-11-29 08:38:11]   [mem] free -m: total 7935 used 2318 free 917 available 5616 MB
+[2026-11-29 08:40:11]   [mem] free -m: total 7935 used 2329 free 906 available 5606 MB
+[2026-11-29 08:42:11]   [mem] free -m: total 7935 used 2306 free 929 available 5629 MB
+[2026-11-29 08:44:11]   [mem] free -m: total 7935 used 2305 free 928 available 5630 MB
+[2026-11-29 08:46:11]   [mem] free -m: total 7935 used 2349 free 884 available 5586 MB
+[2026-11-29 08:48:11]   [mem] free -m: total 7935 used 2365 free 867 available 5570 MB
+[2026-11-29 08:50:11]   [mem] free -m: total 7935 used 2366 free 865 available 5569 MB
+[2026-11-29 08:52:11]   [mem] free -m: total 7935 used 2387 free 843 available 5548 MB
+[2026-11-29 08:54:11]   [mem] free -m: total 7935 used 2386 free 843 available 5548 MB
+[2026-11-29 08:56:11]   [mem] free -m: total 7935 used 2460 free 768 available 5475 MB
+[2026-11-29 08:58:11]   [mem] free -m: total 7935 used 2325 free 902 available 5610 MB
+[2026-11-29 09:00:11]   [mem] free -m: total 7935 used 2324 free 902 available 5610 MB
+[2026-11-29 09:02:11]   [mem] free -m: total 7935 used 2336 free 890 available 5599 MB
+[2026-11-29 09:04:11]   [mem] free -m: total 7935 used 2336 free 889 available 5599 MB
+[2026-11-29 09:06:11]   [mem] free -m: total 7935 used 2335 free 889 available 5599 MB
+[2026-11-29 09:08:11]   [mem] free -m: total 7935 used 2358 free 866 available 5577 MB
+[2026-11-29 09:10:11]   [mem] free -m: total 7935 used 2360 free 862 available 5575 MB
+[2026-11-29 09:12:11]   [mem] free -m: total 7935 used 2415 free 807 available 5520 MB
+[2026-11-29 09:14:11]   [mem] free -m: total 7935 used 2323 free 898 available 5612 MB
+[2026-11-29 09:16:11]   [mem] free -m: total 7935 used 2323 free 897 available 5611 MB
+[2026-11-29 09:18:11]   [mem] free -m: total 7935 used 2328 free 891 available 5607 MB
+[2026-11-29 09:20:11]   [mem] free -m: total 7935 used 2325 free 893 available 5610 MB
+[2026-11-29 09:22:11]   [mem] free -m: total 7935 used 2336 free 882 available 5599 MB
+[2026-11-29 09:24:11]   [mem] free -m: total 7935 used 2344 free 873 available 5591 MB
+[2026-11-29 09:26:11]   [mem] free -m: total 7935 used 2348 free 868 available 5587 MB
+[2026-11-29 09:28:11]   [mem] free -m: total 7935 used 2341 free 873 available 5594 MB
+[2026-11-29 09:30:11]   [mem] free -m: total 7935 used 2341 free 873 available 5594 MB
+[2026-11-29 09:32:12]   [mem] free -m: total 7935 used 2373 free 840 available 5562 MB
+[2026-11-29 09:34:12]   [mem] free -m: total 7935 used 2378 free 834 available 5557 MB
+[2026-11-29 09:36:12]   [mem] free -m: total 7935 used 2312 free 899 available 5623 MB
+[2026-11-29 09:38:12]   [mem] free -m: total 7935 used 2336 free 874 available 5598 MB
+[2026-11-29 09:40:12]   [mem] free -m: total 7935 used 2336 free 873 available 5598 MB
+[2026-11-29 09:42:12]   [mem] free -m: total 7935 used 2360 free 849 available 5575 MB
+[2026-11-29 09:44:12]   [mem] free -m: total 7935 used 2313 free 895 available 5622 MB
+[2026-11-29 09:46:12]   [mem] free -m: total 7935 used 2313 free 895 available 5622 MB
+[2026-11-29 09:48:12]   [mem] free -m: total 7935 used 2317 free 889 available 5618 MB
+[2026-11-29 09:50:12]   [mem] free -m: total 7935 used 2310 free 896 available 5625 MB
+[2026-11-29 09:52:12]   [mem] free -m: total 7935 used 2312 free 893 available 5623 MB
+[2026-11-29 09:54:12]   [mem] free -m: total 7935 used 2326 free 878 available 5609 MB
+[2026-11-29 09:56:12]   [mem] free -m: total 7935 used 2312 free 891 available 5622 MB
+[2026-11-29 09:58:12]   [mem] free -m: total 7935 used 2337 free 865 available 5597 MB
+[2026-11-29 09:58:26] stage B (train ensemble5, 280 patients x 5 members): exit 0 after 10015 s; free -m: total 7935 used 1776 free 1426 available 6159 MB
+[2026-11-29 09:58:26]   [2026-11-29 09:58:18 +  10004s] finished: 1400 members trained in 10004s
+[2026-11-29 09:58:26] stage C (ensemble-mean frames): start; free -m: total 7935 used 1776 free 1426 available 6159 MB
+[2026-11-29 09:58:26]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/fvp_confirm.py ens-frames
+[2026-11-29 10:00:12]   [mem] free -m: total 7935 used 2436 free 722 available 5498 MB
+[2026-11-29 10:00:38] stage C (ensemble-mean frames): exit 0 after 132 s; free -m: total 7935 used 1781 free 1361 available 6154 MB
+[2026-11-29 10:00:38] stage D (score H100): start; free -m: total 7935 used 1781 free 1361 available 6154 MB
+[2026-11-29 10:00:38]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/fvp_confirm.py score --claims H100
+[2026-11-29 10:00:48] stage D (score H100): exit 0 after 10 s; free -m: total 7935 used 1774 free 1368 available 6161 MB
+[2026-11-29 10:00:48] stage E (verdicts.md (H99, H100, H101) and figures): start; free -m: total 7935 used 1774 free 1368 available 6161 MB
+[2026-11-29 10:00:48]   cmd: /home/username/capstone_venv/bin/python /home/username/capstone/work/23_11/scripts/fvp_confirm.py verdicts --claims H99,H100,H101
+[2026-11-29 10:00:54] stage E (verdicts.md (H99, H100, H101) and figures): exit 0 after 6 s; free -m: total 7935 used 1778 free 1363 available 6156 MB
+[2026-11-29 10:00:54] ==== pipeline finished: /home/username/capstone/work/23_11/results/fvp_confirm/verdicts.md; free -m: total 7935 used 1778 free 1363 available 6156 MB

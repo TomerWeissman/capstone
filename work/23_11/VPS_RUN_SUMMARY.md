@@ -201,3 +201,63 @@ Question: does the per-situation coverage measure tell genuinely different proba
 - Linear extrapolation built on the windows of `panel60_<Src>_cnn_lstm_rep`, the F1 of this set, as the exploration used F1's windows. Test windows match the MLP's exactly; validation windows are 12 fewer per patient (GARCH information lag applied again on rebuild), the same as in the exploration.
 - H95 judged strictly by the rule ('both' is not situation-only), although the average difference (+1.25) is close to the 1-point threshold.
 - Plan corrected: the CNN-Transformer "needs training" note was wrong; no selected claim uses it.
+
+## Forecast vs prediction study (brief 2, H99 to H101)
+
+Question: do forecasters (and datasets) differ in where their point forecasts fail, even when their bands are equally honest, and does a situation-balanced view change rankings that the usual pooled numbers give? This is the forecast half of Prof. Watson's 2x2x2, set next to the band (prediction) measures. Run on 2026-11-29 from `~/capstone_brief2.md`, branch `vps-2x2x2` (local, not pushed). Same protocol as the benchmark study: plan fixed before scoring ([docs/forecast_vs_prediction_plan.md](docs/forecast_vs_prediction_plan.md), commit 722433e), explore on the 11 development datasets (215 patients), pre-register at most 3 claims, confirm once on the 280 new panel60 patients. One training seed per patient (and per ensemble member), so everything here is preliminary.
+
+Measures: forecast usual = pooled RMSE; forecast situation = situation-balanced RMSE (mean of each situation's RMSE, every situation weighted equally), both in mg/dL; prediction usual = |coverage - 80|; prediction situation = `cov_err`, both in points. Situation-only needs |diff| >= 1.0 mg/dL (forecast) or >= 2 points (prediction) with the interval excluding 0, while the usual measure does not separate; reversal needs opposite orders with both intervals excluding 0.
+
+### What ran and how long
+
+| Step | What | When (UTC) and how long | Commit |
+|---|---|---|---|
+| 1 | Plan: measures, classes, 710 comparisons, strata, seeds, selection rule | committed 06:26 | 722433e |
+| 0 | AZT1D and HUPA-UCM CNN-LSTM retrained with one seed per patient (`*_pseed`); 11-dataset 2x2x2 rescored; robustness note | training 459 s, rescoring 121 s; committed 06:41 | 4b71fe7 |
+| 2, 3 | Exploration (710 comparisons, 1000 resamples, seed 29112026) and pre-registration of H99 to H101 | 99 s; committed 07:00 | 8b6cae4 |
+| 3 | Confirmation pipeline `scripts/fvp_confirm_pipeline.sh`: pooled-model frames (69 s), score H99 and H101 (10 s), interim verdicts (3 s), 5-member ensemble trained for 280 patients (1,400 models, 10,015 s), ensemble-mean frames (132 s), score H100 (10 s), verdicts and figures (6 s) | 07:10 to 10:01 | pending |
+| 5 | Verdicts in `work/HYPOTHESES.md`, README, `work/WORK_LOG.md`, this summary, `docs/reframing_notes.md` | | pending |
+
+### Step 0: per-patient seeds (robustness note only)
+
+From [results/pseed/robustness_note.md](results/pseed/robustness_note.md): seed `crc32(f"{dataset}-{sid}-lstm") % 2**31`, otherwise v0 settings, same test windows. Mean test RMSE change +0.19 mg/dL (AZT1D) and +0.83 (HUPA-UCM); in HUPA-UCM the seed alone moved single patients by up to 14.15 mg/dL. No H87 to H90 draft verdict changes (not supported, not supported, inconclusive, supported (weak)). The registered verdicts were not changed.
+
+### Exploration (11 development datasets, 215 patients; commit 8b6cae4)
+
+Exploratory, not evidence ([summary](results/fvp_explore/exploration_summary.md)). 710 comparisons, equal to the plan's count: 150 model pairs, 550 dataset pairs, 10 seed control.
+
+| family (700 candidates) | reversal | both | situation-only | usual-only | neither |
+|---|---|---|---|---|---|
+| forecast | 0 | 170 | 33 | 101 | 396 |
+| prediction | 5 | 19 | 63 | 54 | 559 |
+
+- No forecast-family reversal anywhere: the situation-balanced RMSE never ranked two forecasters or datasets in the opposite order from pooled RMSE.
+- All 5 prediction-family reversals are the pooled CNN-LSTM vs linear extrapolation pair.
+- **Seed control did not come out neither.** CNN-LSTM seed 2 vs CNN-LSTM (same architecture, AZT1D and OhioT1DM, 37 patients) was forecast situation-only in 8 of 10 comparisons, at +1.13 to +1.57 mg/dL balanced RMSE. So the 1.0 mg/dL forecast threshold is inside training-seed noise. The prediction family was neither in 9 of 10.
+- The selection rule chose H99 (rank 1), H100 (rank 8, top feasible model claim after H99) and H101 (rank 10). Ranks 2 to 7 were dataset pairs with HUPA-UCM, AZT1D or OhioT1DM, which cannot be confirmed on panel60.
+
+### Confirmation (280 new panel60 patients, 7 studies, seed 29112027)
+
+Full write-up: [results/fvp_confirm/verdicts.md](results/fvp_confirm/verdicts.md). Figures: [fig_confirm_rmse_heatmaps.png](results/fvp_confirm/fig_confirm_rmse_heatmaps.png), [fig_confirm_usual_vs_situation.png](results/fvp_confirm/fig_confirm_usual_vs_situation.png). A minus B, 95% cluster-bootstrap intervals.
+
+| | comparison, stratum (patients) | required | balanced RMSE | pooled RMSE | `cov_err` | |coverage - 80| | got | verdict |
+|---|---|---|---|---|---|---|---|---|
+| H99 | F4 pooled CNN-LSTM vs F8 linear extrapolation, all (280 / 280) | prediction reversal | -25.39 (-26.10 to -24.64) | -25.04 (-25.81 to -24.25) | -4.85 (-5.50 to -4.28) | +0.63 (+0.23 to +1.06) | forecast both, prediction reversal | supported |
+| H100 | F4 pooled CNN-LSTM vs F5 ensemble mean, best third (91 / 91) | forecast situation-only, prediction neither | -2.16 (-3.33 to -1.04) | -0.96 (-1.56 to -0.45) | -0.74 (-1.47 to +0.09) | +3.70 (+3.06 to +4.28) | forecast both, prediction usual-only | not supported |
+| H101 | Loop vs DCLP3 (F1), best third (13 / 13) | forecast situation-only, prediction neither | +3.30 (-2.03 to +8.12) | -0.75 (-6.29 to +4.26) | +2.27 (-0.33 to +3.70) | -0.66 (-3.01 to +2.03) | forecast neither, prediction neither | not supported |
+
+- H99: same direction as the exploration (+1.88 / -4.82). Caveats: F8 is about 25 mg/dL worse in pooled RMSE (39.02 vs 64.05), so this shows how GARCH bands on a poor forecaster spread errors over situations, not a disagreement between comparable forecasters; F4 never saw these 280 patients (in the exploration it was in-patient on the 8 panel studies). Reversal on the 3x3 and 7x7 grids too; situation-only in the two thirds; per study reversal in 2 of 7, situation-only in 5.
+- H100: the forecast direction flipped from the exploration (+2.87 balanced, +1.94 pooled): on the new patients the pooled model is more accurate than the ensemble on both measures. No stratum was forecast situation-only; the prediction family was usual-only in all 5 strata.
+- H101: balanced RMSE in the exploration direction (+6.75 there) but about half the size, interval including 0. On the 3x3 grid it was situation-only with the opposite sign (-4.78, -8.54 to -0.94).
+- Window matching: every forecaster matched F1's test windows, with 0 windows dropped, 0 missing and 0 labels changed.
+
+### Judgment calls
+
+- Ensemble (F5) trained exactly as pre-registered: 5 CNN-LSTMs per patient, v0 settings, seed `crc32(f"panel60:{src}-ens{k}-{sid}") % 2**31` per patient and member. Checkpoints `data/processed/checkpoints/panel60_<Src>_cnn_lstm_ens{1..5}_rep/` (35 folders, 1,400 models, about 66 MB), not yet committed.
+- The pipeline wrote interim verdicts for H99 and H101 (`verdicts_h99_h101.md`) before the ensemble was trained; `verdicts.md` supersedes it with the same H99 and H101 numbers. Nothing was re-run or re-selected after any confirmation result was seen.
+- The seed-control comparison is printed next to each forecast-family verdict as context, not as part of the rule.
+- Per the brief, no further search after the confirmation; a new claim needs a new pre-registered plan.
+
+### What it means
+
+The one claim that held (H99) is a prediction-family claim on a lopsided pair. Both forecast-family claims (H100, H101) failed on new patients. Their exploration differences were of the same order as the seed control's, and the patient bootstrap does not include training-seed variance. Forecast-side situation claims need several training seeds per patient, and a threshold above seed-to-seed spread, before they can be made.

@@ -1,0 +1,17 @@
+forecaster,dataset,run,test_windows_dropped,f1_windows_missing,labels_from_f1_differed
+F1,panel60:DCLP3,panel60_DCLP3_cnn_lstm_rep,0,0,0
+F1,panel60:Loop,panel60_Loop_cnn_lstm_rep,0,0,0
+F4,panel60:DCLP3,pooled_panel,0,0,0
+F4,panel60:DCLP5,pooled_panel,0,0,0
+F4,panel60:Flair,pooled_panel,0,0,0
+F4,panel60:IOBP2,pooled_panel,0,0,0
+F4,panel60:Loop,pooled_panel,0,0,0
+F4,panel60:PEDAP,pooled_panel,0,0,0
+F4,panel60:ReplaceBG,pooled_panel,0,0,0
+F8,panel60:DCLP3,linear30,0,0,0
+F8,panel60:DCLP5,linear30,0,0,0
+F8,panel60:Flair,linear30,0,0,0
+F8,panel60:IOBP2,linear30,0,0,0
+F8,panel60:Loop,linear30,0,0,0
+F8,panel60:PEDAP,linear30,0,0,0
+F8,panel60:ReplaceBG,linear30,0,0,0

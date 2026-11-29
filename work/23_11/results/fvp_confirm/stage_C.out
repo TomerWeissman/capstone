@@ -1,0 +1,9 @@
+[2026-11-29 09:58:31] start ens-frames; claims ['H99', 'H100', 'H101']; studies ['Loop', 'DCLP3', 'DCLP5', 'PEDAP', 'Flair', 'IOBP2', 'ReplaceBG']; patients all new; tag ''
+[2026-11-29 09:58:50] ensemble frames Loop: 40 patients -> panel60_Loop__ensemble5.parquet (17s)
+[2026-11-29 09:59:07] ensemble frames DCLP3: 40 patients -> panel60_DCLP3__ensemble5.parquet (17s)
+[2026-11-29 09:59:23] ensemble frames DCLP5: 40 patients -> panel60_DCLP5__ensemble5.parquet (17s)
+[2026-11-29 09:59:40] ensemble frames PEDAP: 40 patients -> panel60_PEDAP__ensemble5.parquet (17s)
+[2026-11-29 09:59:58] ensemble frames Flair: 40 patients -> panel60_Flair__ensemble5.parquet (18s)
+[2026-11-29 10:00:18] ensemble frames IOBP2: 40 patients -> panel60_IOBP2__ensemble5.parquet (20s)
+[2026-11-29 10:00:36] ensemble frames ReplaceBG: 40 patients -> panel60_ReplaceBG__ensemble5.parquet (18s)
+[2026-11-29 10:00:36] done ens-frames (126s)

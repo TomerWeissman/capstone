@@ -784,3 +784,38 @@ commits: none (committed together with this entry on branch vps-2x2x2; see git l
 runtime: 28 s (frames build, bands, 1000-resample bootstrap); exploration reproduction check 96 s
 outcome: 280 new panel60 patients, 7 studies, all patients, 25-situation grid, cluster bootstrap within study, 1000 resamples, seed 28112027. H95 not supported: MLP minus linear extrapolation per-situation -6.70 (95% CI -7.43 to -6.04) but average +1.25 (+0.23 to +1.70), class both; RMSE -22.31 mg/dL (-23.12 to -21.42). H96 supported: +5.47 (+5.12 to +5.73), average +0.00 (-0.23 to +0.25). H97 supported: +7.25 (+6.75 to +7.50), average -0.11 (-0.33 to +0.15). H98 supported (known-answer check passes): +2.76 (+2.40 to +3.13), average +0.01 (-0.10 to +0.12). Secondary grids: H96, H97, H98 situation-only on 3x3 and 7x7; H95 both. One training seed per patient: preliminary.
 notes: H96 and H97 are partly built in (grid-calibrated band); H97's situation band was scored on these patients for H94 (numbers match). benchmark_explore.py got two optional arguments (src_run, loader); its rerun reproduced comparisons.csv exactly. Plan corrected for the CNN-Transformer training note.
+
+## 2026-11-29 | 23_11 | Forecast vs prediction plan (brief 2, step 1), fixed before scoring
+type: docs
+status: done
+files: work/23_11/docs/forecast_vs_prediction_plan.md, work/23_11/README.md
+commits: 722433e
+outcome: Plan for the forecast half of the 2x2x2: forecast family (pooled RMSE vs situation-balanced RMSE) and prediction family (|coverage - 80| vs per-situation `cov_err`), classes (situation-only, reversal, both, usual-only, neither, measure disagreement) with thresholds 1.0 / 0.5 mg/dL and 2 / 1 points, 710 comparisons (150 model pairs, 550 dataset pairs, 10 seed control), 5 strata (all, worst and best thirds of time in range, 3x3 and 7x7 grids), bootstrap seeds 29112026 (exploration) and 29112027 (confirmation), and a rule selecting at most 3 claims (H99 onward). Committed before any scoring.
+notes: Logged after the fact, together with the confirmation.
+
+## 2026-11-29 | 23_11 | Per-patient seeds for the AZT1D and HUPA-UCM CNN-LSTM (brief 2, step 0)
+type: experiment
+status: done
+files: work/23_11/scripts/train_cnn_lstm_pseed.py, work/23_11/scripts/score_2x2x2.py, work/23_11/results/pseed/ (robustness_note.md, rmse_v0_vs_pseed.csv, *_2x2x2_11ds_pseed.csv, verdict_inputs_11ds_pseed.md, training and scoring logs), data/processed/checkpoints/cnn_lstm_v0_pseed, data/processed/checkpoints/hupa_ucm_cnn_lstm_v0_pseed
+commits: 4b71fe7
+runtime: training 459 s (50 patients); 11-dataset rescoring 121 s
+outcome: Retrained with seed crc32(f"{dataset}-{sid}-lstm") % 2**31, otherwise v0 settings; 50 distinct seeds; same test windows as v0. Mean test RMSE change +0.19 mg/dL (AZT1D) and +0.83 (HUPA-UCM); HUPA-UCM patients moved by up to 14.15 mg/dL from the seed alone. Rescored 2x2x2 with these runs: no H87 to H90 draft verdict changes (H87 not supported, H88 not supported, H89 inconclusive, H90 supported (weak)). Registered verdicts untouched. One training seed per patient: preliminary.
+notes: Robustness note only, as the brief asks. score_2x2x2.py got a --cnn-run option; --tag 11ds still reproduces the saved 11ds files byte for byte. Logged after the fact.
+
+## 2026-11-29 | 23_11 | Forecast vs prediction exploration (brief 2, step 2) and pre-registration of H99 to H101
+type: experiment
+status: done
+files: work/23_11/scripts/forecast_vs_prediction_explore.py, work/23_11/results/fvp_explore/ (comparisons.csv, exploration_summary.md, profiles.csv, rmse_profiles_model_pairs_5x5.csv, ranked_candidates.csv, strata.csv, fig_rmse_profile_heatmaps.png, fig_usual_vs_situation.png, fig_all_comparisons.png, *_quick200.*, fvp_explore.log, fvp_explore.nohup), work/HYPOTHESES.md, work/23_11/README.md
+commits: 8b6cae4
+runtime: 99 s (1000 resamples, seed 29112026)
+outcome: Exploratory, 11 development datasets, 215 patients. 710 comparisons, equal to the plan's count. Forecast / prediction family over 700 candidates: reversal 0 / 5, both 170 / 19, situation-only 33 / 63, usual-only 101 / 54, neither 396 / 559. No forecast-family reversal anywhere; all prediction-family reversals are the pooled CNN-LSTM vs linear extrapolation pair. Seed control (CNN-LSTM seed 2 vs CNN-LSTM, AZT1D and OhioT1DM, 37 patients): forecast situation-only in 8 of 10 comparisons at +1.13 to +1.57 mg/dL, so the 1.0 mg/dL forecast threshold is within training-seed noise; prediction neither in 9 of 10. Selection rule applied mechanically: H99 (pooled CNN-LSTM vs linear extrapolation, prediction reversal, all patients), H100 (pooled CNN-LSTM vs ensemble mean, best third, forecast situation-only and prediction neither), H101 (Loop vs DCLP3, CNN-LSTM, best third, same classes). One training seed per patient: preliminary.
+notes: Logged after the fact. Every member of a pair uses F1's situation labels (14 HUPA-UCM windows sat on a trend edge). Ensemble cost for H100 timed at about 3.5 h.
+
+## 2026-11-29 | 23_11 | Forecast vs prediction confirmation (brief 2, steps 3 to 5): H99 to H101 verdicts
+type: experiment
+status: uncommitted
+files: work/23_11/scripts/fvp_confirm.py, work/23_11/scripts/fvp_confirm_train_ens.py, work/23_11/scripts/fvp_confirm_pipeline.sh, work/23_11/results/fvp_confirm/ (verdicts.md, verdicts_h99_h101.md, comparisons_h99_h101.csv, comparisons_h100.csv, per_study_*.csv, profiles_*.csv, strata.csv, window_match_*.csv, fig_confirm_rmse_heatmaps.png, fig_confirm_usual_vs_situation.png, train_ens.log, train_summary_ens.csv, pipeline.log, stage logs and markers), data/processed/checkpoints/panel60_<Src>_cnn_lstm_ens{1..5}_rep (1,400 models, about 66 MB), work/HYPOTHESES.md, work/23_11/README.md, work/23_11/VPS_RUN_SUMMARY.md, work/23_11/docs/reframing_notes.md, work/WORK_LOG.md
+commits: pending
+runtime: pipeline 07:10 to 10:01 UTC: pooled-model frames 69 s, H99 and H101 scoring 10 s, interim verdicts 3 s, ensemble training 10,015 s (1,400 members, 10,004 s), ensemble-mean frames 132 s, H100 scoring 10 s, verdicts and figures 6 s
+outcome: 280 new panel60 patients, 7 studies, cluster bootstrap within study, 1000 resamples, seed 29112027, each claim scored once. H99 supported: F4 pooled CNN-LSTM minus F8 linear extrapolation, all patients, |coverage - 80| +0.63 (95% CI +0.23 to +1.06), `cov_err` -4.85 (-5.50 to -4.28), prediction reversal; but pooled RMSE 39.02 vs 64.05 mg/dL, and F4 never saw these patients. H100 not supported: F4 minus F5 ensemble mean, best third (91 vs 91), balanced RMSE -2.16 (-3.33 to -1.04), pooled -0.96 (-1.56 to -0.45), forecast both with the sign flipped from the exploration (+2.87); prediction usual-only (|coverage - 80| +3.70, +3.06 to +4.28; `cov_err` -0.74, -1.47 to +0.09). H101 not supported: Loop minus DCLP3, best third (13 vs 13), balanced RMSE +3.30 (-2.03 to +8.12), pooled -0.75 (-6.29 to +4.26), forecast neither; prediction neither. One training seed per patient (and per ensemble member): preliminary.
+notes: Methodological lesson: the exploration's seed control put the 1.0 mg/dL forecast threshold inside training-seed noise, and the patient bootstrap does not capture training-seed variance; both forecast-family claims that relied on it failed on new patients. Ensemble seeds crc32(f"panel60:{src}-ens{k}-{sid}") % 2**31, as pre-registered. Every forecaster matched F1's test windows (0 dropped, 0 missing, 0 relabelled). Commit hash to be filled in by a correction entry once committed.

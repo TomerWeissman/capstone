@@ -1,0 +1,9 @@
+[2026-11-29 07:10:11] start pooled-frames; claims ['H99', 'H100', 'H101']; studies ['Loop', 'DCLP3', 'DCLP5', 'PEDAP', 'Flair', 'IOBP2', 'ReplaceBG']; patients all new; tag ''
+[2026-11-29 07:10:23] pooled frames Loop: 40 patients -> panel60_Loop__pooled_panel.parquet (10s)
+[2026-11-29 07:10:32] pooled frames DCLP3: 40 patients -> panel60_DCLP3__pooled_panel.parquet (9s)
+[2026-11-29 07:10:41] pooled frames DCLP5: 40 patients -> panel60_DCLP5__pooled_panel.parquet (9s)
+[2026-11-29 07:10:51] pooled frames PEDAP: 40 patients -> panel60_PEDAP__pooled_panel.parquet (10s)
+[2026-11-29 07:10:59] pooled frames Flair: 40 patients -> panel60_Flair__pooled_panel.parquet (8s)
+[2026-11-29 07:11:08] pooled frames IOBP2: 40 patients -> panel60_IOBP2__pooled_panel.parquet (9s)
+[2026-11-29 07:11:17] pooled frames ReplaceBG: 40 patients -> panel60_ReplaceBG__pooled_panel.parquet (9s)
+[2026-11-29 07:11:17] done pooled-frames (65s)

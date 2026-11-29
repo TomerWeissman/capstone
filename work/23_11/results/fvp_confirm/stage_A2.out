@@ -1,0 +1,23 @@
+[2026-11-29 07:11:20] start score; claims ['H99', 'H101']; studies ['Loop', 'DCLP3', 'DCLP5', 'PEDAP', 'Flair', 'IOBP2', 'ReplaceBG']; patients all new; tag ''
+[2026-11-29 07:11:21] confirmation patients: {'Loop': 40, 'DCLP3': 40, 'DCLP5': 40, 'PEDAP': 40, 'Flair': 40, 'IOBP2': 40, 'ReplaceBG': 40} (total 280)
+[2026-11-29 07:11:23] strata: 280 patients; worst third 98, best third 91
+[2026-11-29 07:11:23] bands F1 DCLP3 (panel60_DCLP3_cnn_lstm_rep): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:24] bands F1 Loop (panel60_Loop_cnn_lstm_rep): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:24] bands F4 DCLP3 (pooled_panel): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:24] bands F4 DCLP5 (pooled_panel): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:24] bands F4 Flair (pooled_panel): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:25] bands F4 IOBP2 (pooled_panel): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:25] bands F4 Loop (pooled_panel): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:25] bands F4 PEDAP (pooled_panel): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:25] bands F4 ReplaceBG (pooled_panel): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:26] bands F8 DCLP3 (linear30): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:26] bands F8 DCLP5 (linear30): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:26] bands F8 Flair (linear30): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:27] bands F8 IOBP2 (linear30): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:27] bands F8 Loop (linear30): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:27] bands F8 PEDAP (linear30): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+[2026-11-29 07:11:27] bands F8 ReplaceBG (linear30): test windows dropped by the match 0, F1 windows missing 0, situation labels taken from F1 that differed 0 (0s)
+/home/username/capstone/work/23_11/scripts/forecast_vs_prediction_explore.py:202: RuntimeWarning: invalid value encountered in divide
+  "coverage": 100 * cov, "width": S["W"] / S["n"], "rmse_c": rmse_c, "cov_c": 100 * S["H"] / S["N"]}
+[2026-11-29 07:11:27] 10 comparison rows (2 verdict rows), 7 per-study rows; 1000 resamples, seed 29112027 (8s)
+[2026-11-29 07:11:27] done score (8s)

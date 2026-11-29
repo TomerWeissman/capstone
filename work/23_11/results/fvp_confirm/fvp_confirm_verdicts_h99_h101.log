@@ -1,0 +1,3 @@
+[2026-11-29 07:11:31] start verdicts; claims ['H99', 'H101']; studies ['Loop', 'DCLP3', 'DCLP5', 'PEDAP', 'Flair', 'IOBP2', 'ReplaceBG']; patients all new; tag ''
+[2026-11-29 07:11:31] wrote verdicts_h99_h101.md
+[2026-11-29 07:11:31] done verdicts (0s)
