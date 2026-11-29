@@ -819,3 +819,10 @@ commits: pending
 runtime: pipeline 07:10 to 10:01 UTC: pooled-model frames 69 s, H99 and H101 scoring 10 s, interim verdicts 3 s, ensemble training 10,015 s (1,400 members, 10,004 s), ensemble-mean frames 132 s, H100 scoring 10 s, verdicts and figures 6 s
 outcome: 280 new panel60 patients, 7 studies, cluster bootstrap within study, 1000 resamples, seed 29112027, each claim scored once. H99 supported: F4 pooled CNN-LSTM minus F8 linear extrapolation, all patients, |coverage - 80| +0.63 (95% CI +0.23 to +1.06), `cov_err` -4.85 (-5.50 to -4.28), prediction reversal; but pooled RMSE 39.02 vs 64.05 mg/dL, and F4 never saw these patients. H100 not supported: F4 minus F5 ensemble mean, best third (91 vs 91), balanced RMSE -2.16 (-3.33 to -1.04), pooled -0.96 (-1.56 to -0.45), forecast both with the sign flipped from the exploration (+2.87); prediction usual-only (|coverage - 80| +3.70, +3.06 to +4.28; `cov_err` -0.74, -1.47 to +0.09). H101 not supported: Loop minus DCLP3, best third (13 vs 13), balanced RMSE +3.30 (-2.03 to +8.12), pooled -0.75 (-6.29 to +4.26), forecast neither; prediction neither. One training seed per patient (and per ensemble member): preliminary.
 notes: Methodological lesson: the exploration's seed control put the 1.0 mg/dL forecast threshold inside training-seed noise, and the patient bootstrap does not capture training-seed variance; both forecast-family claims that relied on it failed on new patients. Ensemble seeds crc32(f"panel60:{src}-ens{k}-{sid}") % 2**31, as pre-registered. Every forecaster matched F1's test windows (0 dropped, 0 missing, 0 relabelled). Commit hash to be filled in by a correction entry once committed.
+
+## 2026-11-29 | 23_11 | Correction: commit hash for the forecast vs prediction confirmation
+type: correction
+status: done
+files: work/WORK_LOG.md
+commits: pending (this commit)
+outcome: corrects the 2026-11-29 entry "Forecast vs prediction confirmation (brief 2, steps 3 to 5)": it was committed in 9ceab33 (status done, not uncommitted).
