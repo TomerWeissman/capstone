@@ -1,13 +1,11 @@
 \section{Introduction}
 \label{sec:intro}
 
-Type 1 diabetes requires people to manage their blood glucose themselves, every day, with insulin. Too little insulin leads to hyperglycemia, conventionally glucose above 180 mg/dL, which over years damages the eyes, kidneys, nerves and blood vessels. Too much insulin leads to hypoglycemia, glucose below 70 mg/dL, which can cause confusion, seizures and loss of consciousness and can become dangerous quickly \parencite{battelino2019tir}. Continuous glucose monitors (CGM) measure glucose every five minutes, and that stream of readings makes it possible to forecast where glucose is heading. A forecast 60 minutes ahead is long enough to act on: there is time to eat carbohydrates before a low, or to correct a high with insulin.
+Many forecasts are now issued with a prediction interval, a range that should contain the true future value with a stated probability. This paper calls such an interval a band. An 80\% band is honest, or calibrated, if the true value falls inside it 80\% of the time. Bands are usually judged by their average coverage: the share of true values inside the band, with all test forecasts pooled together \parencite{gneiting2007calibration}. An average, however, can hide a band that is too narrow in some situations and too wide in others, because over-coverage in one place offsets under-coverage in another. Two forecasting systems with the same average coverage can therefore be very different in where they can be trusted.
 
-A forecast is never exact, so its usefulness depends on how much it can be trusted. A prediction interval, called a band in this paper, gives a range that should contain the true future value with a stated probability. An 80\% band is honest, or calibrated, if the true value falls inside it 80\% of the time. A band that is too narrow gives false confidence: a person may skip a snack because the band says glucose will stay in range, and then go low. A band that is too wide triggers needless alarms and is soon ignored. Recent glucose forecasters increasingly report bands, using quantile outputs, mixture densities, Monte Carlo dropout, evidential layers or conformal methods \parencite[e.g.,][]{sergazinov2023gluformer}.
+This paper proposes a way to evaluate and compare probabilistic forecasts that looks inside the average. Test forecasts are grouped by situations that are known at the moment the forecast is made, each situation is scored separately, and the unevenness across situations is compared with a noise floor, the unevenness expected from sampling alone. Two forecasting systems are then compared on the stratified measure and on the usual average measure side by side, so that it is visible when the two measures disagree. The method needs only the forecasts, the outcomes and a situation label for each forecast, so it applies to any forecaster and any kind of band.
 
-These bands are almost always evaluated by marginal coverage, the share of true values inside the band across all forecasts pooled together. Clinical use, however, is conditional. The cost of a miss depends on the situation: a forecast made at 110 mg/dL while glucose is falling fast matters far more than one made at 200 mg/dL while glucose is steady. A band can reach 80\% coverage on average while covering much less in the situations that matter most, because over-coverage elsewhere hides the shortfall. In the same way, a band can be honest for the average patient but not for a particular person, or honest across a month but not on a given day.
-
-This paper asks whether a band around a forecast of glucose 60 minutes ahead stays honest where it is used: in each situation, for each patient, and on each day. A situation describes the moment the forecast is made. It combines the current glucose level with how much glucose changed over the previous 30 minutes, for example ``between 70 and 120 mg/dL and rising fast.'' Table~\ref{tab:situations} gives the exact cutoffs: five level ranges and five trend categories, which together give 25 situations. This paper addresses the first of the three questions, consistency across situations.
+The method is tested on a setting where situations matter: forecasting glucose 60 minutes ahead for people with type 1 diabetes. People with type 1 diabetes manage their glucose with insulin every day. Too little insulin leads to hyperglycemia, conventionally glucose above 180 mg/dL, which over years damages the eyes, kidneys, nerves and blood vessels. Too much insulin leads to hypoglycemia, glucose below 70 mg/dL, which can cause confusion, seizures and loss of consciousness \parencite{battelino2019tir}. Continuous glucose monitors (CGM) measure glucose every five minutes, and a forecast 60 minutes ahead leaves time to act. A band that is too narrow when glucose is falling fast gives false confidence before a low; a band that is too wide when glucose is steady triggers needless alarms. Here a situation is the current glucose level combined with how much glucose changed over the previous 30 minutes, for example ``between 70 and 120 mg/dL and rising fast.'' Table~\ref{tab:situations} gives the cutoffs: five level ranges and five trend categories, which give 25 situations.
 
 \begin{table}[htbp]
 \caption{Glucose Levels and Trends That Define a Situation}
@@ -37,189 +35,282 @@ Rising fast & rose by 30 mg/dL or more \\
 \noindent\textit{Note.} Each level range includes its lower edge. A situation is one level combined with one trend, so there are $5 \times 5 = 25$ situations.
 \end{table}
 
-The paper makes three contributions. First, it describes a large evaluation setting: per-patient forecasters for 215 people with type 1 diabetes from 11 public datasets. Three of the datasets were used to design the methods, and the other eight, with 153 patients, were held out and used only to test them. Second, it compares a standard band from financial econometrics, GARCH \parencite{bollerslev1986garch}, with a situation-aware band that learns a separate width for each situation, a form of group-conditional (Mondrian) conformal prediction \parencite{vovk2005alrw}. Third, it reports initial evidence that the situation-aware band is more consistent across situations than the standard band, including on the held-out datasets.
+The study follows a $2 \times 2 \times 2$ design: a measure factor (the usual average measure against the situation-stratified measure), a model factor (two forecasters) and a patient factor (the worst- and the best-controlled patients). It asks three questions. First, does the average hide real unevenness across situations? Second, does the stratified measure separate forecasting systems or patient groups that the average calls equal? Third, does a stratified version of point-forecast error, rather than of band coverage, do the same?
 
-The paper is organized as follows. The Related Work section reviews glucose forecasting, uncertainty for glucose forecasts and conformal prediction. The Data section describes the 11 datasets and how patients and records were selected. The Methods section describes the forecaster, the situations, the bands and the measure of consistency. The Results section presents the initial results on consistency across situations, and the Discussion briefly interprets them. \todo{Analyses by patient and by day will follow in later versions.}
+The paper makes four contributions. First, it defines the situation-stratified evaluation, including a noise floor and a simple classification of how two systems compare under the usual and the stratified measure. Second, it applies the evaluation to per-patient forecasters for 495 people with type 1 diabetes from 11 public datasets. Third, every claim was tested with a rule written down before the run \parencite{nosek2018preregistration}, explored on one set of 215 patients and confirmed once on 280 patients never used before. Fourth, it reports what the evaluation can and cannot do: it reliably finds unevenness that the average hides and separates band methods that the average cannot, but it does not separate similar neural forecasters, which turned out to be equally uneven.
+
+The paper is organized as follows. The Related Work section reviews the evaluation of probabilistic forecasts, conditional calibration and uncertainty in glucose forecasting. The Data section describes the datasets and the three groups of patients. The Methods section defines the evaluation and describes the forecasters, bands and experiments. The Results section reports each experiment, and the Discussion interprets them.
 
 \section{Related Work}
 \label{sec:related}
 
-\textit{Glucose forecasting.} Short-term glucose forecasting from CGM, insulin and carbohydrate records is an active field, and most work aims at better point accuracy. Recent frameworks such as GLIMMER change how forecasters are trained so that errors in dangerous glucose ranges count more \parencite{glimmer2026}. Public datasets, including OhioT1DM \parencite{marling2020ohio}, AZT1D \parencite{azt1d2025} and the MetaboNet consolidation of many public datasets \parencite{metabonet2026}, now make it possible to test methods across many patients and settings.
+\textit{Evaluating probabilistic forecasts.} A probabilistic forecast should be calibrated, meaning its stated probabilities match observed frequencies, and as sharp as possible subject to calibration \parencite{gneiting2007calibration}. Proper scoring rules, such as the interval score, reward both properties in a single number \parencite{gneiting2007scoring}. In econometrics, interval forecasts are tested for correct coverage and for whether misses cluster in time \parencite{christoffersen1998evaluating}, and two forecasters are compared by testing whether their average losses differ \parencite{diebold1995comparing}. These tools mostly summarize over all forecasts. This paper keeps the usual summaries but adds a stratified view and asks when the two disagree.
 
-\textit{Uncertainty for glucose forecasts.} A smaller body of work adds bands to glucose forecasts. Gluformer produces a predictive distribution from a transformer \parencite{sergazinov2023gluformer}. A Temporal Fusion Transformer study predicts the 10th, 50th and 90th percentiles of glucose 60 minutes ahead, which gives an 80\% band \parencite{rodriguezalmeida2025tft}, and another study compares Monte Carlo dropout with evidential output layers for estimating how uncertain each forecast is \parencite{tan2026uncertainty}.
+\textit{Conditional and group calibration.} Mondrian conformal prediction calibrates a band separately within each predefined group, so that coverage holds within every group and not only on average \parencite{vovk2005alrw, vovk2012conditional}. Later work extends such guarantees to broad classes of overlapping subgroups \parencite{gibbs2023conditional}, and adaptive conformal inference adjusts a band online for time series whose errors are correlated \parencite{gibbs2021aci, xu2021conformal}. Conformalized quantile regression \parencite{romano2019cqr} and deep ensembles \parencite{lakshminarayanan2017ensembles} offer other routes to bands whose width varies with the input. These are ways to build bands. The present paper is about how to evaluate and compare them, and uses some of them as the systems being compared.
 
-\textit{Conformal prediction.} Conformal prediction builds bands from the errors a model made on held-out calibration data and guarantees average coverage under mild assumptions \parencite{vovk2005alrw}. Conformalized quantile regression combines it with learned quantiles to produce bands whose width varies with the input \parencite{romano2019cqr}. Deep ensembles offer a different route, using the disagreement between several networks as a measure of uncertainty \parencite{lakshminarayanan2017ensembles}.
-
-\textit{Group-conditional and adaptive conformal prediction.} Mondrian conformal prediction calibrates separately within each predefined group, so that coverage holds within every group and not only on average \parencite{vovk2005alrw, vovk2012conditional}. Later work extends such guarantees to broad classes of overlapping subgroups \parencite{gibbs2023conditional}. For time series, where errors are correlated over time, adaptive conformal inference adjusts the band online after each observed hit or miss \parencite{gibbs2021aci}, and related methods target dynamic series directly \parencite{xu2021conformal}. In econometrics, interval forecasts are tested for correct coverage and for clustering of misses \parencite{christoffersen1998evaluating}. These methods exist in general form. What this paper adds is their use with clinically meaningful glucose situations, and evidence across 11 datasets on whether the resulting bands stay honest.
+\textit{Uncertainty in glucose forecasting.} Most glucose forecasting work aims at point accuracy. Point accuracy is already judged by clinical region: the Clarke error grid scores each forecast by whether its error would lead to a wrong treatment decision at that glucose level \parencite{clarke1987error}, and GLIMMER weights training errors by glucose range \parencite{glimmer2026}. A smaller body of work adds bands. Gluformer produces a predictive distribution from a transformer \parencite{sergazinov2023gluformer}, a Temporal Fusion Transformer study predicts the 10th, 50th and 90th percentiles of glucose 60 minutes ahead \parencite{rodriguezalmeida2025tft}, and another study compares Monte Carlo dropout with evidential output layers \parencite{tan2026uncertainty}. These studies report average coverage or average interval scores. Public datasets, including OhioT1DM \parencite{marling2020ohio}, AZT1D \parencite{azt1d2025} and the MetaboNet consolidation \parencite{metabonet2026}, make it possible to test an evaluation method across many patients and settings.
 
 \section{Data}
 \label{sec:data}
 
-This study uses CGM records from 11 public datasets of people with type 1 diabetes, 215 patients in total (Table~\ref{tab:studies}). A CGM is a small sensor worn on the body that reports interstitial glucose every few minutes. The datasets play two roles. Three of them, with 62 patients, are the development datasets: they were used to design and tune the methods. The other eight, with 153 patients, are the held-out datasets: they were set aside and used only at the end, to test methods that had already been fixed. This separation matters because a method tuned and judged on the same patients can look better than it is. Testing on people the methods never saw shows whether the result carries over.
+This study uses CGM records from 11 public datasets of people with type 1 diabetes, 495 patients in total (Table~\ref{tab:studies}). A CGM is a small sensor worn on the body that reports glucose every few minutes. The patients form three groups with different roles.
+
+\begin{itemize}
+\item \textit{Development patients} (62 patients, 3 datasets) were used to design the forecasters and bands.
+\item \textit{Held-out panel} (153 patients, 8 datasets) was set aside during design and used to test the situation-aware band once it was fixed. Together with the development patients, these 215 patients are the \textit{exploration set} for this paper's comparisons.
+\item \textit{Confirmation patients} (280 patients, 7 of the held-out datasets) were never used before this paper's claims were written down. Each claim was tested on them once.
+\end{itemize}
+
+Keeping these roles apart matters because a method tuned and judged on the same patients can look better than it is.
 
 \subsection{Development Datasets}
 
-\textit{AZT1D} \parencite{azt1d2025} contains real-world records from 25 adults using automated insulin delivery (AID), also called closed-loop therapy, in which a pump adjusts insulin automatically from sensor readings, with a Dexcom G6 sensor.
+\textit{AZT1D} \parencite{azt1d2025} contains real-world records from 25 adults using automated insulin delivery (AID), also called closed-loop therapy, in which a pump adjusts insulin automatically from sensor readings, with a Dexcom G6 sensor. \textit{OhioT1DM} \parencite{marling2020ohio} contains 12 adults on sensor-augmented pump (SAP) therapy, in which the pump delivers insulin as programmed and the sensor informs the user but does not steer the pump, with a Medtronic Enlite sensor; the 12 patients were taken from MetaboNet. \textit{HUPA-UCM} \parencite{hupa2024} contains 25 adults on pump or multiple daily injection (MDI) therapy with a FreeStyle Libre 2 sensor, with short records of about 13 days each; the preprocessed version distributed with the dataset was used.
 
-\textit{OhioT1DM} \parencite{marling2020ohio} contains 12 adults on sensor-augmented pump (SAP) therapy, in which the pump delivers insulin as programmed and the sensor informs the user but does not steer the pump, with a Medtronic Enlite sensor. The 12 patients were taken from the MetaboNet consolidation described below.
-
-\textit{HUPA-UCM} \parencite{hupa2024} contains 25 adults on pump or multiple daily injection (MDI) therapy with a FreeStyle Libre 2 sensor, with short records of about 13 days each. The preprocessed version distributed with the dataset was used.
-
-\subsection{Held-Out Datasets}
+\subsection{Held-Out and Confirmation Patients}
 
 The held-out datasets come from the public subset of MetaboNet \parencite{metabonet2026}, which brings many public type 1 diabetes datasets into one harmonized file on a common 5-minute grid. Eight datasets were chosen to span therapy, sensor and age: Loop, DCLP3, DCLP5, PEDAP, Flair, IOBP2, ReplaceBG and BrisT1D. The MetaboNet public subset holds only the closed-loop arms of the randomized trials DCLP3, IOBP2 and Flair.
 
-Within each dataset, patients with at least 45 days of CGM readings were eligible. Eligible patients were taken in a random order, and for each one the 45-day stretch with the most readings was kept. A patient was accepted if that stretch had at least 90\% of the expected readings, until 20 patients per dataset were reached. Only 13 BrisT1D patients met these rules, which gives 153 patients overall. Their ages range from 2 to 74 years, and 69 of the 153 are under 18. The patient counts, ages, therapy types and sensors in Table~\ref{tab:studies} are taken from MetaboNet's records for the sampled patients; the age ranges describe the sampled patients, not the whole datasets.
+Within each dataset, patients with at least 45 days of CGM readings were eligible. Eligible patients were taken in a random order, and for each one the 45-day stretch with the most readings was kept. A patient was accepted if that stretch had at least 90\% of the expected readings. The held-out panel took the first 20 accepted patients per dataset; only 13 BrisT1D patients qualified, giving 153 patients aged 2 to 74 years, 69 of them under 18. The confirmation patients were drawn later with the same rules from MetaboNet release 1.2, taking up to 60 patients per dataset. This kept the 153 panel patients and added 40 new patients in each of 7 datasets; BrisT1D had no further eligible patients. The 153 panel patients have identical records in release 1.2 and the earlier copy, apart from floating-point rounding.
 
 \begin{table}[htbp]
 \caption{Datasets Used in This Paper}
 \label{tab:studies}
 \small
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{llllll}
+\begin{tabular}{lllllll}
 \hline
-Dataset & Patients & Ages (years) & Therapy & Sensor & Role \\
+Dataset & Ages (years) & Therapy & Sensor & Development & Held-out panel & Confirmation \\
 \hline
-AZT1D & 25 & Adults & AID & Dexcom G6 & Development \\
-OhioT1DM & 12 & Adults & SAP & Medtronic Enlite & Development \\
-HUPA-UCM & 25 & Adults & SAP or MDI & FreeStyle Libre 2 & Development \\
+AZT1D & Adults & AID & Dexcom G6 & 25 & & \\
+OhioT1DM & Adults & SAP & Medtronic Enlite & 12 & & \\
+HUPA-UCM & Adults & SAP or MDI & FreeStyle Libre 2 & 25 & & \\
 \hline
-Loop & 20 & 2--65 & AID & Dexcom G6/G5 (1 Libre) & Held out \\
-DCLP3 & 20 & 14--71 & AID & Dexcom G6 & Held out \\
-DCLP5 & 20 & 8--13 & AID (3 SAP) & Dexcom G6 & Held out \\
-PEDAP & 20 & 2--5 & AID & Dexcom G6 & Held out \\
-Flair & 20 & 15--27 & AID & Medtronic Guardian 3 & Held out \\
-IOBP2 & 20 & 9--74 & AID & Dexcom G6 & Held out \\
-ReplaceBG & 20 & 26--74 & SAP (1 unrecorded) & Dexcom G4 (1 unrecorded) & Held out \\
-BrisT1D & 13 & 18--24 & 12 of 13 unrecorded & Dexcom G6/One, Guardian 4 & Held out \\
+Loop & 2--65 & AID & Dexcom G6/G5 (1 Libre) & & 20 & 40 \\
+DCLP3 & 14--71 & AID & Dexcom G6 & & 20 & 40 \\
+DCLP5 & 8--13 & AID (3 SAP) & Dexcom G6 & & 20 & 40 \\
+PEDAP & 2--5 & AID & Dexcom G6 & & 20 & 40 \\
+Flair & 15--27 & AID & Medtronic Guardian 3 & & 20 & 40 \\
+IOBP2 & 9--74 & AID & Dexcom G6 & & 20 & 40 \\
+ReplaceBG & 26--74 & SAP (1 unrecorded) & Dexcom G4 (1 unrecorded) & & 20 & 40 \\
+BrisT1D & 18--24 & 12 of 13 unrecorded & Dexcom G6/One, Guardian 4 & & 13 & 0 \\
 \hline
-Total & 215 & & & & \\
+Total & & & & 62 & 153 & 280 \\
 \hline
 \end{tabular}%
 }
 
 \vspace{2pt}
-\noindent\textit{Note.} AID = automated insulin delivery (closed loop); SAP = sensor-augmented pump; MDI = multiple daily injections. Unrecorded = MetaboNet lists no therapy type or sensor for that patient. Ages for held-out datasets are the range among sampled patients.
+\noindent\textit{Note.} AID = automated insulin delivery (closed loop); SAP = sensor-augmented pump; MDI = multiple daily injections. Unrecorded = MetaboNet lists no therapy type or sensor for that patient. Ages, therapy and sensor for the held-out datasets describe the 153 panel patients. The exploration set is the 62 development and 153 panel patients (215).
 \end{table}
 
-\subsection{Signals and Preprocessing}
+\subsection{Signals, Windows and Patient Groups}
 
-All records are on a 5-minute grid: AZT1D and the preprocessed HUPA-UCM files are distributed this way, and MetaboNet places every dataset it holds on a common 5-minute grid. Four recorded signals were used: CGM glucose, basal insulin (the background rate the pump delivers, in units per hour), bolus insulin (doses given for meals or corrections) and carbohydrate intake. Other signals, such as heart rate and steps in HUPA-UCM, were not used.
+All records are on a 5-minute grid. Four recorded signals were used: CGM glucose, basal insulin (the background rate the pump delivers), bolus insulin (doses for meals or corrections) and carbohydrate intake. Within each patient, basal insulin was carried forward between logged changes, missing bolus and carbohydrate entries were set to zero, and rows without a glucose reading were dropped. For the MetaboNet patients, gaps in glucose of 30 minutes or less were filled by linear interpolation, and rows in longer gaps were dropped. Patients with no basal record at all had their basal input set to zero.
 
-Preprocessing followed the same rules for every dataset. Basal insulin is logged only when the rate changes, so within each patient it was carried forward to each 5-minute step. Missing bolus and carbohydrate entries were set to zero, meaning that nothing was given or eaten. Rows without a glucose reading were dropped rather than filled with an invented value. For the held-out datasets, gaps in glucose of 30 minutes or less inside the 45-day stretch were filled by linear interpolation, and rows in longer gaps were dropped. Some held-out patients had no basal record at all (10 of the 20 PEDAP patients, all 13 BrisT1D patients and one ReplaceBG patient). Their basal input was set to zero.
+Each record was turned into forecast windows. A window is one forecast: the model sees the previous 2 hours of data (24 readings) and predicts the glucose reading 60 minutes after the last of them. A new window starts at every reading. Each patient's windows were split by time: the earliest 64\% (training) fit the forecaster, the next 16\% (validation) decided when to stop training and set the width of every band, and the latest 20\% (test) were used only to score results. Nothing from the test period is used to fit a forecaster or a band.
 
-Each patient's record was turned into forecast windows. A window is one forecast: the model sees the previous 2 hours of data (24 readings) and predicts the glucose reading 60 minutes after the last of them. A new window starts at every reading, so consecutive windows overlap. Each patient's windows were then split by time. The earliest 64\% (training) were used to fit the forecaster. The next 16\% (validation) were used to decide when to stop training and to set the width of every band. The latest 20\% (test) were used only to score the results. Because the split follows time, nothing from the test period is used to fit the forecaster or the bands.
+For the patient factor, each patient's time in range, the share of readings between 70 and 180 mg/dL \parencite{battelino2019tir}, was computed on the training portion only. Within each dataset, patients were split into thirds, and the bottom third (worst-controlled) was compared with the top third (best-controlled); the middle third was left out so that the groups differ clearly. Thirds were formed within each dataset so that a dataset with sicker patients cannot fill a whole group. In the exploration set, the median time in range was 59.2\% in the worst-controlled third and 80.6\% in the best-controlled third; in the confirmation set it was 58.3\% and 79.6\%.
 
 \subsection{Caveats}
 
-Two properties of the data shape how results are read. First, results computed over all the readings of a dataset can be dominated by one patient: in HUPA-UCM, one patient contributes 53\% of all readings. This is one reason the held-out test is judged dataset by dataset rather than only in one combined figure. Second, about 8\% of all HUPA-UCM readings are straight-line filler, runs of evenly spaced values that look like interpolation rather than measurements. They were not removed, so some HUPA-UCM forecasts are trained and scored against filled-in values rather than real readings. This is a limitation of the current analysis.
+Results computed over all the readings of a dataset can be dominated by one patient: in HUPA-UCM, one patient contributes 53\% of all readings. Combined results pool test windows, so datasets with more windows weigh more. For these reasons results are also reported dataset by dataset, and uncertainty is estimated by resampling whole patients. About 8\% of HUPA-UCM readings are straight-line filler, runs of evenly spaced values that look like interpolation rather than measurements; they were not removed.
 
 \section{Methods}
 \label{sec:methods}
 
-This section describes the forecaster that produces the point predictions, the grouping of forecasts into situations, the bands compared, and the way their consistency across situations is measured. Throughout, a band is \emph{calibrated} in a group of forecasts when its \emph{coverage}, the share of true values that fall inside it, matches the stated probability, here 80\%.
+\subsection{The Situation-Stratified Evaluation}
+\label{sec:evaluation}
 
-\subsection{Forecaster}
-\label{sec:forecaster}
+The evaluation has four parts: a situation for every forecast, a usual and a stratified measure, a noise floor, and a rule for comparing two forecasting systems.
 
-Each patient received a separate forecasting model, following the per-patient design of GLIMMER \parencite{glimmer2026}. The model is a convolutional-recurrent network (CNN-LSTM): three one-dimensional convolutional layers (16, 32 and 16 filters, kernel size 3, ReLU activations) extract short local patterns from the input window, and a single long short-term memory (LSTM) layer with 8 units summarizes the window into one forecast. The network is small, with 4,265 trainable parameters.
-
-The input is the 2-hour window of 24 readings described in the Data section. Each time step carries six variables: the four recorded signals (CGM, basal insulin, bolus insulin and carbohydrate intake), a moving average of the last 200 CGM readings (about 17 hours), and a glucose region label (below 70, 70 to 180, or above 180 mg/dL). These six inputs are the ones GLIMMER uses. GLIMMER's training loss, which weights errors by glucose region, was not used here, so the region label is simply one more input. Inputs are standardized with statistics from the training windows. The target is the CGM reading 60 minutes (12 steps) after the last input reading.
-
-Models were trained on the training windows with the Adam optimizer (learning rate $10^{-3}$, batch size 64) on mean squared error for up to 30 epochs, keeping the epoch with the lowest validation root mean squared error and stopping after 5 epochs without improvement. A neural network starts training from random weights, set by a random seed, and two seeds give slightly different forecasters. Each patient's model had its own seed, and the main analysis uses one seed per patient. As a check, every AZT1D and OhioT1DM model was retrained with a second seed. Patient forecast errors from the two runs agreed closely (correlation 0.97 on AZT1D and 0.94 on OhioT1DM), so the results are unlikely to depend on one particular training run. They remain preliminary until this check is repeated on every dataset.
-
-\subsection{Situations}
-\label{sec:situations}
-
-The central idea of this paper is that forecast uncertainty depends on the \emph{situation}: where glucose currently is and where it is heading. A situation is the combination of the current glucose level and the 30-minute trend, both known at the moment the forecast is issued (Table~\ref{tab:situations}).
-
-The level $g_t$ is the current CGM reading, placed into one of five ranges: below 70 mg/dL (hypoglycemia), 70 to 120, 120 to 180, 180 to 250, and 250 mg/dL and above, where each range includes its lower edge. The ranges follow clinical meaning rather than equal widths. The edges at 70 and 180 mg/dL are the standard limits of the target range, and 250 mg/dL is the standard threshold for very high glucose \parencite{battelino2019tir}. The edge at 120 mg/dL is this study's own choice: it splits the target range into a lower half, closer to hypoglycemia, and an upper half. Equal-width ranges would cut across these clinical limits and mix, for example, low readings with normal ones.
-
-The trend is the change over the previous six readings (30 minutes at 5-minute sampling), $\Delta_t = g_t - g_{t-6}$, placed into one of five categories with edges at $-30$, $-10$, $10$ and $30$ mg/dL, chosen for this study: falling fast ($\Delta_t < -30$), falling slowly ($-30 \le \Delta_t < -10$), flat ($-10 \le \Delta_t < 10$), rising slowly ($10 \le \Delta_t < 30$), and rising fast ($\Delta_t \ge 30$). Crossing the five levels with the five trends gives 25 situations,
+\paragraph{Situations.} A situation must be known when the forecast is issued, so that a user could act on it. The level $g_t$ is the current CGM reading, placed into one of the five ranges of Table~\ref{tab:situations}. The edges at 70 and 180 mg/dL are the standard limits of the target range and 250 mg/dL is the standard threshold for very high glucose \parencite{battelino2019tir}; the edge at 120 mg/dL is this study's own choice and splits the target range into a lower half, closer to hypoglycemia, and an upper half. The trend is the change over the previous six readings (30 minutes), $\Delta_t = g_t - g_{t-6}$, placed into one of five categories with edges at $-30$, $-10$, $10$ and $30$ mg/dL, chosen for this study. The situation is
 \begin{equation}
 s_t = 5\,\ell(g_t) + k(\Delta_t), \qquad \ell, k \in \{0, \dots, 4\},
 \end{equation}
-where $\ell$ indexes the level range and $k$ the trend category. Some situations are common (flat glucose between 120 and 180 mg/dL) and some are rare (glucose below 70 mg/dL and rising fast), which matters for how reliably each can be calibrated.
+where $\ell$ indexes the level range and $k$ the trend category. Coarser ($3 \times 3$) and finer ($7 \times 7$) grids were used as checks.
+
+\paragraph{Prediction measures (bands).} For situation $s$ with $n_s$ test windows, coverage is
+\begin{equation}
+\hat{c}_s = \frac{1}{n_s} \sum_{t:\, s_t = s} \mathbf{1}\{ y_t \in [L_t, U_t] \},
+\end{equation}
+where $L_t$ and $U_t$ are the ends of the band. The \textit{usual measure} is the distance of overall coverage from the nominal level, $|\hat{c} - 0.8|$. The \textit{stratified measure}, called the per-situation distance, is the average distance across situations,
+\begin{equation}
+\mathrm{CE} = \frac{1}{|\mathcal{S}|} \sum_{s \in \mathcal{S}} \left| \hat{c}_s - 0.8 \right|,
+\end{equation}
+where $\mathcal{S}$ contains the situations with at least 30 test windows. Both are reported in percentage points. Every situation counts equally in CE, however rare, because a rare situation such as a fast fall near hypoglycemia can matter most.
+
+\paragraph{Forecast measures (point error).} The usual point measure is the root mean squared error (RMSE) over all test windows, in which common situations dominate. The stratified point measure, the situation-balanced RMSE, is the mean over situations of each situation's RMSE, with every situation weighted equally. Between datasets, it acts as a case-mix adjustment: a dataset can have low pooled RMSE only because its patients spend more time in easy situations.
+
+\paragraph{Noise floor.} Even a perfectly even band looks somewhat uneven when some situations have few forecasts. To separate real unevenness from this sampling noise, the situation labels were shifted circularly in time within each patient, by at least one day, 50 times. A shift keeps each patient's coverage and the number of forecasts per situation but breaks the link between a forecast and its situation. The noise floor is the dispersion, the average distance of situation coverage from the band's own overall coverage, under these shifts. It is compared with the observed dispersion rather than with CE, because CE also contains any overall offset from 80\%.
+
+\paragraph{Uncertainty.} Every measure and every difference between two systems has a 95\% interval from a patient-level cluster bootstrap: whole patients were resampled with replacement within each dataset, 1,000 times, and the 2.5th and 97.5th percentiles were taken. Two systems scored on the same patients share the same resamples (a paired comparison).
+
+\paragraph{Comparing two systems.} For systems A and B, the difference A minus B is computed on the usual and the stratified measure, and the pair is placed in one of five classes:
+\begin{itemize}
+\item \textit{situation-only}: the stratified measure separates them (for bands, a difference of at least 2 points with an interval excluding 0; for point error, at least 1.0 mg/dL), while the usual measure does not (for bands, a difference under 1 point or an interval including 0; for point error, under 0.5 mg/dL or an interval including 0);
+\item \textit{reversal}: the two measures rank A and B in opposite orders, both intervals excluding 0;
+\item \textit{both}, \textit{usual-only} and \textit{neither}, defined in the same way.
+\end{itemize}
+A situation-only or reversal result is the evidence that the stratified view sees something the average misses.
+
+\subsection{Forecasters}
+\label{sec:forecaster}
+
+Each patient received a separate forecasting model, following the per-patient design of GLIMMER \parencite{glimmer2026}. Every time step of the 2-hour input carries six variables: the four recorded signals, a moving average of the last 200 CGM readings (about 17 hours), and a glucose region label (below 70, 70 to 180, or above 180 mg/dL). Inputs are standardized with training statistics. The two forecasters of the $2 \times 2 \times 2$ design are:
+\begin{itemize}
+\item \textit{CNN-LSTM}: three one-dimensional convolutional layers (16, 32 and 16 filters, kernel size 3, ReLU) followed by a long short-term memory (LSTM) layer with 8 units; 4,265 trainable parameters.
+\item \textit{Temporal MLP}: the 24 by 6 input window is flattened into one vector and passed through a small fully connected network; 4,274 trainable parameters, chosen to match the CNN-LSTM.
+\end{itemize}
+Both were trained with the Adam optimizer (learning rate $10^{-3}$, batch size 64) on mean squared error for up to 30 epochs, keeping the epoch with the lowest validation RMSE and stopping after 5 epochs without improvement. A neural network starts from random weights set by a random seed; every patient's model had its own seed, and each model was trained once. For AZT1D and HUPA-UCM, the original CNN-LSTMs had used one shared seed for all patients. They were retrained with one seed per patient as a check, and no verdict changed.
+
+The benchmark experiment adds further forecasters that were already available or cheap to compute: a CNN-Transformer (AZT1D and OhioT1DM), a five-member ensemble of CNN-LSTMs whose mean is the forecast, a single CNN-LSTM pooled over all panel patients, the same CNN-LSTM trained with a second seed, persistence (the last reading carried forward) and linear extrapolation of the last 30 minutes, $\hat{y}_t = g_t + 2\Delta_t$.
 
 \subsection{Bands}
 \label{sec:bands}
 
-All bands are calibrated on the validation windows and scored on the test windows at a nominal coverage of 80\%, so that the miscoverage rate is $\alpha = 0.2$. Every band is clipped to the 40 to 400 mg/dL reporting range of the sensor. Let $\hat{y}_t$ denote the point forecast and $e_t = y_t - \hat{y}_t$ the forecast error (residual).
+All bands are calibrated on the validation windows and scored on the test windows at a nominal coverage of 80\% ($\alpha = 0.2$). Let $\hat{y}_t$ be the point forecast and $e_t = y_t - \hat{y}_t$ the error.
 
-\paragraph{Baseline: GARCH band.} The generalized autoregressive conditional heteroskedasticity model, GARCH(1,1) \parencite{bollerslev1986garch}, comes from finance, where it tracks how the size of errors changes over time. Its variance follows
-\begin{equation}
-\sigma_t^2 = \omega + a\,(e_{t-1} - \mu)^2 + b\,\sigma_{t-1}^2,
-\end{equation}
-with parameters $\mu, \omega, a, b$ fitted on each patient's validation residuals. Because a forecast error is only known once its target time has passed, the variance is filtered with a lag equal to the 60-minute horizon and projected 12 steps ahead. The band is the Gaussian interval
-\begin{equation}
-\hat{y}_t + \mu \pm z_{0.9}\,\sigma_t, \qquad z_{0.9} \approx 1.28 .
-\end{equation}
-Here $z_{0.9}$ is the 90th percentile of the standard normal distribution. An 80\% band leaves 10\% of outcomes above it and 10\% below it, so each edge sits at the 0.9 quantile. The GARCH band is used as fitted, with no further rescaling, so its average coverage depends on how well the Gaussian assumption holds for each patient.
+\paragraph{GARCH band (the standard band).} GARCH(1,1) \parencite{bollerslev1986garch} tracks how the size of errors changes over time, $\sigma_t^2 = \omega + a\,(e_{t-1} - \mu)^2 + b\,\sigma_{t-1}^2$, with parameters fitted on each patient's validation errors. Because an error is known only once its target time has passed, the variance is filtered with a lag equal to the 60-minute horizon and projected 12 steps ahead. The band is $\hat{y}_t + \mu \pm z_{0.9}\,\sigma_t$ with $z_{0.9} \approx 1.28$, the 90th percentile of the standard normal distribution, since an 80\% band leaves 10\% of outcomes on each side.
 
-\paragraph{Split conformal band.} Conformal prediction \parencite{vovk2005alrw} sizes the band from past errors without assuming a distribution. With $n$ validation scores $r_i = |e_i|$ sorted in increasing order, the half-width is
-\begin{equation}
-\hat{q} = r_{(\lceil (n+1)(1-\alpha) \rceil)},
-\end{equation}
-the $\lceil (n+1)(1-\alpha) \rceil$-th smallest absolute validation error, and the band is $\hat{y}_t \pm \hat{q}$. When validation and test windows are exchangeable, this guarantees at least $1-\alpha$ coverage on average over all forecasts, but not within any particular situation. The quantile was computed either from all patients pooled or from each patient alone.
+\paragraph{Conformal bands.} Split conformal prediction \parencite{vovk2005alrw} sets the half-width to the $\lceil (n+1)(1-\alpha) \rceil$-th smallest of $n$ absolute validation errors, which guarantees at least 80\% coverage on average when validation and test windows are exchangeable. The quantile was computed either from all patients of a dataset pooled (\textit{pooled conformal}) or from each patient alone (\textit{per-patient conformal}).
 
-\paragraph{Situation-aware band.} The situation-aware band applies the same conformal rule separately within each situation, a form of grouped calibration known as Mondrian conformal prediction \parencite{vovk2005alrw}. For each situation $s$, the half-width $\hat{q}_s$ is the conformal quantile of the absolute validation errors of the windows in that situation, and a test forecast issued in situation $s_t$ receives the band
-\begin{equation}
-\hat{y}_t \pm \hat{q}_{s_t}.
-\end{equation}
-Within each situation, the validation errors of all patients in a dataset are combined, so that rare situations still have enough data. A situation with fewer than 100 validation windows falls back to the single quantile $\hat{q}$ computed over all of that dataset's validation windows. Under exchangeability within each situation, this construction gives the coverage guarantee separately in every situation that has its own quantile, rather than only on average. Whether that guarantee holds up on real CGM data, where windows are not exchangeable, is what the results test.
+\paragraph{Situation-aware bands.} The \textit{situation-aware band} applies the same rule separately within each situation (Mondrian conformal prediction), pooling the validation errors of all patients in a dataset; a situation with fewer than 100 validation windows falls back to the pooled quantile. The \textit{patient-scaled situation band} first divides each error by the patient's mean absolute validation error, computes the situation quantiles on these scaled errors, and multiplies back by the patient's scale. Both are calibrated on the same 25 situations the stratified measure scores, so a comparison involving them is partly built in; the $3 \times 3$ and $7 \times 7$ grids check how much.
 
-\subsection{Measuring Consistency}
-\label{sec:consistency}
+\paragraph{A planted error.} To test whether the evaluation finds a problem it should find, the GARCH band was widened 1.5 times in the 10 situations with glucose below 70 or at least 250 mg/dL and narrowed slightly everywhere else (by a factor fitted on validation windows, 0.956 to 0.978), so that its overall coverage stays the same.
 
-A band can be calibrated on average while covering too little in some situations and too much in others. This paper calls a band \emph{consistent} when its coverage is close to the nominal 80\% in every situation, and measures consistency as follows.
+\subsection{Experiments}
+\label{sec:experiments}
 
-\paragraph{Coverage per situation.} For situation $s$ with $n_s$ test windows, coverage is
-\begin{equation}
-\hat{c}_s = \frac{1}{n_s} \sum_{t:\, s_t = s} \mathbf{1}\{ y_t \in [L_t, U_t] \},
-\end{equation}
-where $L_t$ and $U_t$ are the lower and upper ends of the band.
+Four experiments were run. In each, the rule for success was committed to the project's public repository before the run, and the confirmation patients were scored only after the claims had been written down.
 
-\paragraph{Calibration error across situations.} The summary of consistency is the average absolute distance from the nominal 80\% across situations,
-\begin{equation}
-\mathrm{CE} = \frac{1}{|\mathcal{S}|} \sum_{s \in \mathcal{S}} \left| \hat{c}_s - 0.8 \right|,
-\end{equation}
-reported in percentage points, where $\mathcal{S}$ contains the situations with at least 30 test windows. A value of 0 means every situation is covered exactly as claimed. Each comparison between bands was judged against a success rule written down before it was run \parencite{nosek2018preregistration}.
+\begin{enumerate}
+\item \textit{The $2 \times 2 \times 2$ experiment.} Measure (average or per-situation distance) by forecaster (CNN-LSTM or temporal MLP) by patient group (worst- or best-controlled third), with the GARCH band, on the 215 exploration patients. Four claims were tested: the stratified measure separates the two forecasters, or the two patient groups, where the average does not; point accuracy and band honesty rank the forecasters in opposite orders; and the situation-aware band improves on GARCH for both forecasters.
+\item \textit{Replication.} The same four claims, with the same rules, on the 280 confirmation patients.
+\item \textit{Benchmark.} A list of 1,285 comparisons among forecasters and bands was written down and scored on the exploration set. Up to four claims were then chosen by a fixed rule, written down, and tested once on the confirmation patients.
+\item \textit{Forecast against prediction measure.} The same protocol with the point-forecast measures added: 710 comparisons of forecasters and of datasets were scored on the exploration set, three claims were chosen and written down, and each was tested once on the confirmation patients.
+\end{enumerate}
 
-\section{Initial Results: Consistency of the Bands Across Situations}
+\section{Results}
 \label{sec:results}
 
-This section reports whether an 80\% band is honest in every situation, not only on average, using the situations and the calibration error defined in the Methods section.
+All results use one training run per patient and are preliminary. Table~\ref{tab:verdicts} summarizes every pre-registered claim.
 
-\subsection{Coverage by Situation}
+\subsection{The Average Hides Real Unevenness}
 
-The standard GARCH band was honest on average but not by situation. On AZT1D, its coverage ranged from 64\% (70 to 120 mg/dL, rising fast) to 95\% (below 70 mg/dL, falling fast). With the test forecasts of all 215 patients from the 11 datasets combined in each situation, the range was 62\% to 91\% (Figure~\ref{fig:situation}, left). The band was too narrow when glucose rose quickly from the normal range and too wide when glucose was already low and falling, both situations in which a warning could matter.
-
-The situation-aware band was more even. With the same test forecasts combined, its coverage stayed between 72\% and 82\% in every situation with enough data, and between 78\% and 82\% in 23 of those 24 situations (Figure~\ref{fig:situation}, right). The one exception, 72\%, was glucose below 70 mg/dL and rising slowly.
+The standard GARCH band was close to honest on average but not by situation. With the test forecasts of all 215 exploration patients combined, its coverage ranged from 62\% to 91\% across situations (Figure~\ref{fig:situation}, left). It was too narrow when glucose rose quickly from the normal range and too wide when glucose was already low and falling. The situation-aware band stayed between 72\% and 82\% in every situation with enough data (Figure~\ref{fig:situation}, right).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/situation_vs_garch.png}
-\caption{Share of true glucose values inside the 80\% band in each situation, with the test forecasts of all 215 patients from the 11 datasets combined. Left: the standard GARCH band (62\% to 91\%). Right: the situation-aware band (72\% to 82\%). Rows are the current glucose level and columns the 30-minute trend; a value of 80 is on target. The empty cell (below 70 mg/dL, rising fast) had fewer than 100 test windows and is not shown.}
+\caption{Share of true glucose values inside the 80\% band in each situation, with the test forecasts of the 215 exploration patients combined. Left: the GARCH band (62\% to 91\%). Right: the situation-aware band (72\% to 82\%). Rows are the current glucose level and columns the 30-minute trend; 80 is on target. The empty cell (below 70 mg/dL, rising fast) had fewer than 100 test windows.}
 \label{fig:situation}
 \end{figure}
 
-\subsection{External Validation}
+The unevenness was the same for both forecasters and both patient groups. In each of the four cells of the $2 \times 2$ (forecaster by patient group), the GARCH band's overall coverage was within 0.4 to 1.5 points of 80\%, while its per-situation distance was 5.9 to 6.3 points. The observed dispersion across situations, 5.7 to 6.2 points, was five to six times the noise floor of 1.0 to 1.1 points (Figure~\ref{fig:noise}). On the 280 confirmation patients the pattern repeated: average distance 0.1 to 1.2 points, per-situation distance 5.2 to 5.8 points, dispersion 5.2 to 5.8 points against a noise floor of 0.8 to 1.0 points. The stratified measure therefore exposes a property of the band rule that the average conceals, whichever forecaster produces the point forecast.
 
-Because the method was designed on the three development datasets, it was then tested on the eight held-out MetaboNet datasets (153 patients). The rule for success was written down before the run: the situation-aware band had to show at least 20\% lower calibration error across situations than GARCH in at least six of the eight datasets. The rule was met in all eight datasets (Figure~\ref{fig:external}). The situation-aware band was 2.3 to 4.2 percentage points from 80\% on average, against 5.5 to 6.8 points for GARCH, a reduction of between 29\% and 67\% depending on the dataset. Overall coverage stayed close to the target (78.5\% to 81.2\%), and the bands were narrower than GARCH in every dataset, by about 8 to 12 mg/dL in average full width (84 to 99 mg/dL against 94 to 108 mg/dL).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/noise_floor_2x2x2.png}
+\caption{Per-situation unevenness against the noise floor, exploration set (215 patients). Dots: observed dispersion of situation coverage around the band's own coverage. Bars: noise floor from situation labels shifted in time within each patient. Crosses: per-situation distance from 80\%. Each column is one band, forecaster and patient group.}
+\label{fig:noise}
+\end{figure}
+
+Pooling can hide a second layer of unevenness, between patient groups. The situation-aware band, calibrated on all patients of a dataset, under-covered the worst-controlled third (75.8\% with the CNN-LSTM, 75.9\% with the temporal MLP) and over-covered the best-controlled third (82.5\% and 82.6\%). Over all patients these offsets cancel, and the band's per-situation distance was 1.1 to 1.2 points, against 5.6 to 5.7 in the worst-controlled third and 3.3 to 3.4 in the best. The same offsets appeared in the confirmation set (75.0\% to 75.1\% and 82.7\% to 82.9\%). A pooled check makes this band look almost perfect; stratifying by patient group as well shows where it is not.
+
+\subsection{The \texorpdfstring{$2 \times 2 \times 2$}{2 x 2 x 2} Experiment: Forecasters and Patient Groups}
+
+The stratified measure did not separate the two forecasters (Figure~\ref{fig:cells}). With the GARCH band, the temporal MLP minus the CNN-LSTM differed in per-situation distance by $-0.13$ points (95\% CI $-0.54$ to $0.48$) in the worst-controlled third and $-0.12$ ($-0.99$ to $0.37$) in the best-controlled third, far from the 2-point threshold. The average distance did not separate them either. The two patient groups were not separated: the per-situation gap between them was $-0.31$ points ($-1.58$ to $0.70$) for the CNN-LSTM and $-0.32$ ($-1.32$ to $0.97$) for the temporal MLP. The temporal MLP was slightly less accurate in the worst-controlled third (RMSE $+0.70$ mg/dL, $0.13$ to $1.38$) and slightly more even, but the per-situation difference was within noise, so the claim that accuracy and honesty disagree was inconclusive. All three verdicts were the same on the confirmation patients (Table~\ref{tab:verdicts}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/cells_2x2x2.png}
+\caption{The $2 \times 2 \times 2$ experiment on the exploration set: every measure for each forecaster (colour) and patient group (horizontal position), with 95\% patient-bootstrap intervals. Top row: GARCH band (main). Bottom row: situation-aware band (secondary).}
+\label{fig:cells}
+\end{figure}
+
+\subsection{The Situation-Aware Band Across Forecasters and Datasets}
+
+The situation-aware band lowered the per-situation distance compared with GARCH for both forecasters, most clearly in well-controlled patients: by 2.9 points in the best-controlled third (CNN-LSTM $-2.88$, 95\% CI $-4.18$ to $-1.46$; temporal MLP $-2.90$, $-4.00$ to $-1.46$), and by 0.2 to 0.5 points in the worst-controlled third, with intervals including 0. It was better than GARCH in all eight held-out datasets for both forecasters. The claim met its rule, but weakly: without OhioT1DM's 12 patients the worst-third differences were slightly positive. On the confirmation patients the pattern repeated, with gains in the best-controlled third ($-1.74$, $-2.93$ to $-0.19$; and $-2.58$, $-3.54$ to $-1.04$), worst-third differences within noise ($-0.24$ and $-0.64$), and a gain in 7 of 7 datasets for both forecasters.
+
+In the earlier external validation of the situation-aware band with the CNN-LSTM, the success rule was at least 20\% lower per-situation distance than GARCH in six of the eight held-out datasets. It held in all eight (Figure~\ref{fig:external}): 2.3 to 4.2 points from 80\% on average across situations, against 5.5 to 6.8 for GARCH, with overall coverage of 78.5\% to 81.2\% and bands about 8 to 12 mg/dL narrower.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\linewidth]{figures/external_situation_distance.png}
-\caption{External validation on the eight held-out MetaboNet datasets (13 to 20 patients each): average distance from 80\% coverage across situations, in percentage points, for the GARCH band and the situation-aware band. Lower is better.}
+\caption{Per-situation distance from 80\% coverage, in percentage points, for the GARCH band and the situation-aware band in the eight held-out datasets (13 to 20 patients each, CNN-LSTM). Lower is better.}
 \label{fig:external}
 \end{figure}
+
+\subsection{Benchmark: Comparing Forecasting Systems}
+
+Of the 1,285 comparisons scored on the exploration set, none of the 112 among the four similar neural forecasters (CNN-LSTM, temporal MLP, CNN-Transformer and the ensemble) was situation-only. Different band methods, and forecasters that differ a lot, often were. Four claims were chosen and tested on the confirmation patients (Figure~\ref{fig:benchmark}).
+
+\begin{itemize}
+\item \textit{Two band methods on the same forecaster} (temporal MLP): per-patient conformal against the patient-scaled situation band differed by 5.47 points in per-situation distance (95\% CI 5.12 to 5.73) with an average difference of 0.00 ($-0.23$ to $0.25$), and pooled conformal against the situation-aware band by 7.25 points (6.75 to 7.50) with an average difference of $-0.11$ ($-0.33$ to $0.15$). Both claims were supported. Part of each gap is built in, since one band in each pair is calibrated on the scored situations, but the gaps were 4 to 7 points on the $3 \times 3$ and $7 \times 7$ grids as well.
+\item \textit{The planted error}: widening the band at the glucose extremes changed per-situation distance by 2.76 points (2.40 to 3.13) and average distance by 0.01 ($-0.10$ to $0.12$). The evaluation found it and the average did not. A milder planted error, 1.3 times in the low-glucose situations only, was not detected in the exploration, which marks a limit of the method's sensitivity.
+\item \textit{Temporal MLP against linear extrapolation}: the per-situation distance separated them ($-6.70$ points, $-7.43$ to $-6.04$), but so did the average ($1.25$, $0.23$ to $1.70$), so the claim was not supported. The two also differ by 22 mg/dL in RMSE, so point accuracy tells them apart anyway.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/benchmark_explore_vs_confirm.png}
+\caption{Benchmark claims: difference between the two systems in per-situation distance (left) and average distance (right), in the exploration set (grey, 215 patients) and the confirmation set (blue, 280 new patients). Dashed lines mark the 2-point and 1-point thresholds.}
+\label{fig:benchmark}
+\end{figure}
+
+\subsection{Forecast Measure Against Prediction Measure}
+
+Of the 710 comparisons scored on the exploration set, situation-balanced RMSE never reversed the ranking given by pooled RMSE. A built-in check showed why point-error claims are hard to make: the same CNN-LSTM trained with a second seed differed from the first by 1.1 to 1.6 mg/dL in situation-balanced RMSE, above the 1.0 mg/dL threshold set in advance, while its bands were not separated in 9 of 10 comparisons. Three claims were tested on the confirmation patients.
+
+\begin{itemize}
+\item \textit{Pooled CNN-LSTM against linear extrapolation} (GARCH band): the average distance ranked the pooled model slightly worse ($+0.63$ points, $0.23$ to $1.06$) and the per-situation distance ranked it much better ($-4.85$, $-5.50$ to $-4.28$). The two band measures reversed the ranking, as claimed. The caveat is that linear extrapolation is a far worse forecaster (RMSE 64.1 against 39.0 mg/dL), so this is a worked example of a reversal rather than a comparison of equals.
+\item \textit{Pooled CNN-LSTM against the ensemble}, best-controlled third: predicted to differ only on situation-balanced RMSE, they differed on both point measures, in the opposite direction to the exploration. Not supported.
+\item \textit{Loop against DCLP3}, best-controlled third: predicted to differ only on situation-balanced RMSE, they did not differ, with 13 patients per side. Not supported.
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{Pre-Registered Claims and Verdicts}
+\label{tab:verdicts}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\hline
+Claim & Exploration set (215) & Confirmation set (280) & Register \\
+\hline
+Stratified measure separates CNN-LSTM and temporal MLP & Not supported & Not supported & H87, H91 \\
+Stratified measure separates worst- and best-controlled patients & Not supported & Not supported & H88, H92 \\
+Point accuracy and band honesty rank the forecasters oppositely & Inconclusive & Inconclusive & H89, H93 \\
+Situation-aware band beats GARCH for both forecasters & Supported (weak) & Supported (weak) & H90, H94 \\
+Separates MLP and linear extrapolation where the average does not & Explored & Not supported & H95 \\
+Separates per-patient conformal and patient-scaled situation band & Explored & Supported & H96 \\
+Separates pooled conformal and situation-aware band & Explored & Supported & H97 \\
+Detects a planted 1.5x error at the glucose extremes & Explored & Supported & H98 \\
+Band measures reverse pooled CNN-LSTM against linear extrapolation & Explored & Supported & H99 \\
+Situation-balanced RMSE alone separates pooled model and ensemble & Explored & Not supported & H100 \\
+Situation-balanced RMSE alone separates Loop and DCLP3 & Explored & Not supported & H101 \\
+\hline
+\end{tabular}%
+}
+
+\vspace{2pt}
+\noindent\textit{Note.} The first four claims were tested on both sets; the others were chosen on the exploration set and tested once on the confirmation set. Register IDs refer to the project's public hypothesis register.
+\end{table}
 
 \section{Discussion}
 \label{sec:discussion}
 
-The initial result suggests that a band can be honest on average while being systematically too narrow or too wide in specific situations, and that sizing the band by situation removes most of this unevenness without widening it. Because the gain held on eight datasets never used to design the method, it is less likely to reflect tuning to the development data. The main limitation is that a band that is honest in every situation does not necessarily catch more dangerous forecast errors: consistency is a property of honesty, not of clinical benefit.
+The situation-stratified evaluation did one thing reliably: it found unevenness that the average conceals. A standard band within about one point of its nominal coverage on average was about six points from it by situation, five to six times what sampling noise produces, for two forecasters, two patient groups and two independent sets of patients. The same evaluation separated band methods with identical average coverage by five to seven points, and it detected a planted error that average coverage could not see. These are the properties a comparison tool needs: it distinguishes systems that differ in where they can be trusted, and it does not invent differences where there are none.
+
+It did not separate similar neural forecasters, and this is a finding rather than a failure. The CNN-LSTM, temporal MLP, CNN-Transformer and ensemble differ in how they read the input window, but their bands were equally uneven across situations. The unevenness belongs to the band rule, not to the architecture. For a practitioner, the implication is that changing the network will not make the band more trustworthy in hard situations, while changing how the band is built will. The worst- and best-controlled patients were also equally uneven under the standard band, although a band calibrated on all patients under-covered the worst-controlled third, which suggests calibrating by patient group as well as by situation.
+
+The stratified point measure was less useful. Two training runs of the same model already differed by more than its threshold, so differences in where similar models make their point errors cannot be told apart from training randomness with one run per patient. Comparing point error across situations, as error grids and region-weighted losses already do for glucose \parencite{clarke1987error, glimmer2026}, needs several training runs per model before it can rank models. The band measures were stable across training runs and did not have this problem.
+
+The study has limits. Every model was trained once per patient, so all results are preliminary. The two confirmed band comparisons are partly built in, because one band in each pair is calibrated on the situations being scored; the gaps on coarser and finer grids reduce but do not remove this concern. The method missed a planted error of 1.3 times in one region, so small problems in rare situations can go unseen. The situations themselves are a modelling choice, and the trend cutoffs were chosen for this study. Finally, the method answers whether a band is honest, not whether it helps a person avoid a dangerous low.
+
+The method is not specific to glucose. Any forecasting task with conditions known at forecast time, such as weather regimes, demand seasons or market volatility, can be stratified the same way. Natural next steps are repeating the comparisons with several training runs per model, extending the stratification to individual patients and days, and applying the evaluation to forecasting domains outside medicine.
 
 \section{Data Availability}
 \label{sec:availability}
 
-AZT1D \parencite{azt1d2025} and HUPA-UCM \parencite{hupa2024} were downloaded from Mendeley Data and are released under the Creative Commons Attribution 4.0 (CC BY 4.0) license. OhioT1DM and the eight held-out datasets were taken from the public MetaboNet file \parencite{metabonet2026}. The consolidated MetaboNet file is licensed for non-commercial research and educational use, and its component datasets keep their original licenses: those hosted by the Jaeb Center for Health Research follow the Jaeb terms of use, and the others are under CC BY 4.0 \parencite{metabonetbench2026}. The code for this paper is available at \url{https://github.com/TomerWeissman/capstone}.
+AZT1D \parencite{azt1d2025} and HUPA-UCM \parencite{hupa2024} were downloaded from Mendeley Data and are released under the Creative Commons Attribution 4.0 (CC BY 4.0) license. OhioT1DM and the held-out and confirmation datasets were taken from the public MetaboNet file \parencite{metabonet2026}, release 1.2, obtained from the MetaboNet website after accepting its terms of use. The consolidated MetaboNet file is licensed for non-commercial research and educational use, and its component datasets keep their original licenses: those hosted by the Jaeb Center for Health Research follow the Jaeb terms of use, and the others are under CC BY 4.0 \parencite{metabonetbench2026}. The code, the pre-registered rules with their timestamps, and all result files are available at \url{https://github.com/TomerWeissman/capstone}.

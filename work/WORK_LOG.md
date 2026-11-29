@@ -826,3 +826,11 @@ status: done
 files: work/WORK_LOG.md
 commits: pending (this commit)
 outcome: corrects the 2026-11-29 entry "Forecast vs prediction confirmation (brief 2, steps 3 to 5)": it was committed in 9ceab33 (status done, not uncommitted).
+
+## 2026-11-29 | 23_11 | Paper rewrite around the situation-stratified evaluation
+type: docs
+status: done
+files: capstone/paper/title.tex, capstone/paper/abstract.tex, capstone/paper/body.tex, capstone/paper/main.tex, capstone/paper/references.bib, capstone/paper/main.pdf, capstone/paper/figures/noise_floor_2x2x2.png, capstone/paper/figures/cells_2x2x2.png, capstone/paper/figures/benchmark_explore_vs_confirm.png, work/23_11/README.md, work/WORK_LOG.md
+commits: (this commit)
+outcome: Paper reframed per Prof. Watson's midterm feedback: the contribution is a situation-stratified way to evaluate and compare probabilistic forecasts, with 60-minute glucose forecasting as the case study. Reports H87 to H101 as registered, caveats included (single seed, H96 and H97 partly built in, H99 a lopsided pair, 1.3x planted error missed, seed-to-seed spread above the forecast threshold). Every number checked against work/23_11 result files. Four new references verified on Crossref. PDF 27 pages, no LaTeX or citation errors. No hypothesis status changed.
+notes: Also on this date, before the rewrite: branch vps-2x2x2 reviewed and fast-forwarded into master (588454b, then 8db5a87). Overleaf copy and combined Midterm PDF not yet updated.

@@ -106,6 +106,8 @@ The forecast half of Prof. Watson's 2x2x2: point-forecast error (pooled RMSE vs 
 - 2026-11-29: brief 2, step 0: AZT1D and HUPA-UCM CNN-LSTM retrained with one seed per patient (459 s), 11-dataset 2x2x2 rescored, robustness note for H87 to H90 (4b71fe7)
 - 2026-11-29: brief 2, step 2: forecast vs prediction exploration (710 comparisons, about 100 s) and pre-registration of H99 to H101 (8b6cae4)
 - 2026-11-29: brief 2, step 3 and 4: confirmation pipeline (07:10 to 10:01 UTC, ensemble training 10,004 s of it), verdicts and figures; recorded in `work/HYPOTHESES.md`, this README, `work/WORK_LOG.md`, `VPS_RUN_SUMMARY.md`, `docs/reframing_notes.md` (uncommitted; commit pending)
+- 2026-11-29: Mac session reviewed branch `vps-2x2x2` (no raw or private files, numbers checked against the result CSVs, plan and pre-registration commits before the confirmation runs) and fast-forwarded it into master, pushed at 588454b and then 8db5a87
+- 2026-11-29: paper rewritten in `capstone/paper/` around the situation-stratified evaluation (Prof. Watson's feedback): new title and abstract; Methods now define the evaluation (situations, usual and stratified band and point measures, noise floor, cluster bootstrap, comparison classes), the forecasters, bands, planted error and the four experiments; Results report H87 to H101 with a table of every verdict; Discussion states what the method can and cannot do. Four references added after checking each DOI on Crossref (Gneiting, Balabdaoui and Raftery 2007; Gneiting and Raftery 2007; Diebold and Mariano 1995; Clarke et al. 1987). Three figures copied in from this week (`noise_floor_2x2x2.png`, `cells_2x2x2.png`, `benchmark_explore_vs_confirm.png`). PDF builds to 27 pages with no LaTeX or citation errors (committed with this entry)
 
 ## Files
 | File | What it is | Status |
@@ -250,7 +252,7 @@ Outside this folder: `src/azt1d/glimmer/model.py` (`TemporalMLP`), `src/azt1d/gl
 - Test data stays out of fitting, calibration and early stopping.
 - Pooled results can be dominated by one dataset (or, in HUPA-UCM, one patient). Report per dataset.
 - The worst-controlled third spends more time in rare situations, so compare per-situation differences against the noise floor (`dispersion_null_shift`).
-- Do not touch `capstone/paper/` this week; paper changes go into `docs/reframing_notes.md` only.
+- Do not touch `capstone/paper/` this week; paper changes go into `docs/reframing_notes.md` only. (Lifted on 2026-11-29: Tomer approved the rewrite, done from the Mac.)
 - H90 is supported only by the letter of the rule. Do not cite it as "works in every patient group": the worst-third gain is not shown and flipped sign between the 10- and 11-dataset runs.
 - The situation band looks best when all patients are pooled, because the worst third's under-coverage and the best third's over-coverage cancel. Report it per group too.
 - The situation band's narrower width in the worst third (about 19 mg/dL) comes with under-coverage (about 76%), so it is not a free gain. Compare at matched coverage before claiming one.
@@ -285,3 +287,4 @@ Goals for the week (the 2x2x2 experiment from the brief):
 - Brief 2: commit the confirmation (scripts, `results/fvp_confirm/`, markdown) on `vps-2x2x2`; decide whether to commit the ensemble checkpoints `panel60_<Src>_cnn_lstm_ens{1..5}_rep` (about 66 MB) with the other checkpoints. The WORK_LOG entry for the confirmation says `commits: pending`.
 - Model A's seeds (above): done for this study in step 0 (`*_pseed` runs); the registered H87 to H90 verdicts still use the shared-seed v0 runs.
 - Tomer to review this branch and push from the Mac.
+- Paper: the Overleaf copy and the combined Midterm PDF still have the old paper; update them if Tomer wants. Confirm with Prof. Watson that "forecast v. prediction measure" means point error vs band coverage.
