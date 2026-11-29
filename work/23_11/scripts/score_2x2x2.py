@@ -34,6 +34,9 @@ Run:    python work/23_11/scripts/score_2x2x2.py                         (the 10
          "all": every panel60 patient. Runs panel60_<Src>_{cnn_lstm,temporal_mlp}_rep; with --reuse-original the
          original 20 per study come from panel_<Src>_{cnn_lstm,temporal_mlp}_v0 (their cached panel:<Src> frames).
          Bands are calibrated on the validation windows of the patients scored in each study.)
+        python work/23_11/scripts/score_2x2x2.py --datasets ... --tag 11ds_pseed --out work/23_11/results/pseed \
+            --cnn-run azt1d=cnn_lstm_v0_pseed --cnn-run hupa_ucm=hupa_ucm_cnn_lstm_v0_pseed
+        (robustness note: the per-patient-seed CNN-LSTM substituted for AZT1D and HUPA-UCM)
 Writes (TAG = e.g. 10ds): work/23_11/results/tir_groups_2x2x2_TAG.csv, cells_2x2x2_TAG.csv, diffs_2x2x2_TAG.csv,
         per_dataset_2x2x2_TAG.csv, pooled_thirds_2x2x2_TAG.csv, h90_per_dataset_2x2x2_TAG.csv, lodo_2x2x2_TAG.csv,
         verdict_inputs_TAG.md, score_2x2x2_TAG.log
@@ -643,6 +646,8 @@ def main():
     ap.add_argument("--panel60", choices=["new", "all"], default=None, help="panel60 replication mode (H91 to H94)")
     ap.add_argument("--reuse-original", action="store_true", help="panel60 all: original 20 per study from the _v0 runs")
     ap.add_argument("--out", type=Path, default=None, help="output dir (default work/23_11/results, panel60: results/panel60)")
+    ap.add_argument("--cnn-run", action="append", default=[], metavar="DATASET=RUN",
+                    help="use RUN as the CNN-LSTM for DATASET (repeatable), e.g. azt1d=cnn_lstm_v0_pseed")
     a = ap.parse_args()
     DATASETS = list(a.datasets)
     TAG = a.tag or f"{len(DATASETS)}ds"
@@ -653,6 +658,10 @@ def main():
         PANEL_PREFIX = "panel60:"
         TAG = a.tag or f"p60{a.panel60}"
         DATASETS, overrides, allowed = panel60_setup(a.panel60, a.reuse_original)
+    for spec in a.cnn_run:
+        name, run = spec.split("=", 1)
+        assert name in DATASETS, f"--cnn-run: {name} is not in the dataset list"
+        overrides[(name, "CNN-LSTM")] = run
     if a.verdicts:
         verdicts(out_dir)
         return
@@ -668,6 +677,7 @@ def main():
         out = out_dir
         log(f"start; datasets {DATASETS}; tag {TAG}; bootstrap {N_BOOT} resamples seed {BOOT_SEED}; "
             f"noise floor {NULL_REP} shifts seed {NULL_SEED}"
+            + (f"; CNN-LSTM run overrides {a.cnn_run}" if a.cnn_run else "")
             + (f"; panel60 {a.panel60}, reuse original {a.reuse_original}, patients "
                f"{ {LABEL[k]: len(v) for k, v in allowed.items()} }" if a.panel60 else ""))
         score(DATASETS, overrides, N_BOOT, out, allowed=allowed)

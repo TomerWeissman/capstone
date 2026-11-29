@@ -1,0 +1,13 @@
+[2026-11-29 06:24:42 +      0s] start: datasets ['azt1d'], epochs 30, torch threads 2
+[2026-11-29 06:26:07 +     85s] azt1d: 1 patients -> data/processed/checkpoints/cnn_lstm_v0_pseed_smoke2
+[2026-11-29 06:26:09 +     87s] azt1d 1 epoch  1: train 0.7240 val 0.6006 best val RMSE(z) 0.7750
+[2026-11-29 06:26:09 +     87s] azt1d 1 epoch  2: train 0.5294 val 0.5430 best val RMSE(z) 0.7369
+[2026-11-29 06:26:10 +     88s] azt1d 1 epoch  3: train 0.4448 val 0.5360 best val RMSE(z) 0.7321
+[2026-11-29 06:26:10 +     88s] azt1d 1 epoch  4: train 0.4090 val 0.4915 best val RMSE(z) 0.7011
+[2026-11-29 06:26:11 +     88s] azt1d 1 epoch  5: train 0.3870 val 0.5292 best val RMSE(z) 0.7011
+[2026-11-29 06:26:11 +     89s] azt1d 1 epoch  6: train 0.3736 val 0.5328 best val RMSE(z) 0.7011
+[2026-11-29 06:26:11 +     89s] azt1d 1 epoch  7: train 0.3700 val 0.5197 best val RMSE(z) 0.7011
+[2026-11-29 06:26:12 +     90s] azt1d 1 epoch  8: train 0.3614 val 0.5251 best val RMSE(z) 0.7011
+[2026-11-29 06:26:12 +     90s] azt1d 1 epoch  9: train 0.3529 val 0.5027 best val RMSE(z) 0.7011
+[2026-11-29 06:26:12 +     90s] azt1d 1 (1/1): done, seed 1106045705 (azt1d-1-lstm), 4265 params, best epoch 4/9, val RMSE 26.0, test RMSE 24.7 mg/dL, 5s
+[2026-11-29 06:26:12 +     90s] finished in 90s

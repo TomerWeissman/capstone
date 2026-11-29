@@ -1,0 +1,2 @@
+azt1d cnn_lstm_v0_pseed val 47706 test 60009 patients 25 | v0 test 60009 same windows: True
+hupa_ucm hupa_ucm_cnn_lstm_v0_pseed val 49063 test 61702 patients 25 | v0 test 61702 same windows: True

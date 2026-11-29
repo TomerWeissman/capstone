@@ -1,0 +1,337 @@
+dropped,kind,group,model,band,measure,estimate,run_tag
+none,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.08250371266707024,11ds_pseed
+none,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.0404336178431173,11ds_pseed
+none,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.35995938239749004,11ds_pseed
+none,group: worst - best,,temporal MLP,GARCH,avg_distance,0.7629779481126975,11ds_pseed
+none,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,0.012612872077086834,11ds_pseed
+none,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.10319384247313224,11ds_pseed
+none,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.43102953863062066,11ds_pseed
+none,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.3152228240804016,11ds_pseed
+none,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.6565676876126503,11ds_pseed
+none,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.26819163706798577,11ds_pseed
+none,group: worst - best,,CNN-LSTM,GARCH,rmse,10.270497942825251,11ds_pseed
+none,group: worst - best,,temporal MLP,GARCH,rmse,10.658873993369916,11ds_pseed
+none,model: MLP - CNN-LSTM,worst,,situation,avg_distance,-0.047852153346905624,11ds_pseed
+none,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.15144036077311407,11ds_pseed
+none,group: worst - best,,CNN-LSTM,situation,avg_distance,1.6833359380758033,11ds_pseed
+none,group: worst - best,,temporal MLP,situation,avg_distance,1.4840434239557836,11ds_pseed
+none,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.28757154794674644,11ds_pseed
+none,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.2728706255562048,11ds_pseed
+none,group: worst - best,,CNN-LSTM,situation,situation_distance,1.809631256188375,11ds_pseed
+none,group: worst - best,,temporal MLP,situation,situation_distance,2.370073429691326,11ds_pseed
+none,model: MLP - CNN-LSTM,worst,,situation,rmse,0.6565676876126503,11ds_pseed
+none,model: MLP - CNN-LSTM,best,,situation,rmse,0.26819163706798577,11ds_pseed
+none,group: worst - best,,CNN-LSTM,situation,rmse,10.270497942825251,11ds_pseed
+none,group: worst - best,,temporal MLP,situation,rmse,10.658873993369916,11ds_pseed
+none,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.48934135996103745,11ds_pseed
+none,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.21438268409137784,11ds_pseed
+none,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.730002154780033,11ds_pseed
+none,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.8996789378631056,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,-0.1182779718114424,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.137129782501367,11ds_pseed
+azt1d,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.3872760121103491,11ds_pseed
+azt1d,group: worst - best,,temporal MLP,GARCH,avg_distance,0.6315757985795756,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,-0.04794080385440491,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.04179230676405865,11ds_pseed
+azt1d,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.4080863696851704,11ds_pseed
+azt1d,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.4142348667755167,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.6676890510873363,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.2917783423880209,11ds_pseed
+azt1d,group: worst - best,,CNN-LSTM,GARCH,rmse,10.639440737495434,11ds_pseed
+azt1d,group: worst - best,,temporal MLP,GARCH,rmse,11.01535144619475,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,worst,,situation,avg_distance,0.05821010131035198,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.06742086012030413,11ds_pseed
+azt1d,group: worst - best,,CNN-LSTM,situation,avg_distance,1.1795980001879758,11ds_pseed
+azt1d,group: worst - best,,temporal MLP,situation,avg_distance,1.1703872413780236,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.3039601440646287,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.21004067537363902,11ds_pseed
+azt1d,group: worst - best,,CNN-LSTM,situation,situation_distance,1.5943328463226734,11ds_pseed
+azt1d,group: worst - best,,temporal MLP,situation,situation_distance,2.108333665760941,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,worst,,situation,rmse,0.6676890510873363,11ds_pseed
+azt1d,model: MLP - CNN-LSTM,best,,situation,rmse,0.2917783423880209,11ds_pseed
+azt1d,group: worst - best,,CNN-LSTM,situation,rmse,10.639440737495434,11ds_pseed
+azt1d,group: worst - best,,temporal MLP,situation,rmse,11.01535144619475,11ds_pseed
+azt1d,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.5230007460609993,11ds_pseed
+azt1d,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.17109979814196574,11ds_pseed
+azt1d,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.525419962068843,11ds_pseed
+azt1d,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.6936683306784235,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.15817797996016125,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,0.011428433943649896,11ds_pseed
+hupa_ucm,group: worst - best,,CNN-LSTM,GARCH,avg_distance,1.5056820141145177,11ds_pseed
+hupa_ucm,group: worst - best,,temporal MLP,GARCH,avg_distance,1.652431560131029,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,-0.20113130732544793,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.39893968574495187,11ds_pseed
+hupa_ucm,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.1763254361838973,11ds_pseed
+hupa_ucm,group: worst - best,,temporal MLP,GARCH,situation_distance,0.02148294223560665,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.2657983798057302,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.2239932082073537,11ds_pseed
+hupa_ucm,group: worst - best,,CNN-LSTM,GARCH,rmse,8.964666615675782,11ds_pseed
+hupa_ucm,group: worst - best,,temporal MLP,GARCH,rmse,9.006471787274158,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,worst,,situation,avg_distance,-0.3520352035203511,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.23879411976998055,11ds_pseed
+hupa_ucm,group: worst - best,,CNN-LSTM,situation,avg_distance,1.3323210479311176,11ds_pseed
+hupa_ucm,group: worst - best,,temporal MLP,situation,avg_distance,0.7414917246407859,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.10026839518223163,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,best,,situation,situation_distance,0.015447750590442677,11ds_pseed
+hupa_ucm,group: worst - best,,CNN-LSTM,situation,situation_distance,1.0791141804446682,11ds_pseed
+hupa_ucm,group: worst - best,,temporal MLP,situation,situation_distance,1.1639348250364572,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,worst,,situation,rmse,0.2657983798057302,11ds_pseed
+hupa_ucm,model: MLP - CNN-LSTM,best,,situation,rmse,0.2239932082073537,11ds_pseed
+hupa_ucm,group: worst - best,,CNN-LSTM,situation,rmse,8.964666615675782,11ds_pseed
+hupa_ucm,group: worst - best,,temporal MLP,situation,rmse,9.006471787274158,11ds_pseed
+hupa_ucm,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-1.5353944142225275,11ds_pseed
+hupa_ucm,band: situation - GARCH,worst,temporal MLP,,situation_distance,-1.233994711714848,11ds_pseed
+hupa_ucm,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.790834030851093,11ds_pseed
+hupa_ucm,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.3764465945156985,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,-0.024012134913065086,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.0957117069742228,11ds_pseed
+ohiot1dm,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.6111357845947296,11ds_pseed
+ohiot1dm,group: worst - best,,temporal MLP,GARCH,avg_distance,0.4605637874664281,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,0.13877840322798818,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.13217138699199182,11ds_pseed
+ohiot1dm,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.5723921496391711,11ds_pseed
+ohiot1dm,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.30144235941919106,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.7009182004789807,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.38971984092495404,11ds_pseed
+ohiot1dm,group: worst - best,,CNN-LSTM,GARCH,rmse,10.960274337962353,11ds_pseed
+ohiot1dm,group: worst - best,,temporal MLP,GARCH,rmse,11.27147269751638,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,worst,,situation,avg_distance,-0.032797062320278236,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.02224795344110131,11ds_pseed
+ohiot1dm,group: worst - best,,CNN-LSTM,situation,avg_distance,1.6309594112895343,11ds_pseed
+ohiot1dm,group: worst - best,,temporal MLP,situation,avg_distance,1.5759143955281547,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.28634240316518245,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.2603284153731553,11ds_pseed
+ohiot1dm,group: worst - best,,CNN-LSTM,situation,situation_distance,2.2903239422815993,11ds_pseed
+ohiot1dm,group: worst - best,,temporal MLP,situation,situation_distance,2.836994760819937,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,worst,,situation,rmse,0.7009182004789807,11ds_pseed
+ohiot1dm,model: MLP - CNN-LSTM,best,,situation,rmse,0.38971984092495404,11ds_pseed
+ohiot1dm,group: worst - best,,CNN-LSTM,situation,rmse,10.960274337962353,11ds_pseed
+ohiot1dm,group: worst - best,,temporal MLP,situation,rmse,11.27147269751638,11ds_pseed
+ohiot1dm,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,0.15392105028614722,11ds_pseed
+ohiot1dm,band: situation - GARCH,worst,temporal MLP,,situation_distance,0.3014850502233415,11ds_pseed
+ohiot1dm,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.708795041634623,11ds_pseed
+ohiot1dm,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.8369520700157866,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.17441576816119575,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.2657829771844598,11ds_pseed
+panel:Loop,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.8219331822450826,11ds_pseed
+panel:Loop,group: worst - best,,temporal MLP,GARCH,avg_distance,0.6182655631005729,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,0.08966284507383815,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.28586224048226505,11ds_pseed
+panel:Loop,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.5132023553583585,11ds_pseed
+panel:Loop,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.13767726980225525,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.6733265884817925,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.2932393793675061,11ds_pseed
+panel:Loop,group: worst - best,,CNN-LSTM,GARCH,rmse,9.859945986700133,11ds_pseed
+panel:Loop,group: worst - best,,temporal MLP,GARCH,rmse,10.24003319581442,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,worst,,situation,avg_distance,0.010977216177976423,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.11635768982813932,11ds_pseed
+panel:Loop,group: worst - best,,CNN-LSTM,situation,avg_distance,1.665144234855176,11ds_pseed
+panel:Loop,group: worst - best,,temporal MLP,situation,avg_distance,1.559763761205013,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.48313695253277,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.3714384022260071,11ds_pseed
+panel:Loop,group: worst - best,,CNN-LSTM,situation,situation_distance,1.3683763520034264,11ds_pseed
+panel:Loop,group: worst - best,,temporal MLP,situation,situation_distance,2.2229517067622035,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,worst,,situation,rmse,0.6733265884817925,11ds_pseed
+panel:Loop,model: MLP - CNN-LSTM,best,,situation,rmse,0.2932393793675061,11ds_pseed
+panel:Loop,group: worst - best,,CNN-LSTM,situation,rmse,9.859945986700133,11ds_pseed
+panel:Loop,group: worst - best,,temporal MLP,situation,rmse,10.24003319581442,11ds_pseed
+panel:Loop,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-1.0196132671471272,11ds_pseed
+panel:Loop,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.6261391596881953,11ds_pseed
+panel:Loop,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.901191974508912,11ds_pseed
+panel:Loop,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.986768136252654,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.13648050887733465,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.12141595147347,11ds_pseed
+panel:DCLP3,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.4069309148872047,11ds_pseed
+panel:DCLP3,group: worst - best,,temporal MLP,GARCH,avg_distance,0.8509655454636,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,0.0899585852902165,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.09249037442374153,11ds_pseed
+panel:DCLP3,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.538639173681017,11ds_pseed
+panel:DCLP3,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.35619021396705897,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.6921691106805312,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.1982547752527708,11ds_pseed
+panel:DCLP3,group: worst - best,,CNN-LSTM,GARCH,rmse,9.664241466222535,11ds_pseed
+panel:DCLP3,group: worst - best,,temporal MLP,GARCH,rmse,10.158155801650295,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,worst,,situation,avg_distance,-0.05727307068960075,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.1698638467869995,11ds_pseed
+panel:DCLP3,group: worst - best,,CNN-LSTM,situation,avg_distance,1.6273086999987085,11ds_pseed
+panel:DCLP3,group: worst - best,,temporal MLP,situation,avg_distance,1.4001717825221083,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.25055979326912503,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.33760890253956655,11ds_pseed
+panel:DCLP3,group: worst - best,,CNN-LSTM,situation,situation_distance,1.6404903715886592,11ds_pseed
+panel:DCLP3,group: worst - best,,temporal MLP,situation,situation_distance,2.2286590673973508,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,worst,,situation,rmse,0.6921691106805312,11ds_pseed
+panel:DCLP3,model: MLP - CNN-LSTM,best,,situation,rmse,0.1982547752527708,11ds_pseed
+panel:DCLP3,group: worst - best,,CNN-LSTM,situation,rmse,9.664241466222535,11ds_pseed
+panel:DCLP3,group: worst - best,,temporal MLP,situation,rmse,10.158155801650295,11ds_pseed
+panel:DCLP3,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.6036042581370502,11ds_pseed
+panel:DCLP3,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.4430030501581417,11ds_pseed
+panel:DCLP3,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.7827338034067264,11ds_pseed
+panel:DCLP3,band: situation - GARCH,best,temporal MLP,,situation_distance,-3.0278523315225514,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.15795476029298872,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.149630157739956,11ds_pseed
+panel:DCLP5,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.5098379185331514,11ds_pseed
+panel:DCLP5,group: worst - best,,temporal MLP,GARCH,avg_distance,0.7977469994997932,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,-0.033526706365469394,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,0.03228092302392227,11ds_pseed
+panel:DCLP5,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.5977388361626295,11ds_pseed
+panel:DCLP5,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.6635464655520211,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.7141483790067866,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.23991470871035148,11ds_pseed
+panel:DCLP5,group: worst - best,,CNN-LSTM,GARCH,rmse,10.070536574330191,11ds_pseed
+panel:DCLP5,group: worst - best,,temporal MLP,GARCH,rmse,10.544770244626626,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,worst,,situation,avg_distance,0.003049319696779129,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.14992896722006988,11ds_pseed
+panel:DCLP5,group: worst - best,,CNN-LSTM,situation,avg_distance,1.8696323818204523,11ds_pseed
+panel:DCLP5,group: worst - best,,temporal MLP,situation,avg_distance,1.7227527342971616,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.19190579866614765,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.4943251797086794,11ds_pseed
+panel:DCLP5,group: worst - best,,CNN-LSTM,situation,situation_distance,1.7761782623104403,11ds_pseed
+panel:DCLP5,group: worst - best,,temporal MLP,situation,situation_distance,2.4624092406852673,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,worst,,situation,rmse,0.7141483790067866,11ds_pseed
+panel:DCLP5,model: MLP - CNN-LSTM,best,,situation,rmse,0.23991470871035148,11ds_pseed
+panel:DCLP5,group: worst - best,,CNN-LSTM,situation,rmse,10.070536574330191,11ds_pseed
+panel:DCLP5,group: worst - best,,temporal MLP,situation,rmse,10.544770244626626,11ds_pseed
+panel:DCLP5,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.38878413426613356,11ds_pseed
+panel:DCLP5,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.16335162923451652,11ds_pseed
+panel:DCLP5,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.7627012327392033,11ds_pseed
+panel:DCLP5,band: situation - GARCH,best,temporal MLP,,situation_distance,-3.289307335471805,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.26117945713728385,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.3000020976233984,11ds_pseed
+panel:PEDAP,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.7493230786829619,11ds_pseed
+panel:PEDAP,group: worst - best,,temporal MLP,GARCH,avg_distance,0.8118584760777203,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,-0.07816191495822888,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.38812077931667055,11ds_pseed
+panel:PEDAP,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.49534471407609093,11ds_pseed
+panel:PEDAP,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.18538584971764926,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.6350700125241318,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.2954245953913315,11ds_pseed
+panel:PEDAP,group: worst - best,,CNN-LSTM,GARCH,rmse,10.342209923192698,11ds_pseed
+panel:PEDAP,group: worst - best,,temporal MLP,GARCH,rmse,10.681855340325498,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,worst,,situation,avg_distance,-0.015255809412228594,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.09072221173410666,11ds_pseed
+panel:PEDAP,group: worst - best,,CNN-LSTM,situation,avg_distance,2.2178634096584493,11ds_pseed
+panel:PEDAP,group: worst - best,,temporal MLP,situation,avg_distance,2.111885388512114,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.22191569946246403,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.37351196117205543,11ds_pseed
+panel:PEDAP,group: worst - best,,CNN-LSTM,situation,situation_distance,2.265154504758946,11ds_pseed
+panel:PEDAP,group: worst - best,,temporal MLP,situation,situation_distance,2.8605821653934655,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,worst,,situation,rmse,0.6350700125241318,11ds_pseed
+panel:PEDAP,model: MLP - CNN-LSTM,best,,situation,rmse,0.2954245953913315,11ds_pseed
+panel:PEDAP,group: worst - best,,CNN-LSTM,situation,rmse,10.342209923192698,11ds_pseed
+panel:PEDAP,group: worst - best,,temporal MLP,situation,rmse,10.681855340325498,11ds_pseed
+panel:PEDAP,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.08705395852811737,11ds_pseed
+panel:PEDAP,band: situation - GARCH,worst,temporal MLP,,situation_distance,0.21302365589257555,11ds_pseed
+panel:PEDAP,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.8475531773631544,11ds_pseed
+panel:PEDAP,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.8329443592185393,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.07295409363657912,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.1746317187156907,11ds_pseed
+panel:Flair,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.5554013783638956,11ds_pseed
+panel:Flair,group: worst - best,,temporal MLP,GARCH,avg_distance,0.6921844339883743,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,-0.06342267857172335,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,0.03518833394649601,11ds_pseed
+panel:Flair,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.1570376241835003,11ds_pseed
+panel:Flair,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.25564863670171967,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.7291718585535918,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.16939192291464167,11ds_pseed
+panel:Flair,group: worst - best,,CNN-LSTM,GARCH,rmse,10.907747743987592,11ds_pseed
+panel:Flair,group: worst - best,,temporal MLP,GARCH,rmse,11.467527679626542,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,worst,,situation,avg_distance,0.11915835293975174,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.3178353738224948,11ds_pseed
+panel:Flair,group: worst - best,,CNN-LSTM,situation,avg_distance,1.804328381737108,11ds_pseed
+panel:Flair,group: worst - best,,temporal MLP,situation,avg_distance,1.605651360854365,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.5782769679853823,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.15299833859268963,11ds_pseed
+panel:Flair,group: worst - best,,CNN-LSTM,situation,situation_distance,1.9311673991120228,11ds_pseed
+panel:Flair,group: worst - best,,temporal MLP,situation,situation_distance,2.662442705690095,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,worst,,situation,rmse,0.7291718585535918,11ds_pseed
+panel:Flair,model: MLP - CNN-LSTM,best,,situation,rmse,0.16939192291464167,11ds_pseed
+panel:Flair,group: worst - best,,CNN-LSTM,situation,rmse,10.907747743987592,11ds_pseed
+panel:Flair,group: worst - best,,temporal MLP,situation,rmse,11.467527679626542,11ds_pseed
+panel:Flair,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.5182650576261105,11ds_pseed
+panel:Flair,band: situation - GARCH,worst,temporal MLP,,situation_distance,0.12343458893099513,11ds_pseed
+panel:Flair,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.6064700809216337,11ds_pseed
+panel:Flair,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.7946567534608193,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,-0.10064903376927337,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.066177434150184,11ds_pseed
+panel:IOBP2,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.41361004417781455,11ds_pseed
+panel:IOBP2,group: worst - best,,temporal MLP,GARCH,avg_distance,0.551918356203096,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,0.07282658287815913,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.04657309951506594,11ds_pseed
+panel:IOBP2,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.32129999885600036,11ds_pseed
+panel:IOBP2,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.2019003164627753,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.8085809038062095,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.2554650855643601,11ds_pseed
+panel:IOBP2,group: worst - best,,CNN-LSTM,GARCH,rmse,10.53497308332738,11ds_pseed
+panel:IOBP2,group: worst - best,,temporal MLP,GARCH,rmse,11.088088901569229,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,worst,,situation,avg_distance,0.059169431973449704,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.29511204298257043,11ds_pseed
+panel:IOBP2,group: worst - best,,CNN-LSTM,situation,avg_distance,1.598741180560625,11ds_pseed
+panel:IOBP2,group: worst - best,,temporal MLP,situation,avg_distance,1.3627985695515044,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.1891606248112767,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.24877313961245973,11ds_pseed
+panel:IOBP2,group: worst - best,,CNN-LSTM,situation,situation_distance,1.9679122093160615,11ds_pseed
+panel:IOBP2,group: worst - best,,temporal MLP,situation,situation_distance,2.405845973739798,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,worst,,situation,rmse,0.8085809038062095,11ds_pseed
+panel:IOBP2,model: MLP - CNN-LSTM,best,,situation,rmse,0.2554650855643601,11ds_pseed
+panel:IOBP2,group: worst - best,,CNN-LSTM,situation,rmse,10.53497308332738,11ds_pseed
+panel:IOBP2,group: worst - best,,temporal MLP,situation,rmse,11.088088901569229,11ds_pseed
+panel:IOBP2,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.3410613345891358,11ds_pseed
+panel:IOBP2,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.2247272926560182,11ds_pseed
+panel:IOBP2,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.6302735427611976,11ds_pseed
+panel:IOBP2,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.8324735828585914,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.13581908654051178,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-0.9409088288174994,11ds_pseed
+panel:ReplaceBG,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.5792842250326058,11ds_pseed
+panel:ReplaceBG,group: worst - best,,temporal MLP,GARCH,avg_distance,0.49744369032540536,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,0.19991887398216068,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,0.12311427989718027,11ds_pseed
+panel:ReplaceBG,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.5448502231102461,11ds_pseed
+panel:ReplaceBG,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.4680456290252657,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.5309935327254394,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.31959432849157565,11ds_pseed
+panel:ReplaceBG,group: worst - best,,CNN-LSTM,GARCH,rmse,10.784216305616027,11ds_pseed
+panel:ReplaceBG,group: worst - best,,temporal MLP,GARCH,rmse,10.995615509849891,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,worst,,situation,avg_distance,-0.3629963030410073,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.04612812085568185,11ds_pseed
+panel:ReplaceBG,group: worst - best,,CNN-LSTM,situation,avg_distance,1.8996057136264506,11ds_pseed
+panel:ReplaceBG,group: worst - best,,temporal MLP,situation,avg_distance,1.4904812897297615,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.12091748878353137,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.3542683213953941,11ds_pseed
+panel:ReplaceBG,group: worst - best,,CNN-LSTM,situation,situation_distance,1.92854988515356,11ds_pseed
+panel:ReplaceBG,group: worst - best,,temporal MLP,situation,situation_distance,2.4037356953324855,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,worst,,situation,rmse,0.5309935327254394,11ds_pseed
+panel:ReplaceBG,model: MLP - CNN-LSTM,best,,situation,rmse,0.31959432849157565,11ds_pseed
+panel:ReplaceBG,group: worst - best,,CNN-LSTM,situation,rmse,10.784216305616027,11ds_pseed
+panel:ReplaceBG,group: worst - best,,temporal MLP,situation,rmse,10.995615509849891,11ds_pseed
+panel:ReplaceBG,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,0.032329155907621754,11ds_pseed
+panel:ReplaceBG,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.04667222929100756,11ds_pseed
+panel:ReplaceBG,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.4410709523561844,11ds_pseed
+panel:ReplaceBG,band: situation - GARCH,best,temporal MLP,,situation_distance,-2.918453553648759,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,worst,,GARCH,avg_distance,0.05379935795490898,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,best,,GARCH,avg_distance,-1.0674596174684359,11ds_pseed
+panel:BrisT1D,group: worst - best,,CNN-LSTM,GARCH,avg_distance,-0.3428902906772002,11ds_pseed
+panel:BrisT1D,group: worst - best,,temporal MLP,GARCH,avg_distance,0.7783686847461446,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,worst,,GARCH,situation_distance,-0.03727742426353409,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,best,,GARCH,situation_distance,-0.09644414622999964,11ds_pseed
+panel:BrisT1D,group: worst - best,,CNN-LSTM,GARCH,situation_distance,-0.4142272760547199,11ds_pseed
+panel:BrisT1D,group: worst - best,,temporal MLP,GARCH,situation_distance,-0.3550605540882543,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,worst,,GARCH,rmse,0.8102733324679363,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,best,,GARCH,rmse,0.264916018649771,11ds_pseed
+panel:BrisT1D,group: worst - best,,CNN-LSTM,GARCH,rmse,10.061413363217582,11ds_pseed
+panel:BrisT1D,group: worst - best,,temporal MLP,GARCH,rmse,10.606770677035747,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,worst,,situation,avg_distance,0.04906974406877529,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,best,,situation,avg_distance,0.16531008240304734,11ds_pseed
+panel:BrisT1D,group: worst - best,,CNN-LSTM,situation,avg_distance,1.6824693449493666,11ds_pseed
+panel:BrisT1D,group: worst - best,,temporal MLP,situation,avg_distance,1.5662290066150946,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,worst,,situation,situation_distance,0.4240125391346661,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,best,,situation,situation_distance,-0.38692172381846834,11ds_pseed
+panel:BrisT1D,group: worst - best,,CNN-LSTM,situation,situation_distance,1.737210871516326,11ds_pseed
+panel:BrisT1D,group: worst - best,,temporal MLP,situation,situation_distance,2.5481451344694603,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,worst,,situation,rmse,0.8102733324679363,11ds_pseed
+panel:BrisT1D,model: MLP - CNN-LSTM,best,,situation,rmse,0.264916018649771,11ds_pseed
+panel:BrisT1D,group: worst - best,,CNN-LSTM,situation,rmse,10.061413363217582,11ds_pseed
+panel:BrisT1D,group: worst - best,,temporal MLP,situation,rmse,10.606770677035747,11ds_pseed
+panel:BrisT1D,band: situation - GARCH,worst,CNN-LSTM,,situation_distance,-0.5860400786915552,11ds_pseed
+panel:BrisT1D,band: situation - GARCH,worst,temporal MLP,,situation_distance,-0.124750115293355,11ds_pseed
+panel:BrisT1D,band: situation - GARCH,best,CNN-LSTM,,situation_distance,-2.737478226262601,11ds_pseed
+panel:BrisT1D,band: situation - GARCH,best,temporal MLP,,situation_distance,-3.0279558038510697,11ds_pseed

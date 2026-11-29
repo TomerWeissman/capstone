@@ -1,0 +1,2 @@
+dataset,run,patient,seed_string,seed,n_params,best_epoch,epochs_run,val_loss,val_rmse_mgdl,test_rmse_mgdl,seconds
+azt1d,cnn_lstm_v0_pseed_smoke2,1,azt1d-1-lstm,1106045705,4265,4,9,0.49150925874710083,26.014791184258684,24.70927619934082,4.7
