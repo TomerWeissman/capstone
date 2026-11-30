@@ -1,0 +1,8 @@
+source,eligible,panel60_last_position,eligible_remaining,tried,passed
+Loop,835,59,775,40,40
+DCLP3,112,59,52,40,40
+DCLP5,100,59,40,40,39
+PEDAP,63,59,3,3,3
+Flair,113,96,16,16,10
+IOBP2,314,67,246,49,40
+ReplaceBG,208,62,145,41,40
