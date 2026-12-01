@@ -826,3 +826,38 @@ status: done
 files: work/WORK_LOG.md
 commits: pending (this commit)
 outcome: corrects the 2026-11-29 entry "Forecast vs prediction confirmation (brief 2, steps 3 to 5)": it was committed in 9ceab33 (status done, not uncommitted).
+
+## 2026-11-30 | 23_11 | Multi-seed study plan (brief 3, step 0) and pre-registration of H102 to H104
+type: docs
+status: done
+files: work/23_11/docs/multiseed_plan.md, work/HYPOTHESES.md
+commits: 968984b
+outcome: Plan fixed before any training: per-patient CNN-LSTM vs temporal MLP, 6 runs per model per patient (seed crc32(f"{dataset}-{sid}-{model}-s{k}") % 2**31), GARCH band per run, 25-situation grid, seed-robust rule (95% patient cluster-bootstrap interval excludes 0 and abs(gap) larger than the seed range), placebo s1-s3 vs s4-s6, two families (RMSE_s and abs(c_s - 80)), Set E (215 exploration patients) and Set C (fresh MetaboNet v1.2 patients), bootstrap seeds 30112026 and 30112027. H102 (Set E), H103 (Set C) and H104 (Set C, adds information beyond the usual measure) pre-registered with status Testing.
+notes: Kept in week 23_11 rather than a new 30_11 folder (the brief allowed either). Logged after the fact.
+
+## 2026-11-30 | 23_11 | Multi-seed tooling, Set E training and Set C build (brief 3, steps 1 and 2)
+type: experiment
+status: done
+files: work/23_11/scripts/train_multiseed.py, work/23_11/scripts/build_metabonet_setc.py, work/23_11/scripts/score_multiseed.py, src/azt1d/uq_frames.py, work/23_11/results/multiseed/ (build_setc.log, setc_counts.csv, train_multiseed_smoke.log, train_summary_smoke.csv)
+commits: 7ebff69
+runtime: smoke and timing runs about 6 min; Set E temporal MLP 2,282 s; Set E CNN-LSTM 31,050 s (8.6 h, slowed by other jobs on the VPS); Set C build 412 s
+outcome: Set E trained: 215 patients x 2 models x 6 runs, 2,580 fits. Set C built from MetaboNet v1.2 with the panel eligibility rules, continuing past panel60: 212 patients (Loop 40, DCLP3 40, DCLP5 39, PEDAP 3, Flair 10, IOBP2 40, ReplaceBG 40), zero overlap with the 153-patient panel and panel60. uq_frames.load_dataset got a "setc:<Src>" branch.
+notes: Set E checkpoints and training logs were committed later, with the Set E scores (0441224). data/processed/metabonet_setc/ is gitignored and regenerable. Logged after the fact.
+
+## 2026-12-01 | 23_11 | Multi-seed study, Set E scored once: H102 supported
+type: experiment
+status: done
+files: work/23_11/results/multiseed/set_E/ (verdicts.md, counts.csv, overall.csv, per_situation.csv, placebo.csv, per_run_overall.csv, per_run_situation.csv, strata.csv, strata_parts/, stats/, fig_gap_heatmaps.png, fig_usual_vs_stratified.png, score_multiseed.log), work/23_11/results/multiseed/frames_setE.nohup, score_setE.nohup, train_setE.nohup, data/processed/checkpoints/ms_<dataset>_<model>_s<k> for the 11 Set E datasets (132 folders), work/HYPOTHESES.md
+commits: 0441224
+runtime: frames 2,967 s; scoring and figures 176 s (1000 resamples, seed 30112026)
+outcome: 215 patients, 11 datasets, all patients, GARCH band, 24 situations. Point family 13 seed-robust situations, all with the temporal MLP worse (+0.52 to +3.57 mg/dL); coverage family 3, mixed signs (under 70 fast fall -1.46, 120 to 180 flat -0.76, 120 to 180 slow rise +1.01); placebo 0 and 0 in both families. Usual: pooled RMSE +0.72 (+0.36 to +1.24) robust; overall abs(coverage - 80) -0.61 (-1.14 to -0.16) robust; CE +0.06 (-0.20 to +0.29) not robust. H102 supported. Six runs per model, limited patients: preliminary.
+notes: Scored while Set C was still training; the rules were fixed in advance and not changed afterwards. Logged after the fact.
+
+## 2026-12-01 | 23_11 | Multi-seed study, Set C trained and scored once: H103 and H104 supported; recording
+type: experiment
+status: done
+files: work/23_11/results/multiseed/set_C/ (verdicts.md, counts.csv, overall.csv, per_situation.csv, placebo.csv, per_run_overall.csv, per_run_situation.csv, strata.csv, strata_parts/, stats/, fig_gap_heatmaps.png, fig_usual_vs_stratified.png, score_multiseed.log), work/23_11/results/multiseed/ (train_summary.csv, train_multiseed.log, train_setC.nohup, score_setC.nohup), data/processed/checkpoints/ms_setc_<Src>_<model>_s<k> (84 folders, about 120 MB on disk), work/HYPOTHESES.md, work/23_11/README.md, work/23_11/VPS_RUN_SUMMARY.md, work/23_11/docs/reframing_notes.md, work/WORK_LOG.md
+commits: pending (this commit)
+runtime: Set C temporal MLP 12,863 s (including an external pause of about 10 minutes); Set C CNN-LSTM 44,420 s (12.3 h, slowed by other jobs on the VPS); frames 565 s; scoring and figures 40 s (1000 resamples, seed 30112027)
+outcome: 212 fresh patients, 7 studies, 2,544 fits, all patients, GARCH band, 24 situations. H103 supported: point family 9 seed-robust situations, all with the MLP worse (+0.52 to +3.18 mg/dL), placebo CNN-LSTM 0, MLP 1; coverage family 5, MLP better in 2 and worse in 3, placebo 1 and 1 (exactly at the allowed limit). H104 supported through condition (b) in the coverage family: mixed signs, while overall abs(coverage - 80) favours the MLP (-0.36, -0.65 to -0.09, robust) and CE shows no difference (-0.05, -0.27 to +0.21); the point family meets neither (a) nor (b) (pooled RMSE +0.36, +0.12 to +0.64, robust; all 9 one sign). Replicated across Set E and Set C in the coverage family: under 70 fast fall MLP better (-1.46, -1.51), 120 to 180 slow rise MLP worse (+1.01, +0.75). Six runs per model, limited patients: preliminary.
+notes: The Set C training was paused from outside once (SIGSTOP from an unrelated process around 23:32 UTC on 2026-11-30, during the temporal MLP) and resumed by the manager at 23:42; no fit was skipped or redone. Set C patient setc:Loop 1010123 has a nearly flat CGM trace and was kept (no exclusion rule in the plan). Seed-robust uses a strict >. Only 3 PEDAP and 10 Flair patients. The optional CNN-Transformer was not run (about 13 h or more; needs Tomer's OK).
