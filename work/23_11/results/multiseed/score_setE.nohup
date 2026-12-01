@@ -1,0 +1,19 @@
+[2026-12-01 00:35:04] start: set E, frames False, score True, figures True, smoke None, torch threads 1, available memory 5045 MB
+[2026-12-01 00:35:04] Set E: 215 patients on 11 datasets
+[2026-12-01 00:35:22] stats azt1d: 25 patients, 60009 matched test windows (18s)
+[2026-12-01 00:35:36] stats hupa_ucm: 25 patients, 61702 matched test windows (14s)
+[2026-12-01 00:35:45] stats ohiot1dm: 12 patients, 33221 matched test windows (9s)
+[2026-12-01 00:35:59] stats panel:Loop: 20 patients, 51098 matched test windows (14s)
+[2026-12-01 00:36:14] stats panel:DCLP3: 20 patients, 50936 matched test windows (14s)
+[2026-12-01 00:36:24] stats panel:DCLP5: 20 patients, 51070 matched test windows (10s)
+[2026-12-01 00:36:38] stats panel:PEDAP: 20 patients, 51305 matched test windows (15s)
+[2026-12-01 00:36:48] stats panel:Flair: 20 patients, 49530 matched test windows (9s)
+[2026-12-01 00:37:04] stats panel:IOBP2: 20 patients, 51010 matched test windows (16s)
+[2026-12-01 00:37:20] stats panel:ReplaceBG: 20 patients, 50776 matched test windows (17s)
+[2026-12-01 00:37:30] stats panel:BrisT1D: 13 patients, 33157 matched test windows (10s)
+[2026-12-01 00:37:32] strata: time in range thirds equal to fvp_explore/strata.csv (215 of 215 patients matched)
+[2026-12-01 00:37:32] strata: 215 patients, 11 datasets; worst third 76, best third 73
+[2026-12-01 00:37:41] scored: 1000 resamples, seed 30112026, 1548 situation rows, 120 overall rows (11s)
+[2026-12-01 00:37:42] verdict H102: supported
+[2026-12-01 00:38:00] wrote fig_gap_heatmaps.png, fig_usual_vs_stratified.png
+[2026-12-01 00:38:00] total 176s

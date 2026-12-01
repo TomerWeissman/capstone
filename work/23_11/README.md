@@ -27,6 +27,8 @@ Confirmed or not on 2026-11-29, each claim scored once; verdicts in [results/fvp
 - **H100, not supported**: pooled CNN-LSTM vs 5-member ensemble mean, best third of time in range: forecast family situation-only (balanced RMSE +2.87 mg/dL, +1.25 to +5.17; pooled +1.94, -0.65 to +3.09) while the prediction family (GARCH) is neither. 1 of 3 main strata, 16 patients from AZT1D and HUPA-UCM. Needs the ensemble trained on the 280 new patients (about 3.5 h, timed). Confirmation (91 vs 91 patients): balanced RMSE -2.16 (-3.33 to -1.04), pooled -0.96 (-1.56 to -0.45), so forecast class both, with the sign flipped (on new patients the pooled model is the more accurate one); prediction usual-only (|coverage - 80| +3.70, +3.06 to +4.28; `cov_err` -0.74, -1.47 to +0.09).
 - **H101, not supported**: Loop vs DCLP3, per-patient CNN-LSTM, GARCH, best third: forecast family situation-only (balanced RMSE +6.75 mg/dL, +2.03 to +11.33; pooled +1.68, -2.27 to +4.95) while the prediction family is neither. 7 vs 7 patients, 1 of 3 main strata. No training needed. Confirmation (13 vs 13 patients): balanced RMSE +3.30 (-2.03 to +8.12), pooled -0.75 (-6.29 to +4.26), forecast neither; prediction neither.
 
+H102 to H104 (multi-seed study, brief 3) were pre-registered on 2026-11-30 before any training (968984b) and are all supported (H102 on Set E, H103 and H104 on the fresh Set C); details in the section "Multi-seed study (brief 3)" below. Six training runs per model: preliminary in that patients and datasets are limited.
+
 ## Benchmark exploration (phase 1)
 Asked for by Tomer on 2026-11-28 ("come up with a plan, try different options in a small scale, find something promising and then complete the study"). Question: does the per-situation measure tell genuinely different probabilistic forecasters (point forecaster plus band method) apart where the average-coverage measure does not? H87 and H91 stay as they are. Design: explore on the 11 development datasets (215 patients), confirm on the 280 new panel60 patients, which no new model in this phase touches. The full plan, with every comparison (1,285), the H87-style separation criterion, the known-answer checks and the selection rule for at most 3 claims, is in [docs/benchmark_exploration_plan.md](docs/benchmark_exploration_plan.md). It was committed before any new scoring.
 
@@ -52,6 +54,71 @@ The forecast half of Prof. Watson's 2x2x2: point-forecast error (pooled RMSE vs 
   - **H101 not supported.** Loop vs DCLP3, F1, best third (13 vs 13): forecast neither (balanced RMSE +3.30, -2.03 to +8.12; pooled -0.75, -6.29 to +4.26), prediction neither (|coverage - 80| -0.66, -3.01 to +2.03; `cov_err` +2.27, -0.33 to +3.70). Same sign as the exploration (+6.75) on the balanced RMSE but about half the size, interval including 0.
 - Step 4, figures: [fig_confirm_rmse_heatmaps.png](results/fvp_confirm/fig_confirm_rmse_heatmaps.png) (per-situation RMSE difference A minus B on the 5x5 grid, exploration next to confirmation, for H100 and H101; in H100 the exploration difference sat in the under-70 row with the pooled model worse, while on the new patients it sits in the over-250 row with the pooled model better) and [fig_confirm_usual_vs_situation.png](results/fvp_confirm/fig_confirm_usual_vs_situation.png) (usual vs situation measure with intervals for both families, exploration in grey, confirmation in blue, and the exploration seed control in green).
 - Bottom line: the one claim that held (H99) is a prediction-family claim on a lopsided pair. Both forecast-family claims (H100, H101) failed on new patients. In the exploration the seed control (same architecture, other training seed) was forecast situation-only in 8 of 10 comparisons at +1.13 to +1.57 mg/dL, so the pre-registered 1.0 mg/dL forecast threshold sits inside training-seed noise, and the patient bootstrap does not include training-seed variance. One training seed per patient (and per ensemble member): preliminary.
+
+## Multi-seed study (brief 3)
+Run on 2026-11-30 and 2026-12-01 from `~/capstone_brief3.md` (from the Mac session, approved by Tomer), branch `vps-2x2x2`. Tomer's question: is the situation-stratified evaluation a way to compare models overall? Every earlier architecture comparison used one training run per patient, and in brief 2 the same CNN-LSTM retrained with another seed differed from itself about as often as from the temporal MLP. Here each model is trained 6 times per patient, and a situation counts only if the gap between architectures is larger than the spread between runs of the same architecture. Plan fixed before any training: [docs/multiseed_plan.md](docs/multiseed_plan.md) (968984b).
+
+Design in short: per-patient CNN-LSTM vs per-patient temporal MLP, 6 runs each (seed `crc32(f"{dataset}-{sid}-{model}-s{k}") % 2**31`), GARCH band fitted per run on that run's validation residuals, 60-minute horizon, 25-situation grid (situations with at least 30 test windows). Gap = MLP mean minus CNN-LSTM mean over the 6 runs. Seed range = largest difference between two runs of the same model, the larger of the two models. Seed-robust = 95% patient-level cluster-bootstrap interval excludes 0 (paired, within dataset, 1000 resamples) and abs(gap) larger than the seed range. Placebo = runs s1 to s3 vs s4 to s6 within each model, same rule. Two families, counted separately: point error (RMSE_s, mg/dL) and band coverage distance (abs(c_s - 80), points).
+
+### Hypotheses
+- **H102, supported** (Set E: the 215 exploration patients, 11 datasets, seed 30112026): point family 13 seed-robust situations, all with the MLP worse; coverage family 3, mixed signs; placebo 0 and 0 in both families. [verdicts](results/multiseed/set_E/verdicts.md)
+- **H103, supported** (Set C: 212 fresh MetaboNet v1.2 patients never used before, 7 studies, seed 30112027): point family 9, all with the MLP worse, placebo CNN-LSTM 0, MLP 1; coverage family 5, MLP better in 2 and worse in 3, placebo 1 and 1 (exactly at the allowed limit). [verdicts](results/multiseed/set_C/verdicts.md)
+- **H104, supported** (Set C), through condition (b) in the coverage family: the seed-robust situation differences have mixed signs, while the usual overall abs(coverage - 80) favours the MLP (-0.36 points, CI -0.65 to -0.09, robust) and CE shows no difference (-0.05, -0.27 to +0.21). The point family meets neither condition: pooled RMSE +0.36 mg/dL (+0.12 to +0.64) is robust and all 9 situation differences have the same sign.
+
+### Findings
+- Yes, with several training runs and a placebo, the situation-stratified evaluation compares two architectures beyond training luck. The placebo (same model, two halves of its runs) gave 0 to 1 seed-robust situations per family in both sets, while the architecture comparison gave 3 to 13.
+- Point error: the MLP is worse in 13 (Set E) and 9 (Set C) situations, never better in a seed-robust way. Pooled RMSE says the same (+0.72 mg/dL in Set E, +0.36 in Set C, both robust). So on the point side the situation view mostly repeats the usual measure; it adds where the gap is largest (for example 250 and over, fast fall +3.57 in Set E; under 70, fast fall +3.18 in Set C).
+- Band coverage: the situation view shows a trade-off one average hides. The MLP's band is closer to 80% in falling low glucose and further from it in rising mid-range glucose. Two situations replicated across both sets with the same sign: under 70, fast fall (MLP better, -1.46 in E, -1.51 in C) and 120 to 180, slow rise (MLP worse, +1.01 in E, +0.75 in C). Overall abs(coverage - 80) favours the MLP in both sets (-0.61 E, -0.36 C) and CE shows no difference (+0.06 E, -0.05 C).
+- Gaps are small: 0.5 to 3.6 mg/dL in point error and 0.7 to 2.0 points in coverage distance for the seed-robust situations.
+- Secondary (not used for the verdicts): with the situation-aware band the coverage family has 0 (E) and 1 (C) seed-robust situations, so the band trade-off is a GARCH-band finding. The TIR thirds and the 3x3 and 7x7 grids are in the secondary tables of each verdicts file.
+
+### Outcomes
+- Set E: 215 patients x 2 models x 6 runs = 2,580 fits; temporal MLP 2,282 s, CNN-LSTM 31,050 s (8.6 h).
+- Set C built: 212 patients (Loop 40, DCLP3 40, DCLP5 39, PEDAP 3, Flair 10, IOBP2 40, ReplaceBG 40), zero overlap with the 153-patient panel and panel60, 412 s ([counts](results/multiseed/setc_counts.csv)).
+- Set C: 2,544 fits; temporal MLP 12,863 s (3.6 h, including an external pause of about 10 minutes), CNN-LSTM 44,420 s (12.3 h).
+- Scoring: Set E frames 2,967 s, scores and figures 176 s; Set C frames 565 s, scores and figures 40 s.
+- H102, H103, H104 supported.
+
+### Figures
+- Set E: [fig_gap_heatmaps.png](results/multiseed/set_E/fig_gap_heatmaps.png) (5x5 gap per situation, seed-robust cells marked, placebo next to it, both families), [fig_usual_vs_stratified.png](results/multiseed/set_E/fig_usual_vs_stratified.png) (usual measures and stratified summaries with intervals and seed ranges).
+- Set C: [fig_gap_heatmaps.png](results/multiseed/set_C/fig_gap_heatmaps.png), [fig_usual_vs_stratified.png](results/multiseed/set_C/fig_usual_vs_stratified.png).
+
+### Judgment calls
+- Kept in week `23_11`, not a new `30_11` folder (the brief allowed either), so the study sits with the 2x2x2 work it continues. The week's README title still reads Nov 23 to Nov 29.
+- Seed-robust uses a strict `>`: a gap equal to the seed range does not count.
+- Set C patient `setc:Loop 1010123` has a nearly flat CGM trace (validation and test RMSE about 7 mg/dL for every run). It passed the pre-registered eligibility rules, and the plan has no exclusion rule, so it was kept.
+- Set E was scored (and H102 recorded, 0441224) while Set C was still training. The rules were fixed in advance, and Set C was scored once afterwards with no changes.
+- Set C training was paused from outside once: an unrelated process sent SIGSTOP around 23:32 UTC on 2026-11-30, during the Set C temporal MLP; the manager resumed it at 23:42. The run picked up where it stopped (the IOBP2 patient's s4 fit finished at 23:43), so nothing was retrained or skipped.
+- Training took longer than timed because other jobs shared the VPS (Set E CNN-LSTM 8.6 h, Set C CNN-LSTM about 12 h).
+- The optional CNN-Transformer was not run (about 13 h or more at these speeds); left as an open item.
+
+### Files
+| File | What it is | Status |
+|---|---|---|
+| [docs/multiseed_plan.md](docs/multiseed_plan.md) | brief 3 plan: models, runs, seeds, bands, patient sets, measures, seed-robust rule, placebo, strata, pre-registered H102 to H104 (968984b) | current |
+| [scripts/train_multiseed.py](scripts/train_multiseed.py) | trains both models, 6 runs per patient, one seed per patient, model and run, resumable per run folder | current |
+| [scripts/build_metabonet_setc.py](scripts/build_metabonet_setc.py) | builds Set C from MetaboNet v1.2 (panel eligibility, continuing past panel60, candidates loaded in chunks with memory checks) | current |
+| [scripts/score_multiseed.py](scripts/score_multiseed.py) | frames, per-run situation and overall metrics, bootstrap, seed ranges, placebo, verdicts and figures for one set | current |
+| [results/multiseed/set_E/verdicts.md](results/multiseed/set_E/verdicts.md), [set_C/verdicts.md](results/multiseed/set_C/verdicts.md) | verdicts with every situation's gap, interval, seed ranges, placebo hits, usual measures, secondary strata | current |
+| results/multiseed/set_{E,C}/ (counts.csv, overall.csv, per_situation.csv, placebo.csv, per_run_overall.csv, per_run_situation.csv, strata.csv, strata_parts/, stats/, score_multiseed.log) | scoring tables, per-run metrics, cached per-dataset statistics and log | current |
+| results/multiseed/train_summary.csv, train_multiseed.log, train_setE.nohup, train_setC.nohup | one row per fit (5,124) with seed string, seed, best epoch, RMSE, seconds; training logs | current |
+| results/multiseed/build_setc.log, setc_counts.csv | Set C build log and per-study counts | current |
+| results/multiseed/frames_setE.nohup, score_setE.nohup, score_setC.nohup | frames and scoring console output | current |
+| results/multiseed/train_multiseed_smoke.log, train_summary_smoke.csv | timing and smoke runs before the main training | current |
+
+Outside this folder: `src/azt1d/uq_frames.py` got a `setc:<Src>` branch in `load_dataset` (7ebff69); checkpoints `data/processed/checkpoints/ms_<dataset>_<model>_s<k>/` (216 folders; Set E committed in 0441224, Set C 84 folders, about 120 MB on disk, not yet committed); Set C data `data/processed/metabonet_setc/` (gitignored by `data/processed/*`, regenerable with `build_metabonet_setc.py`).
+
+### Remember
+- One training run per patient cannot tell architecture from training luck. Compare models with several runs and a placebo split.
+- The point side mostly repeats pooled RMSE (MLP slightly worse everywhere). The new information is on the band side.
+- The Set C coverage-family placebo is exactly at the limit (1 for each model), so H103's coverage half has a thin margin; the point half has room (placebo 0 and 1, count 9).
+- Gaps are small (about 0.5 to 3.6 mg/dL, 0.7 to 2.0 points). Set C has only 3 PEDAP and 10 Flair patients.
+- Six runs per model and limited patients: preliminary.
+
+### Open
+- Optional third architecture (per-patient CNN-Transformer, 6 runs, both sets) as a secondary result: about 13 h or more of training; needs Tomer's OK.
+- Commit the Set C checkpoints and results with this recording (pending).
+- Message Tomer the plain-words answer (brief 3, step 5).
 
 ## Findings
 - Prof. Watson's midterm feedback: the paper's real contribution is a new way to evaluate forecasts, checking that a band is honest in each glucose situation and not just on average, and that idea applies to any forecaster. He asked for a 2x2x2 design: a measure factor, model A vs model B, and a patient cut (most severe vs best managed).
@@ -108,6 +175,10 @@ The forecast half of Prof. Watson's 2x2x2: point-forecast error (pooled RMSE vs 
 - 2026-11-29: brief 2, step 3 and 4: confirmation pipeline (07:10 to 10:01 UTC, ensemble training 10,004 s of it), verdicts and figures; recorded in `work/HYPOTHESES.md`, this README, `work/WORK_LOG.md`, `VPS_RUN_SUMMARY.md`, `docs/reframing_notes.md` (uncommitted; commit pending)
 - 2026-11-29: Mac session reviewed branch `vps-2x2x2` (no raw or private files, numbers checked against the result CSVs, plan and pre-registration commits before the confirmation runs) and fast-forwarded it into master, pushed at 588454b and then 8db5a87
 - 2026-11-29: paper rewritten in `capstone/paper/` around the situation-stratified evaluation (Prof. Watson's feedback): new title and abstract; Methods now define the evaluation (situations, usual and stratified band and point measures, noise floor, cluster bootstrap, comparison classes), the forecasters, bands, planted error and the four experiments; Results report H87 to H101 with a table of every verdict; Discussion states what the method can and cannot do. Four references added after checking each DOI on Crossref (Gneiting, Balabdaoui and Raftery 2007; Gneiting and Raftery 2007; Diebold and Mariano 1995; Clarke et al. 1987). Three figures copied in from this week (`noise_floor_2x2x2.png`, `cells_2x2x2.png`, `benchmark_explore_vs_confirm.png`). PDF builds to 27 pages with no LaTeX or citation errors (committed with this entry)
+- 2026-11-30: brief 3, step 0: multi-seed plan written and H102 to H104 pre-registered before any training (968984b)
+- 2026-11-30: brief 3, steps 1 and 2: trainer, Set C builder and scorer written; timing and smoke runs; Set E trained (temporal MLP 2,282 s, CNN-LSTM 31,050 s); Set C built (212 patients, 412 s) (7ebff69)
+- 2026-11-30 to 2026-12-01: Set C trained (temporal MLP 12,863 s, CNN-LSTM 44,420 s); Set E frames (2,967 s) and scoring (176 s), H102 recorded (0441224)
+- 2026-12-01: Set C frames (565 s) and scoring (40 s), once; H103 and H104 recorded in `work/HYPOTHESES.md`, this README, `work/WORK_LOG.md`, `VPS_RUN_SUMMARY.md`, `docs/reframing_notes.md` (83a1780)
 
 ## Files
 | File | What it is | Status |
@@ -286,5 +357,6 @@ Goals for the week (the 2x2x2 experiment from the brief):
 - Brief 2 step 6: message Tomer in plain words (what was tried, what held, what it means for the paper).
 - Brief 2: commit the confirmation (scripts, `results/fvp_confirm/`, markdown) on `vps-2x2x2`; decide whether to commit the ensemble checkpoints `panel60_<Src>_cnn_lstm_ens{1..5}_rep` (about 66 MB) with the other checkpoints. The WORK_LOG entry for the confirmation says `commits: pending`.
 - Model A's seeds (above): done for this study in step 0 (`*_pseed` runs); the registered H87 to H90 verdicts still use the shared-seed v0 runs.
+- Brief 3 (multi-seed study): done (H102 to H104 supported). Open items in that section: optional CNN-Transformer (needs Tomer's OK), commit Set C, message Tomer.
 - Tomer to review this branch and push from the Mac.
 - Paper: the Overleaf copy and the combined Midterm PDF still have the old paper; update them if Tomer wants. Confirm with Prof. Watson that "forecast v. prediction measure" means point error vs band coverage.

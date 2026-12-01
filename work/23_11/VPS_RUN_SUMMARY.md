@@ -261,3 +261,72 @@ Full write-up: [results/fvp_confirm/verdicts.md](results/fvp_confirm/verdicts.md
 ### What it means
 
 The one claim that held (H99) is a prediction-family claim on a lopsided pair. Both forecast-family claims (H100, H101) failed on new patients. Their exploration differences were of the same order as the seed control's, and the patient bootstrap does not include training-seed variance. Forecast-side situation claims need several training seeds per patient, and a threshold above seed-to-seed spread, before they can be made.
+
+## Multi-seed study (brief 3, H102 to H104)
+
+Question (Tomer): is the situation-stratified evaluation a way to compare models overall? Every earlier architecture comparison used one training run per patient, so architecture could not be told from training luck. Run on 2026-11-30 and 2026-12-01 from `~/capstone_brief3.md`, branch `vps-2x2x2` (local, not pushed). Plan fixed before any training ([docs/multiseed_plan.md](docs/multiseed_plan.md), commit 968984b).
+
+Design: per-patient CNN-LSTM vs per-patient temporal MLP, 6 training runs per model per patient (seed `crc32(f"{dataset}-{sid}-{model}-s{k}") % 2**31`), GARCH band per run, 60-minute horizon, 25-situation grid. A situation counts as a seed-robust difference if the gap (MLP mean minus CNN-LSTM mean over the runs) has a 95% patient-level cluster-bootstrap interval excluding 0 and is larger than the seed range (largest difference between two runs of the same model). Placebo: runs s1 to s3 vs s4 to s6 within each model, same rule. Two families, counted separately: point error RMSE_s (mg/dL) and coverage distance abs(c_s - 80) (points). Supported if at least 3 seed-robust situations in a family while the placebo gives at most 1 in that family for both models.
+
+### What ran and how long
+
+| Step | What | When (UTC) and how long | Commit |
+|---|---|---|---|
+| 0 | Plan and pre-registration of H102 to H104 | committed 2026-11-30 12:00 | 968984b |
+| 1 | Timing and smoke runs (one patient per model) | 12:03 to 12:09, about 6 min | 7ebff69 |
+| 2 | Set E temporal MLP, 215 patients x 6 runs (1,290 fits) | 12:10 to 12:48, 2,282 s | 0441224 |
+| 2 | Set E CNN-LSTM, 1,290 fits | 12:48 to 21:26, 31,050 s (8.6 h) | 0441224 |
+| 2 | Set C build: 212 fresh MetaboNet v1.2 patients | 21:28 to 21:35, 412 s | 7ebff69 |
+| 2 | Set C temporal MLP, 1,272 fits | 21:36 to 01:10, 12,863 s (includes a pause of about 10 min) | pending |
+| 3 | Set E frames (2,967 s) and scoring, verdict, figures (176 s); H102 recorded | 23:44 to 00:38 | 0441224 |
+| 2 | Set C CNN-LSTM, 1,272 fits | 2026-12-01 01:10 to 13:31, 44,420 s (12.3 h) | pending |
+| 3 | Set C frames (565 s) and scoring, verdicts, figures (40 s), once | 13:33 to 13:43 | pending |
+| 4 | Recording: `work/HYPOTHESES.md`, README, `work/WORK_LOG.md`, this summary, `docs/reframing_notes.md` | | pending |
+
+Training was slower than the one-patient timing because other jobs shared the VPS. Only one training process ran at a time; the Set E frames and scoring (inference only) ran while the Set C temporal MLP trained.
+
+Set C counts ([setc_counts.csv](results/multiseed/setc_counts.csv)): Loop 40, DCLP3 40, DCLP5 39 (40 tried), PEDAP 3 (only 3 eligible left), Flair 10 (16 tried), IOBP2 40 (49 tried), ReplaceBG 40 (41 tried). Zero overlap with the 153-patient panel and panel60.
+
+### Verdicts (all patients, GARCH band, 24 situations)
+
+Full write-ups: [Set E verdicts](results/multiseed/set_E/verdicts.md), [Set C verdicts](results/multiseed/set_C/verdicts.md).
+
+| | set (patients) | point family: robust / placebo CNN-LSTM / placebo MLP | coverage family: robust / placebo CNN-LSTM / placebo MLP | verdict |
+|---|---|---|---|---|
+| H102 | Set E (215, 11 datasets) | 13 (all MLP worse) / 0 / 0 | 3 (MLP better 2, worse 1) / 0 / 0 | supported |
+| H103 | Set C (212, 7 studies) | 9 (all MLP worse) / 0 / 1 | 5 (MLP better 2, worse 3) / 1 / 1 | supported |
+| H104 | Set C | (a) no: pooled RMSE robust; (b) no: one sign | (a) no: overall abs(coverage - 80) robust; (b) yes: mixed signs | supported, via (b) in the coverage family |
+
+Usual measures and stratified summaries, gap MLP minus CNN-LSTM (95% interval), seed range:
+
+| measure | Set E | Set C |
+|---|---|---|
+| pooled RMSE (mg/dL) | +0.72 (+0.36 to +1.24), 0.36, robust | +0.36 (+0.12 to +0.64), 0.21, robust |
+| situation-balanced RMSE (mg/dL) | +1.01 (+0.57 to +1.55), 0.39, robust | +0.60 (+0.24 to +1.05), 0.24, robust |
+| overall abs(coverage - 80) (points) | -0.61 (-1.14 to -0.16), 0.39, robust | -0.36 (-0.65 to -0.09), 0.31, robust |
+| CE, per-situation coverage distance (points) | +0.06 (-0.20 to +0.29), 0.30, not robust | -0.05 (-0.27 to +0.21), 0.30, not robust |
+
+- Point family: the MLP is worse in every seed-robust situation in both sets, and pooled RMSE says the same. The situation view adds where the gap is largest, not a different ranking.
+- Coverage family: a trade-off the average hides. Replicated in both sets with the same sign: under 70, fast fall, MLP better (-1.46 E, -1.51 C); 120 to 180, slow rise, MLP worse (+1.01 E, +0.75 C). Overall coverage distance favours the MLP and CE shows no difference.
+- Seed-robust gaps are small: 0.5 to 3.6 mg/dL and 0.7 to 2.0 points.
+- Secondary (not in the verdicts): with the situation-aware band the coverage family has 0 (E) and 1 (C) seed-robust situations; the TIR thirds and the 3x3 and 7x7 grids are in the verdicts files.
+- Figures: gap heat maps with seed-robust cells and the placebo ([Set E](results/multiseed/set_E/fig_gap_heatmaps.png), [Set C](results/multiseed/set_C/fig_gap_heatmaps.png)); usual measure vs stratified summaries with seed ranges ([Set E](results/multiseed/set_E/fig_usual_vs_stratified.png), [Set C](results/multiseed/set_C/fig_usual_vs_stratified.png)).
+
+### Judgment calls
+
+- Kept in week `23_11` rather than starting `30_11`, so the study sits with the 2x2x2 work it continues.
+- Seed-robust uses a strict `>` (a gap equal to the seed range does not count).
+- Set C patient `setc:Loop 1010123` has a nearly flat CGM trace (RMSE about 7 mg/dL in every run). It met the eligibility rules and the plan has no exclusion rule, so it stayed in.
+- Set E was scored and H102 recorded (0441224) before Set C training finished. The rules were fixed in advance; Set C was scored once with no changes.
+- An unrelated process paused the Set C training (SIGSTOP) around 23:32 UTC on 2026-11-30, during the temporal MLP. The manager resumed it at 23:42; the run continued where it stopped, with no fit skipped or redone.
+- The optional CNN-Transformer was not run: at these speeds it needs about 13 h or more of training. Left open for Tomer to decide.
+
+### Caveats
+
+- The Set C coverage-family placebo is exactly at the allowed limit (1 for each model), so that half of H103 has a thin margin. The point family has more room (placebo 0 and 1).
+- Set C has only 3 PEDAP and 10 Flair patients.
+- Six runs per model, two architectures, limited patients and datasets: preliminary.
+
+### What it means
+
+Yes: with several training runs per model and a placebo split, the situation-stratified evaluation compares models beyond training luck. The placebo found 0 to 1 "differences" per family, the architecture comparison 3 to 13. On the point side it agrees with pooled RMSE (the MLP is slightly worse). On the band side it shows something one average hides: the MLP's band is better in falling low glucose and worse in rising mid-range glucose, and this replicated on 212 fresh patients. Brief 2's forecast claims failed because each model was trained once; that was a design problem, and this study shows how to fix it.

@@ -1,0 +1,55 @@
+parquet /home/username/Downloads/metabonet_public.parquet; out /home/username/capstone/data/processed/metabonet_setc; per_source 40; chunk 20
+    [mem] start: available 5263 MB (0s)
+Loop: 835 eligible (panel60 saw 835), panel60 kept 60, last panel60 position 59, 775 remaining
+DCLP3: 112 eligible (panel60 saw 112), panel60 kept 60, last panel60 position 59, 52 remaining
+DCLP5: 100 eligible (panel60 saw 100), panel60 kept 60, last panel60 position 59, 40 remaining
+PEDAP: 63 eligible (panel60 saw 63), panel60 kept 60, last panel60 position 59, 3 remaining
+Flair: 113 eligible (panel60 saw 113), panel60 kept 60, last panel60 position 96, 16 remaining
+IOBP2: 314 eligible (panel60 saw 314), panel60 kept 60, last panel60 position 67, 246 remaining
+ReplaceBG: 208 eligible (panel60 saw 208), panel60 kept 60, last panel60 position 62, 145 remaining
+    [mem] eligibility done: available 5226 MB (26s)
+    [mem] Loop chunk 0 before load: available 5226 MB (26s)
+    [mem] Loop chunk 0 loaded 20 patients, 2372752 rows: available 4755 MB (85s)
+    [mem] Loop chunk 1 before load: available 5828 MB (176s)
+    [mem] Loop chunk 1 loaded 20 patients, 2349160 rows: available 5365 MB (188s)
+Loop: 40 patients passed of 40 tried, 775 remaining eligible (215s)
+    [mem] DCLP3 chunk 0 before load: available 5749 MB (215s)
+    [mem] DCLP3 chunk 0 loaded 20 patients, 1073128 rows: available 5737 MB (217s)
+    [mem] DCLP3 chunk 1 before load: available 5795 MB (226s)
+    [mem] DCLP3 chunk 1 loaded 20 patients, 1084618 rows: available 5730 MB (228s)
+DCLP3: 40 patients passed of 40 tried, 52 remaining eligible (241s)
+    [mem] DCLP5 chunk 0 before load: available 5739 MB (242s)
+    [mem] DCLP5 chunk 0 loaded 20 patients, 1073801 rows: available 5510 MB (245s)
+    [mem] DCLP5 chunk 1 before load: available 5643 MB (257s)
+    [mem] DCLP5 chunk 1 loaded 20 patients, 1175886 rows: available 5541 MB (261s)
+DCLP5: 39 patients passed of 40 tried, 40 remaining eligible (274s)
+    [mem] PEDAP chunk 0 before load: available 5512 MB (275s)
+    [mem] PEDAP chunk 0 loaded 3 patients, 312611 rows: available 5542 MB (276s)
+PEDAP: 3 patients passed of 3 tried, 3 remaining eligible (281s)
+    [mem] Flair chunk 0 before load: available 5559 MB (281s)
+    [mem] Flair chunk 0 loaded 16 patients, 996824 rows: available 5543 MB (285s)
+Flair: 10 patients passed of 16 tried, 16 remaining eligible (299s)
+    [mem] IOBP2 chunk 0 before load: available 5557 MB (299s)
+    [mem] IOBP2 chunk 0 loaded 20 patients, 547289 rows: available 5555 MB (302s)
+    [mem] IOBP2 chunk 1 before load: available 5538 MB (311s)
+    [mem] IOBP2 chunk 1 loaded 20 patients, 547466 rows: available 5560 MB (313s)
+    [mem] IOBP2 chunk 2 before load: available 5558 MB (319s)
+    [mem] IOBP2 chunk 2 loaded 20 patients, 612128 rows: available 5490 MB (321s)
+IOBP2: 40 patients passed of 49 tried, 246 remaining eligible (328s)
+    [mem] ReplaceBG chunk 0 before load: available 5492 MB (328s)
+    [mem] ReplaceBG chunk 0 loaded 20 patients, 2014066 rows: available 5332 MB (337s)
+    [mem] ReplaceBG chunk 1 before load: available 5544 MB (365s)
+    [mem] ReplaceBG chunk 1 loaded 20 patients, 2152195 rows: available 5272 MB (375s)
+    [mem] ReplaceBG chunk 2 before load: available 5755 MB (405s)
+    [mem] ReplaceBG chunk 2 loaded 20 patients, 1753675 rows: available 5637 MB (409s)
+ReplaceBG: 40 patients passed of 41 tried, 145 remaining eligible (412s)
+Set C: 212 patients; zero overlap with metabonet_panel and metabonet_panel60
+   source  eligible  panel60_last_position  eligible_remaining  tried  passed
+     Loop       835                     59                 775     40      40
+    DCLP3       112                     59                  52     40      40
+    DCLP5       100                     59                  40     40      39
+    PEDAP        63                     59                   3      3       3
+    Flair       113                     96                  16     16      10
+    IOBP2       314                     67                 246     49      40
+ReplaceBG       208                     62                 145     41      40
+runtime 412s
