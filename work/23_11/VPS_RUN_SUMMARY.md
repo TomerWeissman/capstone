@@ -330,3 +330,49 @@ Usual measures and stratified summaries, gap MLP minus CNN-LSTM (95% interval), 
 ### What it means
 
 Yes: with several training runs per model and a placebo split, the situation-stratified evaluation compares models beyond training luck. The placebo found 0 to 1 "differences" per family, the architecture comparison 3 to 13. On the point side it agrees with pooled RMSE (the MLP is slightly worse). On the band side it shows something one average hides: the MLP's band is better in falling low glucose and worse in rising mid-range glucose, and this replicated on 212 fresh patients. Brief 2's forecast claims failed because each model was trained once; that was a design problem, and this study shows how to fix it.
+
+## Patient groups, datasets and 2x2x2 table (brief 4, H105 to H107)
+
+From `~/capstone_brief4.md`. Scoring only on the brief 3 models (per-patient CNN-LSTM and temporal MLP, 6 runs each); no training. Plan and pre-registration: [docs/groups_datasets_plan.md](docs/groups_datasets_plan.md) (2ead46b); scoring 9424faa.
+
+### What ran and how long
+
+| part | set | what | time |
+|---|---|---|---|
+| A | Set E (worst 76, best 73 patients) | patient groups, H105, 20 placebo splits | 12 s |
+| A | Set C (worst 74, best 69 patients) | patient groups, H106, H107, 20 placebo splits | 12 s |
+| B | Set C (5 studies, 10 pairs) | datasets, EXPLORATORY | 19 s |
+| B | Set E (10 studies, 45 pairs) | datasets, EXPLORATORY | 31 s |
+| C | both | 2x2x2 table and figure | 4 s |
+
+### Verdicts (GARCH band, 24 situations, worst third minus best third)
+
+| | set | point family: robust (worst higher / lower), placebo median (max) CNN-LSTM; MLP | coverage family: same | verdict |
+|---|---|---|---|---|
+| H105 | Set E | 18 (18/0), 1.5 (9); 19 (19/0), 1 (15) | 8 (3/5), 1 (4); 7 (3/4), 1 (3) | supported (coverage family) |
+| H106 | Set C | 19 (16/3), 1 (6); 16 (16/0), 1 (7) | 8 (4/4), 1 (6); 8 (4/4), 1 (3) | supported (both families) |
+| H107 | Set C | (a) no: pooled RMSE +9.73 and +10.34 robust; (b) CNN-LSTM yes, MLP no | (a) yes for both: abs(overall coverage - 80) -0.18 and -0.42, not robust; (b) yes for both | supported |
+
+- Patient groups separate beyond training randomness in the situation view. On the band side the differences go both ways (the worst third's band is further from 80% in some situations, closer in others) and cancel in abs(overall coverage - 80), which shows no seed-robust difference for either model in either set. Same sign for both models in both sets: 120 to 180, fast rise, worst further (+4.42 to +5.01 points); 180 to 250, fast rise, worst closer (-4.45 to -7.30).
+- Point side: the worst third has higher error almost everywhere and pooled RMSE shows it too (about +10 mg/dL), as expected.
+- Datasets (EXPLORATORY): Set C, 10 pairs, point 100 and 93 and coverage 21 and 26 seed-robust situations summed over pairs, per-study placebo medians 1 to 2 and 1; pooled RMSE robust in 7 of 10 pairs per model, abs(overall coverage - 80) in 1 and 0. [Set C](results/groups_datasets/datasets_C/summary.md), [Set E](results/groups_datasets/datasets_E/summary.md).
+- 2x2x2 table on the 6-run models: [table_2x2x2.md](results/groups_datasets/table_2x2x2/table_2x2x2.md), [figure](results/groups_datasets/table_2x2x2/fig_2x2x2.png); matches brief 3 to within 1.78e-15.
+- Figures: group gap heat maps with seed-robust cells and placebo ([Set E](results/groups_datasets/set_E/fig_group_gap_heatmaps.png), [Set C](results/groups_datasets/set_C/fig_group_gap_heatmaps.png)).
+- Every number with its source: [docs/paper_numbers.md](docs/paper_numbers.md) section 8.
+
+### Judgment calls
+
+- H107 read per model within a qualifying family, supported if at least one model meets it (written into the plan before scoring). Both models meet it in the coverage family, so the reading does not change the verdict.
+- Set E and Set C part A ran back to back within minutes; H105 was not written into HYPOTHESES.md before Set C was scored. The rule was fixed in 2ead46b and not changed; the script refuses to re-run a set once its verdicts exist.
+- A smoke test on partial Set C (2 studies, 100 resamples) ran before the real Set E run.
+- Part B was also run on Set E (optional), exploratory.
+
+### Caveats
+
+- Placebo maxima are high (up to 15 of 24 in the Set E point family, up to 7 in Set C), so single random splits can show many "differences". The rule uses the median.
+- Dataset gaps mix patients, devices and protocols; exploratory only.
+- Six runs per model, two architectures, limited patients: preliminary.
+
+### What it means
+
+With 6 runs per model, the situation-stratified evaluation separates the worst- and best-controlled thirds beyond training randomness, on both sets. The band-side result is the useful one for the paper: the usual overall coverage measure says the two groups' bands are equally good, while the situation view shows group differences in both directions. Together with brief 3 (models) and the measure comparison, all three 2x2x2 factors now have seed-robust evidence. Datasets also differ, but only exploratorily.

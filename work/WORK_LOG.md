@@ -869,3 +869,28 @@ commits: 83a1780
 runtime: Set C temporal MLP 12,863 s (including an external pause of about 10 minutes); Set C CNN-LSTM 44,420 s (12.3 h, slowed by other jobs on the VPS); frames 565 s; scoring and figures 40 s (1000 resamples, seed 30112027)
 outcome: 212 fresh patients, 7 studies, 2,544 fits, all patients, GARCH band, 24 situations. H103 supported: point family 9 seed-robust situations, all with the MLP worse (+0.52 to +3.18 mg/dL), placebo CNN-LSTM 0, MLP 1; coverage family 5, MLP better in 2 and worse in 3, placebo 1 and 1 (exactly at the allowed limit). H104 supported through condition (b) in the coverage family: mixed signs, while overall abs(coverage - 80) favours the MLP (-0.36, -0.65 to -0.09, robust) and CE shows no difference (-0.05, -0.27 to +0.21); the point family meets neither (a) nor (b) (pooled RMSE +0.36, +0.12 to +0.64, robust; all 9 one sign). Replicated across Set E and Set C in the coverage family: under 70 fast fall MLP better (-1.46, -1.51), 120 to 180 slow rise MLP worse (+1.01, +0.75). Six runs per model, limited patients: preliminary.
 notes: The Set C training was paused from outside once (SIGSTOP from an unrelated process around 23:32 UTC on 2026-11-30, during the temporal MLP) and resumed by the manager at 23:42; no fit was skipped or redone. Set C patient setc:Loop 1010123 has a nearly flat CGM trace and was kept (no exclusion rule in the plan). Seed-robust uses a strict >. Only 3 PEDAP and 10 Flair patients. The optional CNN-Transformer was not run (about 13 h or more; needs Tomer's OK).
+
+## 2026-12-02 | 23_11 | Patient groups, datasets and 2x2x2 plan (brief 4, step 0) and pre-registration of H105 to H107
+type: docs
+status: done
+files: work/23_11/docs/groups_datasets_plan.md, work/HYPOTHESES.md
+commits: 2ead46b
+outcome: Plan fixed before any scoring, no new training (brief 3 checkpoints, per-patient CNN-LSTM and temporal MLP, 6 runs each, Set E and Set C). Group gap = worst-third minus best-third 6-run mean per situation and model; seed range from the per-run gaps; unpaired patient-cluster bootstrap within dataset within group, 1000 resamples; seed-robust = interval excludes 0 and abs(gap) > seed range; placebo 20 random same-size splits, median and max. H105 (Set E), H106 (Set C) and H107 (Set C, adds information beyond the usual measure, read per model, at least one model, both reported) pre-registered with status Testing. Datasets part exploratory; 2x2x2 table descriptive.
+notes: Logged after the fact.
+
+## 2026-12-02 | 23_11 | Patient groups scored once: H105 (Set E), H106 and H107 (Set C) supported; exploratory dataset pairs; 2x2x2 table on 6-run models; paper numbers file
+type: experiment
+status: done
+files: work/23_11/scripts/score_groups_datasets.py, work/23_11/results/groups_datasets/ (set_E/, set_C/: verdicts.md, counts.csv, overall.csv, per_situation.csv, placebo_counts.csv, placebo_overall.csv, strata_used.csv, fig_group_gap_heatmaps.png, score_groups_datasets.log; datasets_C/, datasets_E/: summary.md, counts.csv, overall.csv, per_situation.csv, placebo_counts.csv, placebo_summary.csv, score_groups_datasets.log; table_2x2x2/: table_2x2x2.md, table_2x2x2.csv, fig_2x2x2.png, consistency_brief3.csv, score_groups_datasets.log), work/23_11/docs/paper_numbers.md
+commits: 9424faa
+runtime: part A 12 s per set (Set E 08:55:14, Set C 08:55:32 UTC); part B 19 s (Set C), 31 s (Set E); part C 4 s
+outcome: GARCH band, 24 situations. H105 supported (Set E, 76 vs 73 patients): coverage family CNN-LSTM 8, MLP 7 seed-robust of 24, placebo median 1 and 1 (max 4 and 3); point family 18 and 19 but CNN-LSTM placebo median 1.5, so it does not qualify. H106 supported (Set C, 74 vs 69): point 19 and 16, coverage 8 and 8, placebo medians 1. H107 supported: coverage family, abs(overall coverage - 80) not seed-robust for either model (-0.18, -1.08 to +0.84; -0.42, -1.23 to +0.51) and robust situation gaps have mixed signs (4 and 4 for both); point family pooled RMSE +9.73 and +10.34 mg/dL robust, as expected; CNN-LSTM mixed signs 16/3, MLP one sign. Datasets (EXPLORATORY): Set C 10 pairs, point 100 and 93, coverage 21 and 26 seed-robust situations summed over pairs, placebo medians 1 to 2; Set E 45 pairs also scored. 2x2x2 table matches brief 3 to within 1.78e-15. Six runs per model: preliminary.
+notes: paper_numbers.md first covered H87 to H104 (section 8 left as a placeholder); filled in the recording entry below. Set E and Set C part A were scored back to back; H105 was not written into HYPOTHESES.md before Set C was scored (rule fixed in 2ead46b, unchanged; the script refuses re-runs once verdicts exist). A smoke test on partial Set C (2 studies, 100 resamples) ran before the real Set E run. Placebo maxima are high (up to 15 of 24 in the Set E point family). Logged after the fact.
+
+## 2026-12-02 | 23_11 | Recording brief 4: H105 to H107 supported, paper numbers section 8
+type: docs
+status: done
+files: work/HYPOTHESES.md, work/23_11/docs/paper_numbers.md, work/23_11/README.md, work/23_11/VPS_RUN_SUMMARY.md, work/23_11/docs/reframing_notes.md, work/WORK_LOG.md
+commits: pending (this commit)
+outcome: H105, H106, H107 set to Supported in HYPOTHESES.md with evidence before the pre-registration text. paper_numbers.md section 8 filled (H105 to H107 counts, placebo median and max, usual measures, replicated coverage situations, every 2x2x2 cell for Set E and Set C, exploratory dataset totals). Week README section "Patient groups, datasets and 2x2x2 table (brief 4)", VPS summary section and a reframing note added. No numbers recomputed; all copied from the saved result files.
+notes: Markdown only; capstone/paper/ not touched.

@@ -1,4 +1,4 @@
-# Paper numbers: H87 to H104, with sources
+# Paper numbers: H87 to H107, with sources
 
 Purpose: one line per number the paper is likely to cite, so the write-up can be checked against saved result files. Every number below is copied from a saved file named in its line; nothing here was recomputed. Written 2026-12-02 on branch `vps-2x2x2` (brief 4, part D).
 
@@ -302,9 +302,128 @@ These appear in `capstone/paper/body.tex` and come from earlier weeks. Listed so
 | 69 children | Panel patients under 18 (paper: "69 of them under 18") | HYP row H67 |
 | 62% to 91% / 72% to 82% | GARCH and situation band coverage range across situations, pooled (paper Figure 1) | Only found in earlier drafts: `work/12_10/docs/paper_draft.md` line 15 and 101, `work/12_10/docs/paper_manuscript.md` line 16. Not traced to a saved result file in this check. |
 
-## 8. Brief 4 (H105 to H107, datasets, 2x2x2 table on 6-run models): to be filled
+## 8. Brief 4 (H105 to H107, datasets, 2x2x2 table on 6-run models)
 
-To be added by the brief 4 run after scoring: H105 (Set E), H106 and H107 (Set C) group gaps, seed ranges, seed-robust counts per family and model, placebo median and maximum over 20 splits; the exploratory dataset pairs on Set C (5 studies, 10 pairs); the descriptive 2x2x2 table (model x group x measure, 6-run mean, seed range, 95% interval) for Set E and Set C.
+Brief 3 checkpoints (per-patient CNN-LSTM and temporal MLP, 6 runs each), no new training. Group gap = worst third minus best third of time in range (within dataset, brief 3 strata), 6-run means; seed range = max minus min over runs of the per-run gap; unpaired patient-cluster bootstrap within dataset within group, 1000 resamples; seed-robust = 95% interval excludes 0 and abs(gap) > seed range. Placebo = 20 random same-size splits of the worst plus best patients within dataset; the rule uses the median count over the 20 splits. GARCH band unless stated, 24 situations in every comparison. Six runs per model: preliminary.
+
+Short names: GE = `work/23_11/results/groups_datasets/set_E/verdicts.md`, GC = `work/23_11/results/groups_datasets/set_C/verdicts.md`, CE_ = `work/23_11/results/groups_datasets/set_E/counts.csv`, CC_ = `work/23_11/results/groups_datasets/set_C/counts.csv` (key columns `band, model, family`), T3 = `work/23_11/results/groups_datasets/table_2x2x2/table_2x2x2.md` (CSV: `table_2x2x2.csv` in the same folder), DSC = `work/23_11/results/groups_datasets/datasets_C/summary.md`, DSE = `work/23_11/results/groups_datasets/datasets_E/summary.md`.
+
+### 8a. H105, Set E (215 patients, 11 datasets, bootstrap seed 2122026)
+
+| Number | What | Hypothesis / verdict | Source |
+|---|---|---|---|
+| 76 / 73 | Patients in the worst / best third | H105 | GE header; CE_ |
+| 8 of 24 (3 worst higher, 5 lower) | Coverage family seed-robust situations, CNN-LSTM | H105 supported (coverage family qualifies) | GE "Verdict H105"; CE_ row GARCH, cnn_lstm, coverage |
+| 7 of 24 (3 higher, 4 lower) | Coverage family seed-robust situations, temporal MLP | H105 supported | GE "Verdict H105"; CE_ row GARCH, temporal_mlp, coverage |
+| median 1, max 4 / median 1, max 3 | Coverage family placebo, CNN-LSTM / MLP (mean 1.1 / 1.1) | H105 supported | GE "Verdict H105"; CE_ coverage rows, columns placebo_median, placebo_max, placebo_mean |
+| 18 of 24 (all worst higher) | Point family seed-robust situations, CNN-LSTM | point family does not qualify (placebo median 1.5) | GE "Verdict H105"; CE_ row GARCH, cnn_lstm, point |
+| 19 of 24 (all worst higher) | Point family seed-robust situations, temporal MLP | point family does not qualify | GE "Verdict H105"; CE_ row GARCH, temporal_mlp, point |
+| median 1.5, max 9 / median 1, max 15 | Point family placebo, CNN-LSTM / MLP (mean 2.2 / 1.65) | reason the point family does not qualify | GE "Verdict H105"; CE_ point rows |
+| +10.23 mg/dL (+7.24 to +13.01), seed range 0.42, robust; 42.62 vs 32.39 | Pooled RMSE group gap, CNN-LSTM (placebo splits robust 2 of 20) | usual measure | GE "Usual measures and stratified summaries, GARCH band" |
+| +11.15 mg/dL (+8.13 to +13.84), seed range 0.88, robust; 43.82 vs 32.67 | Pooled RMSE group gap, MLP (1 of 20) | usual measure | GE same table |
+| +7.47 mg/dL (+3.97 to +10.34), seed range 0.67, robust | Situation-balanced RMSE group gap, CNN-LSTM | context | GE same table |
+| +8.74 mg/dL (+5.14 to +11.74), seed range 0.72, robust | Situation-balanced RMSE group gap, MLP | context | GE same table |
+| -0.27 pts (-1.99 to +1.52), seed range 1.49, not robust | abs(overall coverage - 80) group gap, CNN-LSTM | usual measure | GE same table |
+| +0.16 pts (-0.78 to +1.44), seed range 0.80, not robust | abs(overall coverage - 80) group gap, MLP | usual measure | GE same table |
+| -0.19 pts (-1.14 to +0.77), 0.70 / -0.71 (-1.69 to +0.52), 0.60, not robust | CE group gap, CNN-LSTM / MLP | context | GE same table |
+| +5.01 pts (+1.77 to +8.01), seed range 1.94 / +4.42 (+1.38 to +7.38), 0.70 | Coverage gap, 120 to 180, fast rise, CNN-LSTM / MLP (worst third further from 80%) | H105 | GE coverage tables, row "120 to 180, fast rise" |
+| -4.45 pts (-6.82 to -2.18), 1.63 / -5.98 (-8.26 to -3.67), 2.18 | Coverage gap, 180 to 250, fast rise, CNN-LSTM / MLP (worst third closer to 80%) | H105 | GE coverage tables, row "180 to 250, fast rise" |
+| 7 / 6 (all worst higher), placebo median 0 / 0 | Coverage family seed-robust situations with the situation band, CNN-LSTM / MLP | secondary | CE_ rows situation, coverage |
+
+### 8b. H106 and H107, Set C (212 patients, 7 studies, bootstrap seed 2122027)
+
+| Number | What | Hypothesis / verdict | Source |
+|---|---|---|---|
+| 74 / 69 | Patients in the worst / best third | H106 | GC header; CC_ |
+| 19 of 24 (16 worst higher, 3 lower) | Point family seed-robust situations, CNN-LSTM | H106 supported; H107 (b) met for CNN-LSTM | GC "Verdict H106", "Verdict H107"; CC_ row GARCH, cnn_lstm, point |
+| 16 of 24 (16 higher, 0 lower) | Point family seed-robust situations, MLP | H106 supported; H107 (b) not met for MLP | GC same; CC_ row GARCH, temporal_mlp, point |
+| median 1, max 6 / median 1, max 7 | Point family placebo, CNN-LSTM / MLP (mean 1.6 / 1.95) | H106 supported | GC "Verdict H106"; CC_ point rows |
+| 8 of 24 (4 higher, 4 lower) | Coverage family seed-robust situations, CNN-LSTM (interval excludes 0 in 9) | H106 supported; H107 (b) met | GC "Verdict H106", "Verdict H107"; CC_ row GARCH, cnn_lstm, coverage |
+| 8 of 24 (4 higher, 4 lower) | Coverage family seed-robust situations, MLP | H106 supported; H107 (b) met | GC same; CC_ row GARCH, temporal_mlp, coverage |
+| median 1, max 6 / median 1, max 3 | Coverage family placebo, CNN-LSTM / MLP (mean 1.0 / 1.0) | H106 supported | GC "Verdict H106"; CC_ coverage rows |
+| +9.73 mg/dL (+7.73 to +11.60), seed range 0.35, robust; 45.27 vs 35.54 | Pooled RMSE group gap, CNN-LSTM (placebo splits robust 3 of 20) | H107 point (a) not met, as expected | GC "Verdict H107"; GC "Usual measures and stratified summaries, GARCH band" |
+| +10.34 mg/dL (+8.30 to +12.44), seed range 0.31, robust; 45.81 vs 35.46 | Pooled RMSE group gap, MLP (1 of 20) | H107 point (a) not met | GC same |
+| +4.20 mg/dL (+2.01 to +6.43), 0.21 / +5.43 (+3.30 to +7.70), 0.59, robust | Situation-balanced RMSE group gap, CNN-LSTM / MLP | context | GC usual measures table |
+| -0.18 pts (-1.08 to +0.84), seed range 1.14, not robust; 0.83 vs 1.01 | abs(overall coverage - 80) group gap, CNN-LSTM | H107 coverage (a) met | GC "Verdict H107"; usual measures table |
+| -0.42 pts (-1.23 to +0.51), seed range 0.67, not robust; 0.41 vs 0.84 | abs(overall coverage - 80) group gap, MLP | H107 coverage (a) met | GC same |
+| -0.15 pts (-0.90 to +0.67), 0.72 / -0.20 (-0.98 to +0.74), 0.46, not robust | CE group gap, CNN-LSTM / MLP | context | GC usual measures table |
+| +4.81 pts (+2.37 to +7.01), 1.67 / +4.84 (+2.46 to +7.04), 1.80 | Coverage gap, 120 to 180, fast rise, CNN-LSTM / MLP (same sign as Set E) | H106 | GC coverage tables, row "120 to 180, fast rise" |
+| -6.45 pts (-8.13 to -4.63), 2.18 / -7.30 (-8.72 to -5.40), 2.08 | Coverage gap, 180 to 250, fast rise, CNN-LSTM / MLP (same sign as Set E) | H106 | GC coverage tables, row "180 to 250, fast rise" |
+| 7 (5 higher, 2 lower) / 6 (6 higher, 0 lower); usual abs(overall coverage - 80) robust with this band (+2.86, +2.44) | Situation band, coverage family, CNN-LSTM / MLP | secondary | CC_ rows situation, coverage; GC "Usual measures and stratified summaries, situation band" |
+
+### 8c. The 2x2x2 table on the 6-run models (descriptive)
+
+Each cell: 6-run mean [95% bootstrap interval, 1000 resamples, seed 2122029] (seed range). Pooled and situation-balanced RMSE in mg/dL, abs(overall coverage - 80) and CE in points. Means match brief 3 to within 1.78e-15 (`work/23_11/results/groups_datasets/table_2x2x2/consistency_brief3.csv`).
+
+| Number | What | Source |
+|---|---|---|
+| 42.62 [41.00, 44.16] (0.42) | Set E, CNN-LSTM, worst (76), pooled RMSE | T3 "Set E, GARCH band" |
+| 46.19 [44.46, 47.86] (0.45) | Set E, CNN-LSTM, worst, situation-balanced RMSE | T3 same |
+| 1.15 [0.45, 2.24] (0.90) | Set E, CNN-LSTM, worst, abs(overall coverage - 80) | T3 same |
+| 5.88 [5.32, 6.65] (0.35) | Set E, CNN-LSTM, worst, CE | T3 same |
+| 32.39 [30.03, 34.62] (0.35) | Set E, CNN-LSTM, best (73), pooled RMSE | T3 same |
+| 38.72 [36.44, 41.49] (0.47) | Set E, CNN-LSTM, best, situation-balanced RMSE | T3 same |
+| 1.42 [0.30, 3.07] (0.73) | Set E, CNN-LSTM, best, abs(overall coverage - 80) | T3 same |
+| 6.07 [5.59, 6.80] (0.57) | Set E, CNN-LSTM, best, CE | T3 same |
+| 37.69 [36.04, 39.27] (0.22) | Set E, CNN-LSTM, all (215), pooled RMSE | T3 same |
+| 42.88 [41.31, 44.50] (0.33) | Set E, CNN-LSTM, all, situation-balanced RMSE | T3 same |
+| 1.37 [0.56, 2.18] (0.39) | Set E, CNN-LSTM, all, abs(overall coverage - 80) | T3 same |
+| 5.58 [5.20, 5.97] (0.22) | Set E, CNN-LSTM, all, CE | T3 same |
+| 43.82 [42.19, 45.40] (0.85) | Set E, MLP, worst, pooled RMSE | T3 same |
+| 47.65 [45.76, 49.34] (0.69) | Set E, MLP, worst, situation-balanced RMSE | T3 same |
+| 0.72 [0.27, 1.98] (0.97) | Set E, MLP, worst, abs(overall coverage - 80) | T3 same |
+| 5.72 [5.21, 6.54] (0.63) | Set E, MLP, worst, CE | T3 same |
+| 32.67 [30.35, 34.89] (0.13) | Set E, MLP, best, pooled RMSE | T3 same |
+| 38.91 [36.65, 41.70] (0.30) | Set E, MLP, best, situation-balanced RMSE | T3 same |
+| 0.55 [0.18, 1.32] (0.68) | Set E, MLP, best, abs(overall coverage - 80) | T3 same |
+| 6.43 [5.59, 7.27] (0.54) | Set E, MLP, best, CE | T3 same |
+| 38.42 [36.68, 39.91] (0.36) | Set E, MLP, all, pooled RMSE | T3 same |
+| 43.89 [42.19, 45.52] (0.39) | Set E, MLP, all, situation-balanced RMSE | T3 same |
+| 0.76 [0.18, 1.32] (0.38) | Set E, MLP, all, abs(overall coverage - 80) | T3 same |
+| 5.65 [5.19, 6.07] (0.30) | Set E, MLP, all, CE | T3 same |
+| 45.27 [43.79, 46.66] (0.36) | Set C, CNN-LSTM, worst (74), pooled RMSE | T3 "Set C, GARCH band" |
+| 47.87 [46.27, 49.37] (0.33) | Set C, CNN-LSTM, worst, situation-balanced RMSE | T3 same |
+| 0.83 [0.32, 1.58] (0.71) | Set C, CNN-LSTM, worst, abs(overall coverage - 80) | T3 same |
+| 5.13 [4.87, 5.96] (0.56) | Set C, CNN-LSTM, worst, CE | T3 same |
+| 35.54 [34.14, 36.98] (0.11) | Set C, CNN-LSTM, best (69), pooled RMSE | T3 same |
+| 43.68 [41.93, 45.17] (0.34) | Set C, CNN-LSTM, best, situation-balanced RMSE | T3 same |
+| 1.01 [0.34, 1.78] (0.72) | Set C, CNN-LSTM, best, abs(overall coverage - 80) | T3 same |
+| 5.28 [4.96, 6.04] (0.29) | Set C, CNN-LSTM, best, CE | T3 same |
+| 40.48 [39.51, 41.59] (0.20) | Set C, CNN-LSTM, all (212), pooled RMSE | T3 same |
+| 45.10 [44.13, 46.11] (0.24) | Set C, CNN-LSTM, all, situation-balanced RMSE | T3 same |
+| 0.99 [0.52, 1.43] (0.31) | Set C, CNN-LSTM, all, abs(overall coverage - 80) | T3 same |
+| 4.97 [4.66, 5.49] (0.30) | Set C, CNN-LSTM, all, CE | T3 same |
+| 45.81 [44.18, 47.38] (0.41) | Set C, MLP, worst, pooled RMSE | T3 same |
+| 48.54 [46.87, 50.17] (0.36) | Set C, MLP, worst, situation-balanced RMSE | T3 same |
+| 0.41 [0.20, 1.02] (0.59) | Set C, MLP, worst, abs(overall coverage - 80) | T3 same |
+| 5.16 [4.83, 6.05] (0.35) | Set C, MLP, worst, CE | T3 same |
+| 35.46 [34.04, 36.83] (0.18) | Set C, MLP, best, pooled RMSE | T3 same |
+| 43.11 [41.56, 44.51] (0.53) | Set C, MLP, best, situation-balanced RMSE | T3 same |
+| 0.84 [0.20, 1.66] (0.45) | Set C, MLP, best, abs(overall coverage - 80) | T3 same |
+| 5.36 [4.91, 6.17] (0.35) | Set C, MLP, best, CE | T3 same |
+| 40.85 [39.78, 42.03] (0.21) | Set C, MLP, all, pooled RMSE | T3 same |
+| 45.69 [44.60, 46.76] (0.22) | Set C, MLP, all, situation-balanced RMSE | T3 same |
+| 0.63 [0.21, 1.06] (0.31) | Set C, MLP, all, abs(overall coverage - 80) | T3 same |
+| 4.92 [4.61, 5.42] (0.16) | Set C, MLP, all, CE | T3 same |
+
+The same table with the situation band is in T3 sections "Set E, situation band" and "Set C, situation band" (RMSE cells identical; coverage cells differ).
+
+### 8d. Datasets (EXPLORATORY, no verdict)
+
+Same unpaired rule, gap = study X minus study Y, bootstrap within study, seed 2122028; placebo = 20 random equal-size splits of each study. Studies differ in patients, devices and protocols, so a gap is not attributable to any one of these.
+
+| Number | What | Hypothesis / verdict | Source |
+|---|---|---|---|
+| 5 studies, 10 pairs (Loop 40, DCLP3 40, DCLP5 39, IOBP2 40, ReplaceBG 40) | Set C dataset comparison | exploratory | DSC header |
+| 100 (per pair 2 to 16) / 93 (2 to 17) | Point family seed-robust situations summed over 10 pairs, CNN-LSTM / MLP | exploratory | DSC "Totals over pairs" |
+| 21 (per pair 0 to 5) / 26 (0 to 6) | Coverage family seed-robust situations summed over 10 pairs, CNN-LSTM / MLP | exploratory | DSC "Totals over pairs" |
+| point 1 to 2, coverage 1 | Placebo median per study (max up to 10 point, 5 coverage) | exploratory | DSC "Placebo" table |
+| 7 of 10 / 7 of 10 pairs | Pairs whose pooled RMSE gap is robust, CNN-LSTM / MLP | exploratory | DSC "Pairs" table, column pooled RMSE gap |
+| 1 of 10 / 0 of 10 pairs | Pairs whose abs(overall coverage - 80) gap is robust (Loop vs ReplaceBG, -1.53, -2.11 to -0.15, CNN-LSTM) | exploratory | DSC "Pairs" table, column cov distance gap |
+| 10 studies, 45 pairs (AZT1D 25, HUPA-UCM 25, BrisT1D 13, other 7 panel studies 20 each) | Set E dataset comparison | exploratory | DSE header |
+| 160 (per pair 0 to 13) / 158 (0 to 15) | Point family seed-robust situations over 45 pairs, CNN-LSTM / MLP | exploratory | DSE "Totals over pairs" |
+| 90 (per pair 0 to 7) / 126 (0 to 7) | Coverage family seed-robust situations over 45 pairs, CNN-LSTM / MLP | exploratory | DSE "Totals over pairs" |
+| point 1 to 2, coverage 0 to 1 | Placebo median per study (max up to 12 point, 5 coverage) | exploratory | DSE "Placebo" table |
 
 ## 9. Mismatches with the current paper draft
 
