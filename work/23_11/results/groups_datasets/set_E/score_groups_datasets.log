@@ -1,0 +1,8 @@
+[2026-12-02 08:55:14] start: part A, set E, n_boot 1000, smoke None, datasets None
+[2026-12-02 08:55:14] Set E: 215 patients on 11 datasets
+[2026-12-02 08:55:15] A set E: real comparison done (1s); worst 76, best 73 patients
+[2026-12-02 08:55:24] A set E: 20 placebo splits done (10s)
+[2026-12-02 08:55:24] A set E: verdict H105 supported
+[2026-12-02 08:55:26] wrote fig_group_gap_heatmaps.png
+[2026-12-02 08:55:26] A set E: written to /home/username/capstone/work/23_11/results/groups_datasets/set_E (12s)
+[2026-12-02 08:55:26] total 12s

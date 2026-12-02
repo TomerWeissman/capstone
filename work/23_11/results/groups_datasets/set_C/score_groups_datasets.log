@@ -1,0 +1,8 @@
+[2026-12-02 08:55:32] start: part A, set C, n_boot 1000, smoke None, datasets None
+[2026-12-02 08:55:32] Set C: 212 patients on 7 datasets
+[2026-12-02 08:55:33] A set C: real comparison done (0s); worst 74, best 69 patients
+[2026-12-02 08:55:42] A set C: 20 placebo splits done (10s)
+[2026-12-02 08:55:42] A set C: verdict H106 supported; H107 supported
+[2026-12-02 08:55:45] wrote fig_group_gap_heatmaps.png
+[2026-12-02 08:55:45] A set C: written to /home/username/capstone/work/23_11/results/groups_datasets/set_C (12s)
+[2026-12-02 08:55:45] total 12s

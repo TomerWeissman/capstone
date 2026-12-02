@@ -1,0 +1,9 @@
+band,model,family,n_situations,ci_excl,robust,robust_worst_higher,robust_worst_lower,usual_robust,placebo_median,placebo_max,placebo_mean
+GARCH,cnn_lstm,point,24,18,18,18,0,True,1.5,9,2.2
+GARCH,cnn_lstm,coverage,24,8,8,3,5,False,1.0,4,1.1
+GARCH,temporal_mlp,point,24,19,19,19,0,True,1.0,15,1.65
+GARCH,temporal_mlp,coverage,24,7,7,3,4,False,1.0,3,1.1
+situation,cnn_lstm,point,24,18,18,18,0,True,1.5,9,2.2
+situation,cnn_lstm,coverage,24,7,7,7,0,False,0.0,1,0.1
+situation,temporal_mlp,point,24,19,19,19,0,True,1.0,15,1.65
+situation,temporal_mlp,coverage,24,6,6,6,0,False,0.0,1,0.25

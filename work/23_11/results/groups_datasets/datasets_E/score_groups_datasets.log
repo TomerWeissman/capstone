@@ -1,0 +1,6 @@
+[2026-12-02 08:56:15] start: part B, set E, n_boot 1000, smoke None, datasets None
+[2026-12-02 08:56:15] Set E: 215 patients on 11 datasets
+[2026-12-02 08:56:22] B set E: 45 pairs (8s)
+[2026-12-02 08:56:45] B set E: placebo done (31s)
+[2026-12-02 08:56:46] B set E: written to /home/username/capstone/work/23_11/results/groups_datasets/datasets_E (31s)
+[2026-12-02 08:56:46] total 31s

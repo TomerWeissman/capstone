@@ -1,0 +1,6 @@
+[2026-12-02 08:56:49] start: part C, set None, n_boot 1000, smoke None, datasets None
+[2026-12-02 08:56:50] C set E: done (1s)
+[2026-12-02 08:56:51] C set C: done (2s)
+[2026-12-02 08:56:53] wrote fig_2x2x2.png
+[2026-12-02 08:56:53] C: written to /home/username/capstone/work/23_11/results/groups_datasets/table_2x2x2 (4s); max diff vs brief 3 1.78e-15
+[2026-12-02 08:56:53] total 4s
